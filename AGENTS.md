@@ -1,0 +1,48 @@
+# Muebles Pérez
+
+Tienda de muebles online con una tienda pública y un panel para trabajadores; proyecto final de DAW.
+
+## Órdenes
+- Todavía no hay código. Añade aquí las órdenes de compilar y probar cuando exista el build.
+- El código generado de la API no se edita: cambia `openapi.yaml` y ejecuta `mvn compile`.
+
+## Convenciones
+- Los ficheros markdown y las skills se escriben en español.
+- El código y los tests van en inglés (clases, tablas, endpoints, métodos y variables).
+- Git (títulos de issues, mensajes de commit, ramas y slugs), la interfaz web y los PDF van en español.
+- Los importes son `BigDecimal` en Java y `DECIMAL(12,2)` en MariaDB; nunca `double`.
+- API first: escribe `openapi.yaml` antes que el código.
+- Los mensajes de las integraciones externas mantienen los nombres de campo de su contrato.
+
+## Límites
+- No uses `git pull`, `--force`, `--no-verify`, `stash` ni `rebase`.
+- Nunca trabajes en `main`; la rama de integración es `develop`.
+- No guardes ni registres en logs datos de tarjeta.
+- No subas secretos reales: el repositorio es público.
+- No crees ficheros `CLAUDE.md`: las instrucciones van en `AGENTS.md`.
+
+## Documentación del proyecto
+Explora primero el código que toca la tarea. Después lee el documento que necesite.
+
+General:
+- `agents_wiki/general/producto/producto.md`: antes de escribir o revisar una especificación, o de nombrar un concepto del dominio.
+- `agents_wiki/general/tecnologia/tecnologia.md`: antes de añadir una dependencia.
+- `agents_wiki/general/arquitectura/arquitectura.md`: antes de crear cualquier clase o fichero.
+- `agents_wiki/general/despliegue/despliegue.md`: antes de tocar el despliegue o la configuración.
+- `agents_wiki/general/despliegue/desarrollo.md`: antes de levantar la aplicación o sus tests en local, o de usar git.
+- `agents_wiki/general/despliegue/produccion.md`: antes de tocar producción.
+- `agents_wiki/general/decisiones/ADR.md`: antes de tomar una decisión de diseño o de proponer un cambio de arquitectura.
+
+Backend:
+- `agents_wiki/backend/tecnologia/tecnologia.md`: antes de añadir una dependencia al backend.
+- `agents_wiki/backend/arquitectura/arquitectura.md`: antes de tocar el backend.
+- `agents_wiki/backend/arquitectura/datos.md`: antes de tocar el esquema, las migraciones o las entidades.
+- `agents_wiki/backend/arquitectura/api_seguridad.md`: antes de tocar endpoints, errores o autenticación.
+- `agents_wiki/backend/integraciones/integraciones.md`: antes de trabajar en una integración con VISA, el banco, la fábrica o RabbitMQ.
+
+Frontend:
+- `agents_wiki/frontend/tecnologia/tecnologia.md`: antes de añadir una dependencia al frontend.
+- `agents_wiki/frontend/arquitectura/arquitectura.md`: antes de tocar el frontend.
+
+Preguntas abiertas:
+- `docs/pendiente.md`: antes de dar por hecho algo que los documentos anteriores no resuelven.

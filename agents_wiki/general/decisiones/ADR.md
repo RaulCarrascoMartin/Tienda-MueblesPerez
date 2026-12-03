@@ -1,0 +1,97 @@
+# Decisiones de arquitectura
+
+## [2026-12-03] Tablas en plural y snake_case
+**Contexto:** hay que fijar los nombres antes de la primera migración, y `order` es palabra reservada en SQL.
+**Decisión:** tablas en plural y `snake_case`, columnas en `snake_case`; la de pedidos es `orders`.
+**Alternativas descartadas:** `customer_order`, en singular.
+**Consecuencias:** cada entidad JPA declara el nombre de su tabla.
+
+## [2026-12-03] MariaDB 12.3.4 LTS
+**Contexto:** local, tests y producción tienen que usar la misma versión, con etiqueta exacta.
+**Decisión:** se usa la imagen `mariadb:12.3.4`.
+**Alternativas descartadas:** `mariadb:11`, la de los temas 4 y 7 del curso del proyecto.
+**Consecuencias:** la versión no cambia sola; el despliegue tiene que usar esta misma etiqueta.
+
+## [2026-12-03] Flyway es el único dueño del esquema
+**Contexto:** son tres personas y producción no debe recibir datos de prueba.
+**Decisión:** el esquema solo cambia con migraciones de Flyway; Hibernate lo valida; los datos de prueba son migraciones `R__` activas solo en desarrollo y tests.
+**Alternativas descartadas:** que Hibernate cree las tablas, porque cada portátil acabaría con un esquema distinto.
+**Consecuencias:** las migraciones integradas en `develop` no se editan y producción se corrige siempre hacia delante.
+
+## [2026-12-03] Objetos de valor en el dominio
+**Contexto:** hay conceptos con reglas que pueden llegar por varias entradas, no solo por la API.
+**Decisión:** se modelan como objetos de valor en `domain`, que validan al construirse; `Money` admite 0.
+**Alternativas descartadas:** `Money` estrictamente mayor que cero, porque lo pagado y lo pendiente pueden valer 0.
+**Consecuencias:** hay más tipos y mapeos; el dominio no importa `jakarta.validation`.
+
+## [2026-12-03] Sin eventos entre módulos de momento
+**Contexto:** de momento el equipo no va a usar mensajería por eventos.
+**Decisión:** los módulos se llaman de forma síncrona por `<Nombre>Module`.
+**Alternativas descartadas:** eventos de aplicación para las acciones auxiliares.
+**Consecuencias:** un fallo en una acción auxiliar llega a quien la llama; las colas de RabbitMQ que exigen las integraciones externas se mantienen.
+
+## [2026-12-03] Hilos virtuales solo si la carga lo pide
+**Contexto:** el curso DWS escribe el dominio bloqueante y deja la ejecución a la plataforma.
+**Decisión:** se usan los hilos de plataforma por defecto y los servicios no guardan estado.
+**Alternativas descartadas:** activar los hilos virtuales desde el principio.
+**Consecuencias:** una llamada lenta a una aplicación externa ocupa un hilo mientras espera; activarlos después no cambia el código.
+
+## [2026-12-03] Persistencia con Spring Data y transacciones en el caso de uso
+**Contexto:** la wiki no fijaba cómo se accede a los datos ni dónde empieza una transacción, y el curso DWS sí lo muestra.
+**Decisión:** `<Nombre>RepositoryImpl` se apoya en repositorios de Spring Data, y `@Transactional` delimita la unidad de trabajo en el caso de uso.
+**Alternativas descartadas:** un DAO propio con `EntityManager`.
+**Consecuencias:** Spring Data queda dentro de `persistence`; las entidades se convierten a modelos dentro de la transacción.
+
+## [2026-12-03] Controladores y módulos intercambian DTOs
+**Contexto:** devolver los modelos de negocio expondría datos sensibles, como la contraseña.
+**Decisión:** los controladores y las APIs públicas de los módulos reciben y devuelven DTOs.
+**Alternativas descartadas:** recibir y devolver directamente los modelos de negocio, porque los expone con su contraseña.
+**Consecuencias:** los modelos de negocio no salen del módulo, hay que mapearlos a DTOs y ningún DTO de salida incluye la contraseña ni su hash.
+
+## [2026-12-03] DDD con inversión de dependencias hacia el dominio
+**Contexto:** la lógica de negocio puede tener que cambiar en el futuro.
+**Decisión:** el backend sigue un diseño guiado por el dominio: las dependencias apuntan hacia `domain`, que no depende de nada.
+**Alternativas descartadas:** ninguna registrada.
+**Consecuencias:** cambiar la lógica de negocio es más sencillo; lo que el dominio necesita del exterior lo declara como interfaz y la capa externa lo implementa.
+
+## [2026-12-03] Markdown y skills en español, código en inglés
+**Contexto:** había que fijar en qué idioma se escribe cada cosa.
+**Decisión:** los markdown, las skills, git, la interfaz web y los PDF van en español; el código y los tests, en inglés.
+**Alternativas descartadas:** todo en inglés salvo git, la interfaz y los PDF.
+**Consecuencias:** no se escriben skills ni documentos en inglés; los nombres de los contratos externos quedan confinados al código de integración.
+
+## [2026-12-03] La API se diseña primero, en OpenAPI
+**Contexto:** backend y frontend necesitan un contrato común.
+**Decisión:** se escribe primero `openapi.yaml`; de él se generan las interfaces y DTOs del backend y el cliente de Angular.
+**Alternativas descartadas:** generar el contrato desde el código con springdoc.
+**Consecuencias:** el código generado no se edita.
+
+## [2026-12-03] Sin Testcontainers en el empaquetado
+**Contexto:** la construcción del Dockerfile no puede lanzar contenedores.
+**Decisión:** la persistencia se comprueba con los tests de API de Playwright contra MariaDB real.
+**Alternativas descartadas:** `@DataJpaTest` con Testcontainers dentro de `mvn package`; queda como extra opcional fuera del build.
+**Consecuencias:** `mvn package` no depende de Docker.
+
+## [2026-12-03] Monolito modular por capas, como en DWS
+**Contexto:** el proyecto tiene que seguir el curso de servidor.
+**Decisión:** un módulo por funcionalidad, cada uno con sus capas y una interfaz pública `<Nombre>Module`.
+**Alternativas descartadas:** ninguna registrada.
+**Consecuencias:** ningún módulo entra en el `internal` de otro; lo comprueban Spring Modulith y ArchUnit.
+
+## [2026-12-03] Un único módulo `users`
+**Contexto:** clientes y trabajadores inician sesión.
+**Decisión:** `users` tiene las credenciales, los roles y los refresh tokens; clientes y trabajadores guardan un `userId`.
+**Alternativas descartadas:** ninguna registrada.
+**Consecuencias:** los módulos de clientes y trabajadores no dependen de `users` (en revisión, Q60).
+
+## [2026-12-03] Los importes son decimales
+**Contexto:** importes, IVA y facturas necesitan céntimos exactos.
+**Decisión:** `DECIMAL(12,2)` en MariaDB y `BigDecimal` en Java.
+**Alternativas descartadas:** `double`.
+**Consecuencias:** ningún importe se declara `double`.
+
+## [2026-12-03] Fusión local con squash, sin pull requests
+**Contexto:** el equipo sigue el flujo de git del curso.
+**Decisión:** un issue, una rama y un worktree por tarea, fusionados en local con `issue-finish` y revisados por IA.
+**Alternativas descartadas:** pull requests.
+**Consecuencias:** quedan prohibidos `git pull`, `--force`, `--no-verify`, `stash` y `rebase`.
