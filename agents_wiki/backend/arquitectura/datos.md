@@ -8,7 +8,7 @@
 
 ## Nombres
 - Las tablas van en plural y `snake_case`; las columnas, en `snake_case`.
-- Las clases siguen en singular y `PascalCase`; cada entidad JPA declara su tabla con `@Table(name = "...")`.
+- Las clases Java van en singular y `PascalCase`. La tabla de abajo relaciona cada concepto con su tabla; la entidad JPA añade el sufijo `Entity` (`OrderEntity`) y declara la tabla con `@Table(name = "...")`.
 - `furniture` no tiene plural en inglés: la tabla se llama `furniture`.
 
 | Clase | Tabla |

@@ -29,6 +29,7 @@ General:
 - `agents_wiki/general/producto/producto.md`: antes de escribir o revisar una especificación, o de nombrar un concepto del dominio.
 - `agents_wiki/general/tecnologia/tecnologia.md`: antes de añadir una dependencia.
 - `agents_wiki/general/arquitectura/arquitectura.md`: antes de crear cualquier clase o fichero.
+- `agents_wiki/general/tests/tests.md`: antes de escribir, cambiar o ejecutar un test.
 - `agents_wiki/general/despliegue/despliegue.md`: antes de tocar el despliegue o la configuración.
 - `agents_wiki/general/despliegue/desarrollo.md`: antes de levantar la aplicación o sus tests en local, o de usar git.
 - `agents_wiki/general/despliegue/produccion.md`: antes de tocar producción.

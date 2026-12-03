@@ -62,10 +62,10 @@ El dominio es el centro de cada módulo y las dependencias del código apuntan h
 
 ## Contratos
 - Una interfaz por servicio externo: `VisaContract`, `BankContract`, `FactoryContract`.
+- Los `*Contract` son interfaces de salida hacia aplicaciones externas; no confundir con `<Nombre>Module`, la API que un módulo ofrece a los demás.
 - Dónde viven las integraciones está abierto (Q62).
 - Los estados de la fábrica se traducen a nuestros enums en un único sitio.
 
-## Tests
-- Testcontainers no se ejecuta dentro de `mvn package`. La persistencia se comprueba con los tests de API de Playwright contra MariaDB real.
-
 Lee además `agents_wiki/backend/arquitectura/datos.md` si tocas el esquema o las entidades y `agents_wiki/backend/arquitectura/api_seguridad.md` si tocas endpoints, errores o autenticación.
+
+Lee además `agents_wiki/general/tests/tests.md` antes de escribir o cambiar un test.
