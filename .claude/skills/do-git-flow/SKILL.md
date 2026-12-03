@@ -74,6 +74,7 @@ Precondición: estás en la rama de un issue.
 2. Exige que no haya cambios sin commitear.
 3. `git fetch origin` y `git merge origin/develop` (la remota, no la local).
 4. Si hay conflicto, deja el merge a medias y para: hay que arreglar los ficheros, relanzar `update` y probar la aplicación.
+5. `git push origin <rama>`. Si falla un hook o se rechaza, para.
 
 ## commit
 Precondiciones: estás en la rama de un issue, no hay un merge a medias y hay cambios.

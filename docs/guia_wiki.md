@@ -89,6 +89,8 @@ Si una decisión cambia, cambia también el documento de la wiki que la aplica.
 
 El git diario pasa por la skill `/do-git-flow`, en `.claude/skills/do-git-flow/`: `issue-create`, `issue-start N`, `update`, `commit`, `issue-finish N` y `publish`. Necesita `gh` con sesión iniciada y el permiso `project` (`gh auth refresh -s project`), la etiqueta `feature` y un único GitHub Project vinculado al repositorio, con las columnas Todo, In Progress y Done.
 
+Cómo se usa y para qué caso es cada comando: `docs/guia_git_flow.md`.
+
 ## Lo que todavía está abierto
 
 - No hay código, así que `AGENTS.md` aún no tiene órdenes de compilar ni de probar. Hay que añadirlas cuando exista el build.

@@ -1,0 +1,5 @@
+.env
+plan_*.md
+review.md
+tmp/
+.DS_Store
