@@ -23,7 +23,7 @@ Fuentes leídas:
 |---|---|---|
 | Lenguaje | Java 25 (última LTS; la siguiente prevista es Java 29, en septiembre de 2027) | Q3 |
 | Framework | Spring Boot 4.2.0 | Q3, Q9 |
-| Base de datos | MariaDB con migraciones Flyway (incluye la carga de las tablas del INE). Versión de la imagen pendiente (Q59) | Q4 |
+| Base de datos | MariaDB con migraciones Flyway (incluye la carga de las tablas del INE). Versión 12.3.4 LTS, imagen `mariadb:12.3.4` (Q59) | Q4 |
 | Frontend | Angular 22 con Angular Material (exige TypeScript 6 y Node 22.12 o superior) | Q5, Q10 |
 | Build del backend | Maven con Maven Wrapper (`mvnw`) | Q29 |
 
@@ -97,6 +97,18 @@ Seguís el flujo del tema 3, con la skill `/do-git-flow`:
   - La dirección guarda solo el municipio, y la provincia se deduce de él.
   - La API comprueba siempre que un cliente solo accede a sus propios datos, sea cual sea el id.
 
+- **Q53:** los conceptos con reglas (`Money`, `Iban`, el número de documento…) son objetos de valor en `domain`, que validan al construirse y lanzan su propia excepción. Los DTOs usan Jakarta Validation generada desde `openapi.yaml`, y el dominio nunca la importa. `Money` es mayor o igual que cero; «mayor que cero» se exige al importe de `Payment`.
+- **Q56:** las llamadas entre módulos son síncronas, por `<Nombre>Module`. De momento no se usan eventos de aplicación entre módulos. Los mensajes de RabbitMQ de las integraciones entran por un listener que llama a un caso de uso.
+- **Q58 (parte de concurrencia):** los servicios no guardan estado entre peticiones y el dominio es bloqueante. Los hilos virtuales se activan solo si la carga lo pide. El cliente HTTP sigue abierto en `pendiente.md`.
+
+## Esquema y datos de prueba
+
+- **Q18 y Q35:** Flyway es el único dueño del esquema, con `spring.jpa.hibernate.ddl-auto=validate` y `spring.jpa.open-in-view=false`. Las migraciones `V__` (esquema, carga del INE y usuario `admin`) van en `db/migration` y corren en todos los entornos. Los datos de prueba son migraciones `R__` en `db/testdata`, activas solo en desarrollo y tests, y deben poder repetirse sin duplicar. Producción empieza sin datos de prueba.
+
+## Nombres en la base de datos
+
+- **Q59:** las tablas van en plural y `snake_case` (`orders`, `order_lines`, `discount_codes`), y las columnas en `snake_case`. `orders` sustituye a `customer_order`. La imagen es `mariadb:12.3.4`.
+
 ## Seguridad
 
 - **Q14 y Q55:** Spring Security con JWT y dos roles, `CUSTOMER` y `WORKER`. El primer trabajador `admin` se crea con una migración Flyway, con contraseña cifrada con BCrypt y cambio obligatorio en el primer acceso.
@@ -130,8 +142,8 @@ Seguís el flujo del tema 3, con la skill `/do-git-flow`:
 ## Idioma y nombres
 
 - **Q17:** todo el código va en inglés (clases, tablas, endpoints, métodos, variables).
-- **Q32 y Q38:** todo va en inglés menos la parte de git. Eso incluye todos los tests (`unit`, `arch`, `api` y `e2e`), el `README`, `AGENTS.md` y la especificación de requisitos con sus criterios de aceptación. La parte de git va en español (títulos de issues, mensajes de commit, nombres de rama y slug), como en el curso.
-- **Q25 y Q39:** la interfaz de la aplicación web (Angular) y los PDF de facturas y albaranes van en español. Esto no cambia aunque el resto vaya en inglés menos git.
+- **Q32 y Q38 (cambiada el 03/12):** los ficheros markdown (incluidos `README.md`, `AGENTS.md`, `agents_wiki/` y la especificación de requisitos con sus criterios de aceptación) y las skills van en español. El código y todos los tests (`unit`, `arch`, `api` y `e2e`) van en inglés. La parte de git va en español (títulos de issues, mensajes de commit, nombres de rama y slug), como en el curso.
+- **Q25 y Q39:** la interfaz de la aplicación web (Angular) y los PDF de facturas y albaranes van en español.
 - **Q27:** lo que se recibe o se envía a un contrato externo se adapta a él. Los DTOs de integración con VISA, banco y fábrica (los `record` de los mensajes y las peticiones) mantienen los nombres y formatos del contrato (`cifVendedor`, `estado`, `baseImponible`…), aunque estén en español. Esos nombres quedan confinados al módulo de integración. Los estados de la fábrica (`EN_FABRICACION`…) se traducen a nuestros enums en un único sitio, y el resto del código es todo inglés.
 - **Q26:** glosario del dominio, que irá en el README del repo.
 
@@ -143,7 +155,7 @@ Seguís el flujo del tema 3, con la skill `/do-git-flow`:
 | Categoría | `Category` |
 | Carrito | `Cart` |
 | Código de descuento | `DiscountCode` |
-| Pedido | `Order` (tabla `customer_order`; Q59 propone `orders`, en plural) |
+| Pedido | `Order` (tabla `orders`) |
 | Pago | `Payment` |
 | Compra | `Purchase` |
 | Factura | `Invoice` |

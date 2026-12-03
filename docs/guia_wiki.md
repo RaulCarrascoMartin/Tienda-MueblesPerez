@@ -1,0 +1,95 @@
+# Guía de la wiki del proyecto
+
+Para el equipo de Muebles Pérez. Explica qué hay en la wiki, cómo se lee y cómo se mantiene.
+
+## La idea en un minuto
+
+La wiki es la documentación que usamos nosotros y los agentes de IA. En vez de un documento enorme, hay un índice corto y varios documentos pequeños. El agente lee el índice siempre y abre los demás solo cuando la tarea lo pide.
+
+| Dónde | Qué contiene | ¿Manda hoy? |
+|---|---|---|
+| `AGENTS.md` | Órdenes, convenciones, límites e índice de la wiki | Sí |
+| `agents_wiki/` | Cómo es el proyecto, por temas | Sí |
+| `docs/pendiente.md` | Preguntas sin decidir, cada una con su recomendación | No: son propuestas |
+| `docs/decidido_1.md` | Registro de la sesión de preguntas, con numeración Q | Es el historial; para trabajar usa la wiki |
+
+## Mapa de `agents_wiki/`
+
+Todas las rutas de esta tabla cuelgan de `agents_wiki/`.
+
+| Documento | Léelo antes de... |
+|---|---|
+| `general/producto/producto.md` | escribir una especificación o poner nombre a un concepto (tiene el glosario) |
+| `general/tecnologia/tecnologia.md` | añadir una dependencia |
+| `general/arquitectura/arquitectura.md` | crear cualquier clase o fichero |
+| `general/despliegue/despliegue.md` | tocar el despliegue o la configuración |
+| `general/despliegue/desarrollo.md` | levantar la aplicación o los tests en local, o usar git |
+| `general/despliegue/produccion.md` | tocar producción |
+| `general/decisiones/ADR.md` | tomar una decisión de diseño o proponer un cambio de arquitectura |
+| `backend/tecnologia/tecnologia.md` | añadir una dependencia al backend |
+| `backend/arquitectura/arquitectura.md` | tocar el backend |
+| `backend/arquitectura/datos.md` | tocar el esquema, las migraciones o las entidades |
+| `backend/arquitectura/api_seguridad.md` | tocar endpoints, errores o autenticación |
+| `backend/integraciones/integraciones.md` | trabajar con VISA, el banco, la fábrica o RabbitMQ |
+| `frontend/tecnologia/tecnologia.md` | añadir una dependencia al frontend |
+| `frontend/arquitectura/arquitectura.md` | tocar el frontend |
+
+La estructura es siempre `agents_wiki/<área>/<tema>/<documento>.md`, con las áreas `general`, `backend` y `frontend`.
+
+## Cómo se usa
+
+1. Mira primero el código que toca tu tarea (cuando lo haya).
+2. Busca en la tabla qué documentos le afectan y lee solo esos.
+3. Sigue los «Lee además...» del final de algunos documentos.
+4. Si la wiki no responde, mira `docs/pendiente.md`. Si la pregunta está abierta, no la des por decidida: habladlo.
+
+Ejemplo: para crear la tabla de muebles se leen `backend/arquitectura/arquitectura.md`, `backend/arquitectura/datos.md` y `general/despliegue/desarrollo.md` (cómo se numeran las migraciones).
+
+## Cómo se usa con un agente de IA
+
+- `AGENTS.md` está en la raíz y es la entrada para el agente. Comprueba que tu herramienta lo carga al empezar.
+- No creéis ficheros `CLAUDE.md`: las instrucciones van en `AGENTS.md`.
+- Normalmente basta con pedir la tarea. Si ves que el agente se salta un documento, nómbraselo: «lee `agents_wiki/backend/arquitectura/datos.md` antes de seguir».
+
+## Cómo se mantiene
+
+### Cambiar o añadir contenido
+
+- Escribe en español. Los nombres de código (clases, tablas, endpoints) van en inglés.
+- Cada dato va en un solo documento; desde los demás se enlaza. Así no quedan dos versiones distintas.
+- Escribe reglas cortas y concretas, y solo lo que no se deduce del código.
+- Si creas un documento, añádelo al índice de `AGENTS.md` con su «antes de...». Sin esa línea, el agente no sabrá que existe.
+- Mantén `AGENTS.md` corto. Los detalles van en la wiki.
+- El repositorio es público: nada de secretos reales.
+- Las rutas se escriben entre comillas invertidas, como `docs/pendiente.md`.
+
+### Cerrar una pregunta pendiente
+
+1. Acordad la respuesta.
+2. Pasa la pregunta de `docs/pendiente.md` a `docs/decidido_1.md`, conservando su número Q. Los números no cambian.
+3. Actualiza el documento de `agents_wiki/` afectado. Este paso es el importante: es lo que se lee para trabajar.
+4. Si es una decisión de diseño, añade una entrada en `ADR.md`.
+5. Busca el número (por ejemplo `Q60`) en toda la documentación y quita los «está abierto».
+
+### Escribir un ADR
+
+En `agents_wiki/general/decisiones/ADR.md`, con este formato:
+
+```markdown
+## [AAAA-MM-DD] Título de la decisión
+**Contexto:** qué problema había.
+**Decisión:** qué hacemos.
+**Alternativas descartadas:** qué no hacemos y por qué.
+**Consecuencias:** qué implica.
+```
+
+Si una decisión cambia, cambia también el documento de la wiki que la aplica.
+
+## Git
+
+El git diario pasa por la skill `/do-git-flow`, en `.claude/skills/do-git-flow/`: `issue-create`, `issue-start N`, `update`, `commit`, `issue-finish N` y `publish`. Necesita `gh` con sesión iniciada y el permiso `project` (`gh auth refresh -s project`), la etiqueta `feature` y un único GitHub Project vinculado al repositorio, con las columnas Todo, In Progress y Done.
+
+## Lo que todavía está abierto
+
+- No hay código, así que `AGENTS.md` aún no tiene órdenes de compilar ni de probar. Hay que añadirlas cuando exista el build.
+- El resto de skills y agentes del proyecto está sin decidir (Q67).

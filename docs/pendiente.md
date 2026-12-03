@@ -2,7 +2,7 @@
 
 Decisiones abiertas de la sesión de preguntas. Cada una lleva la recomendación original. Las preguntas se hicieron en este orden, y los números no cambian. Las cerradas están en `decidido_1.md`. Las notas **Revisión (03/12)** se añadieron después, contrastando cada pregunta con el enunciado de la Tienda y los apuntes 7, 8 y 9. Q60 a Q68 son preguntas nuevas que salen de esa revisión.
 
-Orden sugerido: primero Q6, Q7 y Q8, que fijan el alcance del MVP. Q11 depende de ellas. Después, Q53 y Q56 a Q59, que salen de leer DWS (Q52, Q54 y Q55 ya están cerradas), Q60 a Q68 y las demás.
+Orden sugerido: primero Q6, Q7 y Q8, que fijan el alcance del MVP. Q11 depende de ellas. Después, Q57 y Q58, que salen de leer DWS (Q52 a Q56 y Q59 ya están cerradas), Q60 a Q68 y las demás.
 
 ---
 
@@ -112,20 +112,6 @@ El requisito común dice que la API de cada aplicación solo responde con una cl
 
 ## Arquitectura y calidad (salen de DWS)
 
-### Q53 — Objetos de valor
-¿Creamos en `domain` tipos propios para los conceptos con reglas (`Money`, `Iban`, el número de documento…), que validan al construirse y lanzan su propia excepción de dominio? ¿Los DTOs usan Jakarta Validation generada desde las restricciones de `openapi.yaml`, y el dominio nunca importa `jakarta.validation`?
-
-**Recomendación:** Sí. DWS separa el formato del contrato (presentación) de la validez para el negocio (dominio). `Money` es un decimal mayor que cero con dos decimales, y encaja con Q15.
-
-> **Revisión (03/12):** de acuerdo, con un cambio: `Money` debe aceptar 0 (mayor o igual que cero), porque «pagado» y «lo que falta por pagar» pueden valer 0. La condición «mayor que cero» va en el importe de `Payment`.
-
-### Q56 — Eventos y llamadas entre módulos
-¿Las llamadas entre módulos son síncronas, por `<Nombre>Module`, cuando el flujo necesita el resultado (emitir la factura al confirmar un pedido, avisar a compras)? ¿Usamos eventos de aplicación solo para lo auxiliar, y los mensajes de RabbitMQ entran como un listener que llama a un caso de uso?
-
-**Recomendación:** Sí. DWS dice que si el sistema queda inconsistente cuando la acción no ocurre, va en el flujo principal con una llamada síncrona. Una factura que falta deja el sistema inconsistente, así que no es un evento.
-
-> **Revisión (03/12):** de acuerdo.
-
 ### Q57 — Logs y operación
 ¿Usamos SLF4J con un filtro que ponga un `requestId` en el MDC, logs a fichero con rotación en producción (10 MB, 30 de historial), perfiles `dev` y `prod`, y nunca registramos contraseñas, tokens ni datos de tarjeta? ¿Y exponemos `/api/hola` como comprobación de salud, porque los scripts de despliegue lo consultan, y Actuator solo autenticado?
 
@@ -133,30 +119,14 @@ El requisito común dice que la API de cada aplicación solo responde con una cl
 
 > **Revisión (03/12):** de acuerdo.
 
-### Q58 — Llamadas salientes y concurrencia
-¿Usamos `RestClient` bloqueante para VISA, banco y fábrica, con los tiempos máximos de Q44, y activamos hilos virtuales con `spring.threads.virtual.enabled=true`? ¿Los servicios no guardan estado entre peticiones?
+### Q58 — Cliente HTTP para las llamadas salientes
+¿Usamos `RestClient` bloqueante para VISA, banco y fábrica, con los tiempos máximos de Q44?
 
-**Recomendación:** Sí. DWS escribe el dominio bloqueante y secuencial y deja que la infraestructura decida cómo se ejecuta. Con JDK 25 los hilos virtuales evitan que una llamada de 10 s a VISA ocupe un hilo del servidor, sin cambiar el código.
-
-> **Revisión (03/12):** de acuerdo. Además, Spring Boot 4.2 (decidido en Q3) marca `RestTemplate` como obsoleto, así que `RestClient` es lo que toca.
-
-### Q59 — Convenciones de base de datos
-¿Nombres de tabla en plural y snake_case (`orders`, `order_lines`, `customers`, `purchases`), sustituyendo `customer_order`? ¿Imagen `mariadb:11`, la de los temas 4 y 7, y no `mariadb:12`, que usa DWS?
-
-**Recomendación:** Sí. Con `orders` desaparece el problema de la palabra reservada. La imagen se queda en la 11 porque es la del despliegue de vuestro proyecto, y hay que usar la misma en local, en producción y en cualquier test.
-
-> **Revisión (03/12):** de acuerdo. Fijad una etiqueta exacta, la misma que use el despliegue del profesor, y no `mariadb:11` a secas, para que la versión no cambie sin que lo sepáis.
+**Recomendación:** Sí. Spring Boot 4.2 (decidido en Q3) marca `RestTemplate` como obsoleto. La parte de concurrencia de esta pregunta ya está cerrada en `decidido_1.md`.
 
 ---
 
 ## Datos y consistencia
-
-### Q18 y Q35 — Esquema y datos de prueba
-¿Flyway es el único dueño del esquema, con `spring.jpa.hibernate.ddl-auto=validate` y `spring.jpa.open-in-view=false`? ¿Las migraciones `V__` cubren el esquema, la carga del INE y el usuario `admin` en todos los entornos, y las `R__` repetibles cubren solo los datos de prueba, activas solo en el perfil de desarrollo, de modo que producción empieza vacía?
-
-**Recomendación:** Sí. Si Hibernate crea tablas en cada portátil acabáis con tres esquemas distintos, y producción no debe recibir muebles ni clientes de prueba. DWS pide las mismas dos propiedades y migraciones versionadas.
-
-> **Revisión (03/12):** de acuerdo. Ojo: Flyway vuelve a ejecutar una `R__` cada vez que cambia su contenido, así que los datos de prueba deben borrarse antes de insertarse (o insertarse sin duplicar).
 
 ### Q20 — Numeración de documentos
 ¿Generamos pedidos, facturas, albaranes y compras con contadores por tipo y año en una tabla de base de datos, con bloqueo de fila y dentro de la misma transacción que crea el documento, y con facturas correlativas sin huecos?

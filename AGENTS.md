@@ -15,6 +15,7 @@ Tienda de muebles online con una tienda pública y un panel para trabajadores; p
 - Los mensajes de las integraciones externas mantienen los nombres de campo de su contrato.
 
 ## Límites
+- El git de este repositorio pasa solo por `/do-git-flow` (no uses `git-flow` ni `git-auto`); fuera de ella, solo órdenes git de consulta.
 - No uses `git pull`, `--force`, `--no-verify`, `stash` ni `rebase`.
 - Nunca trabajes en `main`; la rama de integración es `develop`.
 - No guardes ni registres en logs datos de tarjeta.
