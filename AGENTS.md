@@ -9,6 +9,7 @@ Tienda de muebles online con una tienda pública y un panel para trabajadores; p
 ## Convenciones
 - Los ficheros markdown y las skills se escriben en español.
 - El código y los tests van en inglés (clases, tablas, endpoints, métodos y variables).
+- Los métodos y las variables Java van en `lowerCamelCase` (`findByEmail`); las clases, en `UpperCamelCase`.
 - Git (títulos de issues, mensajes de commit, ramas y slugs), la interfaz web y los PDF van en español.
 - Los importes son `BigDecimal` en Java y `DECIMAL(12,2)` en MariaDB; nunca `double`.
 - API first: escribe `openapi.yaml` antes que el código.
@@ -38,6 +39,10 @@ General:
 Backend:
 - `agents_wiki/backend/tecnologia/tecnologia.md`: antes de añadir una dependencia al backend.
 - `agents_wiki/backend/arquitectura/arquitectura.md`: antes de tocar el backend.
+- `agents_wiki/backend/arquitectura/capas/controller.md`: antes de tocar controladores o DTOs.
+- `agents_wiki/backend/arquitectura/capas/application.md`: antes de tocar casos de uso, `<Nombre>ModuleImpl` o transacciones.
+- `agents_wiki/backend/arquitectura/capas/domain.md`: antes de tocar modelos, objetos de valor o la validación.
+- `agents_wiki/backend/arquitectura/capas/persistence.md`: antes de tocar DAOs, repositorios, mappers o consultas.
 - `agents_wiki/backend/arquitectura/datos.md`: antes de tocar el esquema, las migraciones o las entidades.
 - `agents_wiki/backend/arquitectura/api_seguridad.md`: antes de tocar endpoints, errores o autenticación.
 - `agents_wiki/backend/integraciones/integraciones.md`: antes de trabajar en una integración con VISA, el banco, la fábrica o RabbitMQ.

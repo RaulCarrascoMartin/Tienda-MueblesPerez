@@ -36,7 +36,8 @@
 **Alternativas descartadas:** activar los hilos virtuales desde el principio.
 **Consecuencias:** una llamada lenta a una aplicación externa ocupa un hilo mientras espera; activarlos después no cambia el código.
 
-## [2026-12-03] Persistencia con Spring Data y transacciones en el caso de uso
+## [2026-12-03] Persistencia con Spring Data y transacciones en el caso de uso (sustituida el 2026-12-09)
+**Estado:** la parte de Spring Data queda sustituida por la decisión «Persistencia con DAOs y EntityManager»; sigue vigente que `@Transactional` delimita la unidad de trabajo en el caso de uso.
 **Contexto:** la wiki no fijaba cómo se accede a los datos ni dónde empieza una transacción, y el curso DWS sí lo muestra.
 **Decisión:** `<Nombre>RepositoryImpl` se apoya en repositorios de Spring Data, y `@Transactional` delimita la unidad de trabajo en el caso de uso.
 **Alternativas descartadas:** un DAO propio con `EntityManager`.
@@ -95,3 +96,9 @@
 **Decisión:** un issue, una rama y un worktree por tarea, fusionados en local con `issue-finish` y revisados por IA.
 **Alternativas descartadas:** pull requests.
 **Consecuencias:** quedan prohibidos `git pull`, `--force`, `--no-verify`, `stash` y `rebase`.
+
+## [2026-12-09] Persistencia con DAOs y EntityManager
+**Contexto:** la decisión del 2026-12-03 usaba repositorios de Spring Data y descartó el DAO propio.
+**Decisión:** no se usan repositorios de Spring Data. Cada módulo escribe en `persistence` una interfaz `<Nombre>Dao`, su implementación `<Nombre>DaoJpa` con `EntityManager`, las entidades `<Nombre>Entity` y un `<Nombre>PersistenceMapper` manual; `<Nombre>RepositoryImpl` implementa el repositorio del dominio con ellos. Se siguen las reglas de https://cesguiro.es/doku.php/clase/daw/dws/jpa (ver `arquitectura.md` del backend, «Persistencia», y `datos.md`, «Entidades JPA»).
+**Alternativas descartadas:** repositorios de Spring Data.
+**Consecuencias:** las consultas se escriben a mano (JPQL, `join fetch`); el `EntityManager` y los DAOs no salen de `persistence`; `@Transactional` sigue en el caso de uso; el starter `spring-boot-starter-data-jpa` se mantiene solo por Hibernate y JPA, y ArchUnit prohíbe `JpaRepository`.

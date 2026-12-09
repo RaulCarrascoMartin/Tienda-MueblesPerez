@@ -28,6 +28,10 @@ Todas las rutas de esta tabla cuelgan de `agents_wiki/`.
 | `general/decisiones/ADR.md` | tomar una decisión de diseño o proponer un cambio de arquitectura |
 | `backend/tecnologia/tecnologia.md` | añadir una dependencia al backend |
 | `backend/arquitectura/arquitectura.md` | tocar el backend |
+| `backend/arquitectura/capas/controller.md` | tocar controladores o DTOs |
+| `backend/arquitectura/capas/application.md` | tocar casos de uso, `<Nombre>ModuleImpl` o transacciones |
+| `backend/arquitectura/capas/domain.md` | tocar modelos, objetos de valor o la validación |
+| `backend/arquitectura/capas/persistence.md` | tocar DAOs, repositorios, mappers o consultas |
 | `backend/arquitectura/datos.md` | tocar el esquema, las migraciones o las entidades |
 | `backend/arquitectura/api_seguridad.md` | tocar endpoints, errores o autenticación |
 | `backend/integraciones/integraciones.md` | trabajar con VISA, el banco, la fábrica o RabbitMQ |

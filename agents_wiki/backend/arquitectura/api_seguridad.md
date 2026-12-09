@@ -3,11 +3,15 @@
 ## Contrato
 - El contrato está en `src/main/resources/openapi.yaml`; sube `info.version` cuando cambie la API.
 - Cada controlador implementa la interfaz generada desde el contrato.
-- Las restricciones de formato se escriben en `openapi.yaml`; el generador las convierte en anotaciones Jakarta Validation.
+- Las restricciones de formato se escriben en `openapi.yaml` (`required`, `maxLength`, `pattern`, `minimum`...); el generador las convierte en anotaciones Jakarta Validation, y así el contrato y la validación no se desincronizan.
+- Los controladores generados llevan `@Valid` en el cuerpo de la petición y en los DTO anidados; sin `@Valid` el DTO no se valida.
+- No se escriben constraints Jakarta a mano (por ejemplo `@ValidIban`): lo que no cabe en el contrato lo comprueba el objeto de valor del dominio.
 
 ## Errores
 - Los errores usan el esquema `Problem` (RFC 9457): `type`, `title`, `status`, `detail`.
-- Un `@RestControllerAdvice` central los construye: 400 con campo y motivo para el formato, y las excepciones de dominio traducidas al estado del contrato (por ejemplo 404 o 409).
+- Un `@RestControllerAdvice` central los construye: 400 con campo y motivo para el formato, y las excepciones de dominio traducidas al estado del contrato (por ejemplo 404, 409 o 422).
+- El 400 por `MethodArgumentNotValidException` lleva una lista `errors` con una cadena `campo: mensaje` por cada fallo. Todas las operaciones comparten este formato, que se prueba una sola vez en el manejador.
+- Las excepciones de los objetos de valor (`InvalidIbanException`...) las traduce el mismo manejador al estado que documente el contrato; el estado de cada una está por decidir.
 - Los 401 y 403 usan el mismo esquema `Problem`; como no pasan por el manejador central, los escribe la configuración de Spring Security (`AuthenticationEntryPoint` y `AccessDeniedHandler`).
 
 ## Paginación

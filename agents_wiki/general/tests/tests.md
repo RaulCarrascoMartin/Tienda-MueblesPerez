@@ -13,13 +13,15 @@ Referencia: https://logongas.es/doku.php?id=clase:daw:daw-proyecto:tema06
 
 ## `unit`
 - Un test por comportamiento (lo que devuelve, valida o lanza), en `<Clase>Test` (`OrderServiceTest`), con el caso descrito en `@DisplayName`.
-- Los repositorios se sustituyen por mocks. Los controladores y la persistencia se prueban con `api`.
+- Los repositorios se sustituyen por mocks; los DAOs no se prueban en `unit`. Los casos de persistencia que importan (borrado con `orphanRemoval`, actualización de líneas, ids ajenos, consultas con `join fetch`, rollback ante restricciones) se cubren con `api` o, como extra opcional, con `@DataJpaTest` y Testcontainers (`@AutoConfigureTestDatabase(replace = NONE)`, `flush()` y `clear()` antes de recargar). Los controladores y la persistencia se prueban con `api`.
 
 ## `arch`
 - Las clases acaban en `ArchTest`. Cada test explica en su `@DisplayName` y en un comentario qué comprueba, por qué y sus excepciones.
 - Reglas mínimas:
   - `domain` no depende de Spring, JPA, MapStruct ni `jakarta.validation`.
   - `controller` y `persistence` no dependen entre sí.
+  - `EntityManager`, las clases `*Dao`/`*DaoJpa` y las entidades `*Entity` solo se usan dentro de `..persistence..`, y nadie extiende `JpaRepository`.
+  - `domain` no depende de ninguna otra capa (`controller`, `application`, `persistence`) ni de ningún otro módulo.
   - Los controladores acaban en `Controller` y están en `..controller..`.
   - Las clases `<Nombre>RepositoryImpl` están en `..persistence..` e implementan una interfaz de `domain`.
   - No hay ciclos entre paquetes.

@@ -8,7 +8,8 @@
 
 ## Nombres
 - Las tablas van en plural y `snake_case`; las columnas, en `snake_case`.
-- Las clases Java van en singular y `PascalCase`. La tabla de abajo relaciona cada concepto con su tabla; la entidad JPA añade el sufijo `Entity` (`OrderEntity`) y declara la tabla con `@Table(name = "...")`.
+- Los atributos y métodos Java van en `lowerCamelCase` (`createdAt`, `findByEmail`) y se corresponden con columnas en `snake_case` (`created_at`).
+- Las clases Java van en singular y `UpperCamelCase`. La tabla de abajo relaciona cada concepto con su tabla; la entidad JPA añade el sufijo `Entity` (`OrderEntity`) y declara la tabla con `@Table(name = "...")`. La interfaz del DAO es `OrderDao` y su implementación, `OrderDaoJpa`.
 - `furniture` no tiene plural en inglés: la tabla se llama `furniture`.
 
 | Clase | Tabla |
@@ -36,9 +37,25 @@ Convenciones:
 - Las columnas booleanas llevan un prefijo como `is_` o `must_`: `is_active`, `must_change_password`.
 - Las restricciones de clave ajena se llaman `fk_<tabla>_<tabla referenciada>`: `fk_order_lines_orders`. Si hay dos hacia la misma tabla, se añade la columna al final.
 
+## Entidades JPA
+Referencia: https://cesguiro.es/doku.php/clase/daw/dws/jpa
+- Viven en `persistence.dao.entity`. Constructor sin argumentos `protected`; la clase y sus atributos persistentes no son `final`.
+- Acceso por campos (`@Id` sobre el campo) y encapsulados; no se mezcla con acceso por propiedades.
+- `@GeneratedValue(strategy = GenerationType.IDENTITY)` en las claves `BIGINT AUTO_INCREMENT`.
+- Los enums van con `@Enumerated(EnumType.STRING)`; renombrar una constante exige migrar los datos.
+- `@Column` (`nullable`, `length`, `precision`/`scale`) documenta, pero las restricciones reales están en las migraciones. Los importes: `@Column(precision = 12, scale = 2)` con `BigDecimal`.
+- Los objetos de valor con varias columnas usan `@Embeddable`/`@Embedded` y el mapper los convierte; no se vuelven entidades.
+- Relaciones: el propietario es el lado `@ManyToOne` con `@JoinColumn`; el inverso usa `mappedBy` con el nombre del atributo Java. Ambos lados se mantienen coherentes con `addX` y `removeX` en la entidad.
+- Todas las asociaciones se declaran `fetch = FetchType.LAZY` (también `@ManyToOne` y `@OneToOne`, que por defecto son `EAGER`) y se cargan con `join fetch` por caso de uso.
+- `cascade` y `orphanRemoval = true` solo para hijos que pertenecen en exclusiva al padre (`OrderEntity.lines`); nunca para entidades compartidas, y no sustituyen a `ON DELETE CASCADE`.
+- Si una relación muchos a muchos tiene atributos propios, es una entidad intermedia, no `@ManyToMany`.
+- Las relaciones entre módulos son identificadores, no asociaciones JPA.
+- `@Version` en las entidades con modificaciones concurrentes.
+
 ## Esquema y migraciones
 - Flyway es el único que cambia el esquema. Hibernate solo lo comprueba: `spring.jpa.hibernate.ddl-auto=validate`.
 - `spring.jpa.open-in-view=false`.
+- Sin Spring Data, las consultas las escribe cada DAO con `EntityManager` (JPQL o `find`). Las relaciones se cargan con `join fetch` dentro de la transacción del caso de uso, para evitar el problema N+1.
 - `db/migration` tiene las migraciones `V__` (esquema, carga del INE y usuario `admin`) y se ejecuta en todos los entornos.
 - `db/testdata` tiene las migraciones repetibles `R__` con los datos de prueba. Solo se activa en desarrollo y tests, con `spring.flyway.locations=classpath:db/migration,classpath:db/testdata` en el perfil `dev`.
 - Una `R__` se vuelve a ejecutar cuando cambia su contenido, así que debe poder repetirse sin duplicar datos.
