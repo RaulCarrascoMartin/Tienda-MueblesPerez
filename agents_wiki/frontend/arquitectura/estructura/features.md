@@ -1,0 +1,44 @@
+# Estructura del frontend: `features/`
+
+Una carpeta por funcionalidad (una opción del menú), en singular. Dentro van hasta tres carpetas, cada una con una subcarpeta por elemento, y solo si tienen contenido.
+
+| Carpeta | Qué va | Selector |
+|---|---|---|
+| `pages/` | Páginas que crea el router, más `<feature>.routes.ts`. Sin `.scss` | No |
+| `dialogs/` | Diálogos abiertos con `MatDialog.open`, cada uno con su `-service.ts` | No |
+| `components/` | Componentes de negocio reutilizables, los únicos con `.scss` propio | `mp-*` |
+
+```
+features/
+ ├─ product/
+ │   ├─ components/product-card/
+ │   └─ pages/                  product-list/, product-form/, product.routes.ts
+ ├─ cart/
+ │   ├─ components/cart-summary/
+ │   ├─ dialogs/cart-quantity-dialog/
+ │   └─ pages/                  cart/, cart.routes.ts
+ ├─ order/
+ │   ├─ components/order-card/
+ │   └─ pages/                  order-list/, order-form/, order.routes.ts
+ └─ admin/                      una subfuncionalidad por opción del menú
+     ├─ category/pages/         admin-category/, category.routes.ts
+     └─ user/pages/             admin-user/, user.routes.ts
+```
+
+## Reglas
+- Una página es un `.ts` que pide datos a `api/` y un `.html` que coloca componentes de `shared/`.
+- Los `dialogs/` solo existen donde hacen falta.
+- Una funcionalidad con varias partes en el menú tiene una carpeta por parte, cada una con sus propias `pages/`, `dialogs/` y `components/`; en la ruta, cuelgan de una ruta sin página que solo agrupa sus `children`.
+- Una funcionalidad puede usar los `components/` y `dialogs/` de otra, pero nunca importar sus `pages/`: a ellas se llega navegando con el router.
+- Los nombres llevan la funcionalidad por delante (`product-list`, `order-card`, `cart-quantity-dialog`).
+- El panel de trabajadores solo es accesible para los trabajadores (guard por rol).
+
+## Quién puede importar de quién
+
+| Carpeta | Puede importar de |
+|---|---|
+| `features/` | `shared/`, `api/` y los `components/` y `dialogs/` de otra funcionalidad |
+| `shared/common/` | `shared/ui/`, `core/` y `api/` |
+| `core/` | `api/` |
+| `shared/ui/` | solo `shared/ui/` |
+| `api/` | solo `api/` |

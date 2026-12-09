@@ -37,6 +37,12 @@ Todas las rutas de esta tabla cuelgan de `agents_wiki/`.
 | `backend/integraciones/integraciones.md` | trabajar con VISA, el banco, la fábrica o RabbitMQ |
 | `frontend/tecnologia/tecnologia.md` | añadir una dependencia al frontend |
 | `frontend/arquitectura/arquitectura.md` | tocar el frontend |
+| `frontend/arquitectura/estructura/raiz.md` | ver la raíz de `src/`, las rutas raíz y las reglas generales del frontend |
+| `frontend/arquitectura/estructura/api_core.md` | tocar `api/` o `core/` |
+| `frontend/arquitectura/estructura/shared.md` | tocar `shared/` |
+| `frontend/arquitectura/estructura/features.md` | tocar una funcionalidad o las dependencias entre carpetas |
+| `frontend/arquitectura/estructura/styles.md` | tocar el SASS, los tokens o el tema de Material |
+| `frontend/arquitectura/estilos/estilos.md` | crear un componente, una clase global o un layout, o decidir cómo se nombran los estilos |
 
 La estructura es siempre `agents_wiki/<área>/<tema>/<documento>.md`, con las áreas `general`, `backend` y `frontend`.
 

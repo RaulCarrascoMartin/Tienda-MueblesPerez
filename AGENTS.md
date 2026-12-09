@@ -50,6 +50,12 @@ Backend:
 Frontend:
 - `agents_wiki/frontend/tecnologia/tecnologia.md`: antes de añadir una dependencia al frontend.
 - `agents_wiki/frontend/arquitectura/arquitectura.md`: antes de tocar el frontend.
+- `agents_wiki/frontend/arquitectura/estructura/raiz.md`: antes de crear ficheros en `src/` o tocar las rutas raíz.
+- `agents_wiki/frontend/arquitectura/estructura/api_core.md`: antes de tocar `api/` o `core/`.
+- `agents_wiki/frontend/arquitectura/estructura/shared.md`: antes de tocar `shared/`.
+- `agents_wiki/frontend/arquitectura/estructura/features.md`: antes de tocar una funcionalidad del frontend.
+- `agents_wiki/frontend/arquitectura/estructura/styles.md`: antes de tocar el SASS o el tema de Material.
+- `agents_wiki/frontend/arquitectura/estilos/estilos.md`: antes de crear un componente, una clase global o un layout, o de decidir cómo se nombran los estilos.
 
 Preguntas abiertas:
 - `docs/pendiente.md`: antes de dar por hecho algo que los documentos anteriores no resuelven.

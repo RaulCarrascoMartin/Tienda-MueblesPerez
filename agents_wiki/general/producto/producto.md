@@ -26,22 +26,24 @@ Enunciado: https://logongas.es/doku.php?id=clase:daw:daw-proyecto:aplicaciones:t
 - VISA, el banco y la fábrica son aplicaciones de otros grupos; solo nos conectamos a ellas.
 
 ## Glosario
-| Español | Código |
+La clase va en singular y `UpperCamelCase`; la tabla, en plural y `snake_case` (ver `agents_wiki/backend/arquitectura/datos.md`).
+
+| Clase | Tabla |
 |---|---|
-| Cliente | `Customer` |
-| Trabajador | `Worker` |
-| Mueble | `Furniture` |
-| Categoría | `Category` |
-| Carrito | `Cart` |
-| Código de descuento | `DiscountCode` |
-| Pedido | `Order` (tabla `orders`) |
-| Pago | `Payment` |
-| Compra | `Purchase` |
-| Factura | `Invoice` |
-| Albarán | `DeliveryNote` |
-| Factura recibida | `ReceivedInvoice` |
-| Comunidad autónoma | `AutonomousCommunity` |
-| Provincia | `Province` |
-| Municipio | `Municipality` |
+| `Customer` | `customers` |
+| `Worker` | `workers` |
+| `Furniture` | `furniture` |
+| `Category` | `categories` |
+| `Cart` | `carts` |
+| `DiscountCode` | `discount_codes` |
+| `Order` | `orders` |
+| `Payment` | `payments` |
+| `Purchase` | `purchases` |
+| `Invoice` | `invoices` |
+| `DeliveryNote` | `delivery_notes` |
+| `ReceivedInvoice` | `received_invoices` |
+| `AutonomousCommunity` | `autonomous_communities` |
+| `Province` | `provinces` |
+| `Municipality` | `municipalities` |
 
 Estados de `Order`: `PENDING_PAYMENT` (Pendiente de pago), `RECEIVED` (Recibido), `PENDING_SECOND_PAYMENT` (Pendiente del segundo pago), `READY` (Preparado), `SHIPPED` (Enviado), `DELIVERED` (Entregado), `CANCELLED` (Cancelado).
