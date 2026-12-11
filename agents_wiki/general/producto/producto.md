@@ -3,7 +3,7 @@
 Enunciado: https://logongas.es/doku.php?id=clase:daw:daw-proyecto:aplicaciones:tienda
 
 ## Para qué sirve
-Muebles Pérez es una tienda de muebles por internet sin almacén propio: cada mueble se pide a la fábrica cuando el cliente lo compra, y la propia tienda lo entrega y lo monta con su furgoneta, por lo que un pedido tarda semanas en completarse. La aplicación cubre dos partes:
+Muebles Pérez vende muebles por internet a particulares, sin almacén propio: cada mueble se pide a la fábrica cuando el cliente lo compra, y la propia tienda lo entrega y lo monta con su furgoneta, por lo que un pedido tarda semanas en completarse. La aplicación cubre dos partes:
 - La tienda pública, donde el cliente busca muebles, compra, paga (con tarjeta a través de VISA o por transferencia, completo o en dos plazos del 50 %) y sigue su pedido mientras se fabrica y se envía.
 - El panel de trabajadores, donde el personal mantiene el catálogo, lleva cada pedido desde el pago hasta la entrega, compra a la fábrica y lleva la contabilidad (facturas emitidas y recibidas, IVA trimestral, caja).
 
@@ -27,12 +27,14 @@ El transporte y el montaje son parte del negocio, pero la aplicación no los ges
 - Los precios incluyen un 21 % de IVA.
 - Factura: base = total / 1,21 redondeada a céntimos; IVA = total − base.
 - No se entrega nada hasta que está todo pagado.
-- Un código de descuento por pedido, sin caducidad. Más del 10 % da una advertencia; más del 20 % no se permite.
+- Un código de descuento por pedido, sin caducidad: vale hasta que un trabajador lo da de baja. No se edita; para cambiarlo se da de baja y se crea uno nuevo. Más del 10 % avisa; más del 20 % no se permite.
 - Los pedidos conservan los precios del momento en que se hicieron.
 - Los muebles no se borran, se dan de baja.
 - Un pedido solo se puede cancelar antes del primer pago.
 - El carrito funciona sin sesión (en el navegador). Al iniciar sesión se guarda en la base de datos, sumando cantidades, y se vacía la copia del navegador.
-- Un cliente solo accede a sus propios datos.
+- Un cliente solo accede a sus propios datos; los trabajadores solo consultan los datos de los clientes, no los crean ni los editan.
+- Las facturas recibidas no se editan ni se borran.
+- Cuentas: el IVA a pagar del trimestre es el de las facturas emitidas menos el de las recibidas; la caja que debería haber es lo cobrado menos lo pagado, comparado con el saldo real del banco.
 
 ## Fuera del producto
 - VISA, el banco y la fábrica son aplicaciones de otros grupos; solo nos conectamos a ellas.
