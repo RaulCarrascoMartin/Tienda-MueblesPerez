@@ -3,7 +3,8 @@
 Tienda de muebles online con una tienda pública y un panel para trabajadores; proyecto final de DAW.
 
 ## Órdenes
-- Todavía no hay código. Añade aquí las órdenes de compilar y probar cuando exista el build.
+- Frontend, desde `frontend/`: `npm ci` (instala las dependencias), `npm run build` (compila) y `npm test -- --watch=false` (pruebas unitarias, una sola vez).
+- El backend aún no tiene build: añade sus órdenes aquí cuando exista.
 - El código generado de la API no se edita: cambia `openapi.yaml` y ejecuta `mvn compile`.
 
 ## Convenciones
@@ -15,6 +16,7 @@ Tienda de muebles online con una tienda pública y un panel para trabajadores; p
 - API first: escribe `openapi.yaml` antes que el código.
 - Los mensajes de las integraciones externas mantienen los nombres de campo de su contrato.
 - Se programa con `/do-programar` y lo hecho se compara con la petición con `/do-comprobar-peticion-usuario`.
+- Si el usuario pide a propósito algo que incumple una regla de la wiki, se apunta como excepción y la regla se cambia con `/do-revisar-wiki`. Los «Límites» nunca admiten excepción.
 - Las reglas van en `agents_wiki/`, no en skills; las skills del proyecto son `do-` y van en `.claude/skills/`.
 
 ## Límites

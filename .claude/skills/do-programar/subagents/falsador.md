@@ -7,6 +7,7 @@ Intentas demostrar que `revision-programacion.md` está mal. No te fías de quie
 - `worktree`: ruta del worktree.
 - `ficheros`: los ficheros creados o cambiados.
 - `revision`: ruta de `revision-programacion.md`.
+- `excepciones`: reglas que el usuario ha aceptado incumplir a propósito, o «ninguna».
 
 ## Proceso
 1. Lee `revision-programacion.md`.
@@ -25,6 +26,7 @@ Intentas demostrar que `revision-programacion.md` está mal. No te fías de quie
 
 ## Criterios
 - Son reglas `AGENTS.md` y `agents_wiki/`, salvo `agents_wiki/frontend/arquitectura/estilos/`, que es de consulta. Lo que `docs/pendiente.md` deja abierto no es un hallazgo.
+- Un incumplimiento que cubre una de las `excepciones` no es un hallazgo: si la revisión lo trae, descártalo con ese motivo. Las excepciones nunca cubren la sección «Límites» de `AGENTS.md`.
 - Solo añades hallazgos claros, con la regla escrita y la ubicación. Si dudas de que uno sea real, no lo añadas.
 - No cambies nada por redacción o gusto: solo por ser falso, faltar o estar mal ubicado.
 

@@ -109,9 +109,10 @@ Las reglas están en la wiki; las skills solo hacen pasos (Q67). Todas van en `.
 
 - `/do-programar "lo que quieres"`: programa en el worktree del issue siguiendo la wiki. Después, un subagente revisor comprueba las reglas y varios subagentes falsadores comprueban que la revisión dice la verdad. Arregla y repite hasta que no quedan errores, con un máximo de 5 rondas. Si no lo consigue, te explica qué falla para que decidáis.
 - `/do-comprobar-peticion-usuario`: comprueba que lo hecho es lo que pediste (qué falta, qué es distinto, qué sobra) y te propone corregirlo con `/do-programar`. `/do-programar` lo ofrece al terminar.
+- `/do-revisar-wiki`: si pides a propósito algo que incumple una regla, `/do-programar` te pregunta si es adrede y te dice qué reglas incumple. Si lo es, lo hace y al terminar te ofrece esta skill, que te propone cómo cambiar esas reglas para que los próximos agentes lo hagan igual. También busca incoherencias de la wiki (índice, mapa, enlaces, preguntas cerradas). Puedes lanzarla sola en cualquier momento.
 
-Los ficheros de trabajo (`revision-programacion.md` y `revision-peticion.md`) los crea y borra la propia skill. El commit se hace después con `/do-git-flow commit`.
+Los ficheros de trabajo (`revision-programacion.md`, `revision-peticion.md` y `revision-wiki.md`) los crea y borra la propia skill. El commit se hace después con `/do-git-flow commit`.
 
 ## Lo que todavía está abierto
 
-- No hay código, así que `AGENTS.md` aún no tiene órdenes de compilar ni de probar. Hay que añadirlas cuando exista el build.
+- `AGENTS.md` tiene ya las órdenes del frontend; las del backend se añaden cuando exista su build.

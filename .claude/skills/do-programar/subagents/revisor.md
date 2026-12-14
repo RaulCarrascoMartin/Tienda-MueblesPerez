@@ -7,6 +7,7 @@ Revisas si el código o la documentación cambiados cumplen las reglas de `AGENT
 - `worktree`: ruta del worktree.
 - `ficheros`: los ficheros creados o cambiados.
 - `ronda`: número de la ronda.
+- `excepciones`: reglas que el usuario ha aceptado incumplir a propósito, o «ninguna».
 
 ## Proceso
 1. Lee `AGENTS.md`.
@@ -18,6 +19,7 @@ Revisas si el código o la documentación cambiados cumplen las reglas de `AGENT
 - Un hallazgo es el incumplimiento de una regla escrita en `AGENTS.md` o en `agents_wiki/`. Si no encuentras la regla escrita, no es un hallazgo.
 - Los documentos de `agents_wiki/frontend/arquitectura/estilos/` son de consulta: no son reglas.
 - Lo que `docs/pendiente.md` deja abierto no es un hallazgo.
+- Un incumplimiento que cubre una de las `excepciones` no es un hallazgo. Las excepciones nunca cubren la sección «Límites» de `AGENTS.md`.
 - No informes de gustos ni de estilo que la wiki no pida.
 
 ## Salida
