@@ -2,63 +2,65 @@
 
 Vuelve al tema: [Tema 13: Angular, diálogos](../dialogos.md).
 
+El código está adaptado al proyecto: nombres en inglés, prefijo `mp-` y tokens `--mp-sys-*`. Los textos que ve el usuario siguen en español.
+
 ## 1.1 HTML del diálogo de mensaje
 
-Contenido de `dialogo-mensaje.html`.
+Contenido de `message-dialog.html`.
 
 ```html
-<mlt-dialogo [titulo]="data.titulo">
-  <p>{{ data.texto }}</p>
-</mlt-dialogo>
+<mp-dialog [title]="data.title">
+  <p>{{ data.text }}</p>
+</mp-dialog>
 ```
 
-## 1.2 Componente de contenido dialogo-mensaje
+## 1.2 Componente de contenido message-dialog
 
-Contenido de `dialogo-mensaje.ts`.
+Contenido de `message-dialog.ts`.
 
 ```ts
 import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 
-import { Dialogo } from '../../componentes/dialogo/dialogo';
+import { Dialog } from '../../components/dialog/dialog';
 
-export interface DatosDialogoMensaje {
-  titulo: string;
-  texto: string;
+export interface MessageDialogData {
+  title: string;
+  text: string;
 }
 
-// Muestra un texto en un diálogo. Se abre con DialogoMensajeService.open().
+// Shows a text in a dialog. Opened with MessageDialogService.open().
 @Component({
-  imports: [Dialogo],
-  templateUrl: './dialogo-mensaje.html',
+  imports: [Dialog],
+  templateUrl: './message-dialog.html',
 })
-export class DialogoMensaje {
-  readonly data = inject<DatosDialogoMensaje>(MAT_DIALOG_DATA);
+export class MessageDialog {
+  readonly data = inject<MessageDialogData>(MAT_DIALOG_DATA);
 }
 ```
 
-## 1.3 Servicio dialogo-mensaje-service
+## 1.3 Servicio message-dialog-service
 
-Contenido de `dialogo-mensaje-service.ts`.
+Contenido de `message-dialog-service.ts`.
 
 ```ts
 import { inject, Injectable } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 
-import { ConfiguracionDialogo } from '../../componentes/dialogo/dialogo';
-import { DatosDialogoMensaje, DialogoMensaje } from './dialogo-mensaje';
+import { DialogConfig } from '../../components/dialog/dialog';
+import { MessageDialog, MessageDialogData } from './message-dialog';
 
 @Injectable({ providedIn: 'root' })
-export class DialogoMensajeService {
+export class MessageDialogService {
   private readonly dialog = inject(MatDialog);
 
-  open(configuracion: ConfiguracionDialogo, texto: string): MatDialogRef<DialogoMensaje> {
-    const data: DatosDialogoMensaje = { titulo: configuracion.titulo, texto };
-    return this.dialog.open(DialogoMensaje, {
+  open(config: DialogConfig, text: string): MatDialogRef<MessageDialog> {
+    const data: MessageDialogData = { title: config.title, text };
+    return this.dialog.open(MessageDialog, {
       data,
-      width: configuracion.width ?? '480px',
-      maxWidth: configuracion.maxWidth ?? '90vw',
-      ariaLabel: configuracion.titulo,
+      width: config.width ?? '480px',
+      maxWidth: config.maxWidth ?? '90vw',
+      ariaLabel: config.title,
       autoFocus: 'dialog',
     });
   }
@@ -70,16 +72,16 @@ export class DialogoMensajeService {
 Uso del servicio desde una página o componente.
 
 ```ts
-private readonly dialogoMensajeService = inject(DialogoMensajeService);
+private readonly messageDialogService = inject(MessageDialogService);
 
-guardar(): void {
-  this.dialogoMensajeService.open({ titulo: 'Producto guardado' }, 'El producto se ha guardado correctamente.');
+save(): void {
+  this.messageDialogService.open({ title: 'Producto guardado' }, 'El producto se ha guardado correctamente.');
 }
 ```
 
-## 2.1 Fichero dialogo.ts
+## 2.1 Fichero dialog.ts
 
-Contenido de `dialogo.ts`.
+Contenido de `dialog.ts`.
 
 ```ts
 import { Component, input, ViewEncapsulation } from '@angular/core';
@@ -87,88 +89,88 @@ import { MatIconButton } from '@angular/material/button';
 import { MatDialogClose } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 
-export interface ConfiguracionDialogo {
-  titulo: string;
+export interface DialogConfig {
+  title: string;
   width?: string;
   maxWidth?: string;
 }
 
 @Component({
-  selector: 'mlt-dialogo',
+  selector: 'mp-dialog',
   imports: [MatDialogClose, MatIcon, MatIconButton],
-  templateUrl: './dialogo.html',
-  styleUrl: './dialogo.scss',
+  templateUrl: './dialog.html',
+  styleUrl: './dialog.scss',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'c-dialogo' },
+  host: { class: 'c-dialog' },
 })
-export class Dialogo {
-  readonly titulo = input.required<string>();
+export class Dialog {
+  readonly title = input.required<string>();
 }
 ```
 
-## 2.2 Fichero dialogo.html
+## 2.2 Fichero dialog.html
 
-Contenido de `dialogo.html`.
+Contenido de `dialog.html`.
 
 ```html
-<header class="c-dialogo__cabecera">
-  <h2 class="c-dialogo__titulo">{{ titulo() }}</h2>
+<header class="c-dialog__header">
+  <h2 class="c-dialog__title">{{ title() }}</h2>
   <button matIconButton type="button" mat-dialog-close aria-label="Cerrar">
     <mat-icon>close</mat-icon>
   </button>
 </header>
-<div class="c-dialogo__contenido"><ng-content /></div>
+<div class="c-dialog__content"><ng-content /></div>
 ```
 
-## 2.3 Fichero dialogo.scss
+## 2.3 Fichero dialog.scss
 
-Contenido de `dialogo.scss`.
+Contenido de `dialog.scss`.
 
 ```scss
-.c-dialogo {
-  // Tokens de diseño
-  --dialogo-padding: var(--mlt-sys-padding-5);
-  --dialogo-gap: var(--mlt-sys-margin-4);
-  --dialogo-cabecera-gap: var(--mlt-sys-margin-3);
-  --dialogo-titulo-margin: 0;
-  --dialogo-titulo-font-family: var(--mlt-sys-font-default);
-  --dialogo-titulo-font-size: var(--mlt-sys-font-size-6);
-  --dialogo-titulo-font-weight: var(--mlt-sys-font-weight-bold);
-  --dialogo-titulo-line-height: var(--mlt-sys-line-height-tight);
-  --dialogo-titulo-color: var(--mlt-sys-color-gris-1);
-  --dialogo-contenido-min-height: 0;
+.c-dialog {
+  // Design tokens
+  --dialog-padding: var(--mp-sys-padding-5);
+  --dialog-gap: var(--mp-sys-margin-4);
+  --dialog-header-gap: var(--mp-sys-margin-3);
+  --dialog-title-margin: 0;
+  --dialog-title-font-family: var(--mp-sys-font-default);
+  --dialog-title-font-size: var(--mp-sys-font-size-6);
+  --dialog-title-font-weight: var(--mp-sys-font-weight-bold);
+  --dialog-title-line-height: var(--mp-sys-line-height-tight);
+  --dialog-title-color: var(--mp-sys-color-gray-1);
+  --dialog-content-min-height: 0;
 
-  // Propiedades
+  // Properties
   box-sizing: border-box;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--dialogo-gap);
-  min-height: var(--dialogo-contenido-min-height);
-  padding: var(--dialogo-padding);
+  gap: var(--dialog-gap);
+  min-height: var(--dialog-content-min-height);
+  padding: var(--dialog-padding);
 
-  &__cabecera {
+  &__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--dialogo-cabecera-gap);
+    gap: var(--dialog-header-gap);
   }
 
-  &__titulo {
-    margin: var(--dialogo-titulo-margin);
-    font-family: var(--dialogo-titulo-font-family);
-    font-size: var(--dialogo-titulo-font-size);
-    font-weight: var(--dialogo-titulo-font-weight);
-    line-height: var(--dialogo-titulo-line-height);
-    color: var(--dialogo-titulo-color);
+  &__title {
+    margin: var(--dialog-title-margin);
+    font-family: var(--dialog-title-font-family);
+    font-size: var(--dialog-title-font-size);
+    font-weight: var(--dialog-title-font-weight);
+    line-height: var(--dialog-title-line-height);
+    color: var(--dialog-title-color);
     overflow-wrap: anywhere;
   }
 
-  &__contenido {
+  &__content {
     display: flex;
     flex: 1;
     flex-direction: column;
-    min-height: var(--dialogo-contenido-min-height);
+    min-height: var(--dialog-content-min-height);
   }
 }
 ```
@@ -183,9 +185,9 @@ Contenido de `styles/s02_vendor/material/_dialog.scss`.
 html {
   @include mat.dialog-overrides(
     (
-      container-shape: var(--mlt-sys-border-radius-4),
-      container-color: var(--mlt-sys-color-blanco-9),
-      container-elevation-shadow: var(--mlt-sys-box-shadow-5),
+      container-shape: var(--mp-sys-border-radius-4),
+      container-color: var(--mp-sys-color-white-9),
+      container-elevation-shadow: var(--mp-sys-box-shadow-5),
     )
   );
 }
@@ -200,89 +202,89 @@ src/
  ├─ app/
  │  └─ shared/
  │     └─ ui/
- │        └─ componentes/
- │           └─ dialogo/ 
- │              ├─ dialogo.ts
- │              ├─ dialogo.html
- │              └─ dialogo.scss
+ │        └─ components/
+ │           └─ dialog/
+ │              ├─ dialog.ts
+ │              ├─ dialog.html
+ │              └─ dialog.scss
  └─ styles/
     └─ s02_vendor/
        └─ material/
           └─ _dialog.scss
 ```
 
-## 3.1 Componente dialogo-confirmar
+## 3.1 Componente confirm-dialog
 
-Contenido de `dialogo-confirmar.ts`.
+Contenido de `confirm-dialog.ts`.
 
 ```ts
 import { Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogClose } from '@angular/material/dialog';
 
-import { Dialogo } from '../../componentes/dialogo/dialogo';
+import { Dialog } from '../../components/dialog/dialog';
 
-export interface DatosDialogoConfirmar {
-  titulo: string;
-  texto: string;
+export interface ConfirmDialogData {
+  title: string;
+  text: string;
 }
 
-// Pregunta antes de una acción que no tiene vuelta atrás. Se abre con DialogoConfirmarService.open(), que
-// devuelve true solo si se pulsa el botón de aceptar.
+// Asks before an action that cannot be undone. Opened with ConfirmDialogService.open(), which
+// returns true only if the accept button is pressed.
 @Component({
-  imports: [Dialogo, MatButton, MatDialogClose],
-  templateUrl: './dialogo-confirmar.html',
+  imports: [Dialog, MatButton, MatDialogClose],
+  templateUrl: './confirm-dialog.html',
 })
-export class DialogoConfirmar {
-  readonly data = inject<DatosDialogoConfirmar>(MAT_DIALOG_DATA);
+export class ConfirmDialog {
+  readonly data = inject<ConfirmDialogData>(MAT_DIALOG_DATA);
 }
 ```
 
-## 3.2 HTML dialogo-confirmar
+## 3.2 HTML confirm-dialog
 
-Contenido de `dialogo-confirmar.html`.
+Contenido de `confirm-dialog.html`.
 
 ```html
-<mlt-dialogo [titulo]="data.titulo">
-  <p>{{ data.texto }}</p>
+<mp-dialog [title]="data.title">
+  <p>{{ data.text }}</p>
   <div class="l-flex l-flex--justify-content-flex-end l-flex--gap-3">
     <button matButton type="button" [mat-dialog-close]="false">Cancelar</button>
     <button matButton="filled" type="button" [mat-dialog-close]="true">Aceptar</button>
   </div>
-</mlt-dialogo>
+</mp-dialog>
 ```
 
-## 3.3 Servicio dialogo-confirmar-service
+## 3.3 Servicio confirm-dialog-service
 
-Contenido de `dialogo-confirmar-service.ts`.
+Contenido de `confirm-dialog-service.ts`.
 
 ```ts
 import { inject, Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfiguracionDialogo } from '../../componentes/dialogo/dialogo';
-import { DatosDialogoConfirmar, DialogoConfirmar } from './dialogo-confirmar';
+import { DialogConfig } from '../../components/dialog/dialog';
+import { ConfirmDialog, ConfirmDialogData } from './confirm-dialog';
 
 @Injectable({ providedIn: 'root' })
-export class DialogoConfirmarService {
+export class ConfirmDialogService {
   private readonly dialog = inject(MatDialog);
 
-  /** `true` solo si se pulsa el botón de aceptar; Cancelar, la ×, Escape o el fondo dan `false`. */
-  async open(configuracion: ConfiguracionDialogo, texto: string): Promise<boolean> {
-    const data: DatosDialogoConfirmar = { titulo: configuracion.titulo, texto };
-    const referencia = this.dialog.open<DialogoConfirmar, DatosDialogoConfirmar, boolean>(
-      DialogoConfirmar,
+  /** `true` only if the accept button is pressed; Cancel, the ×, Escape or the backdrop give `false`. */
+  async open(config: DialogConfig, text: string): Promise<boolean> {
+    const data: ConfirmDialogData = { title: config.title, text };
+    const dialogRef = this.dialog.open<ConfirmDialog, ConfirmDialogData, boolean>(
+      ConfirmDialog,
       {
         data,
-        width: configuracion.width ?? '480px',
-        maxWidth: configuracion.maxWidth ?? '90vw',
-        ariaLabel: configuracion.titulo,
+        width: config.width ?? '480px',
+        maxWidth: config.maxWidth ?? '90vw',
+        ariaLabel: config.title,
         role: 'alertdialog',
         autoFocus: 'dialog',
       },
     );
-    return (await firstValueFrom(referencia.afterClosed())) === true;
+    return (await firstValueFrom(dialogRef.afterClosed())) === true;
   }
 }
 ```
@@ -292,15 +294,15 @@ export class DialogoConfirmarService {
 Uso del diálogo de confirmación desde un componente.
 
 ```ts
-private readonly dialogoConfirmarService = inject(DialogoConfirmarService);
+private readonly confirmDialogService = inject(ConfirmDialogService);
 
-async borrar(): Promise<void> {
-  const aceptado = await this.dialogoConfirmarService.open({ titulo: 'Borrar producto' },'Se borrará el producto y no se podrá recuperar.',);
+async delete(): Promise<void> {
+  const accepted = await this.confirmDialogService.open({ title: 'Borrar producto' }, 'Se borrará el producto y no se podrá recuperar.');
 
-  if (aceptado) {
-    // Pulsó Aceptar: true
+  if (accepted) {
+    // Accept pressed: true
   } else {
-    // Pulsó Cancelar, la ×, Escape o el fondo: false
+    // Cancel, the ×, Escape or the backdrop: false
   }
 }
 ```

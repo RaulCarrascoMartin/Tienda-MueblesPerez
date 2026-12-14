@@ -6,23 +6,21 @@ Refleja el API del backend: una carpeta por controller, en kebab-case y sin la p
 ```
 api/
 ├─ api.ts                       datos comunes a toda la API
+├─ generated/                   modelos generados desde openapi.yaml (no se edita)
 ├─ product/                     ProductController
 │   ├─ product-api.ts
-│   ├─ product-api.spec.ts
-│   └─ product.model.ts
-├─ order/                       OrderController
-│   ├─ order-api.ts
-│   ├─ order-api.spec.ts
-│   └─ order.model.ts
-└─ views/
-    └─ statistics.model.ts      modelos que devuelven varios controllers
+│   └─ product-api.spec.ts
+└─ order/                       OrderController
+    ├─ order-api.ts
+    └─ order-api.spec.ts
 ```
 
 - `api.ts` tiene la URL base `API_BASE_URL`, la función `apiUrl()` que monta las URL y `mensajesError()`, que extrae los mensajes de una respuesta de error.
-- Cada carpeta de controller tiene su servicio `<controller>-api.ts`, su `.spec.ts` y sus `.model.ts`.
-- `views/` existe para que ninguna carpeta de controller dependa de otra.
-- Los servicios son `@Injectable({ providedIn: 'root' })` y sus métodos devuelven `httpResource`: `getProducts()`, `getProduct(id: Signal<number>)`.
-- El cliente se genera desde `openapi.yaml` y el código generado no se edita.
+- **Se genera** desde `openapi.yaml` solo `generated/`: los modelos, es decir, los tipos de los DTO. No se edita a mano; si cambia la API, se cambia `openapi.yaml` y se vuelve a generar.
+- **Se escriben a mano** los servicios `<controller>-api.ts`, uno por carpeta de controller con su `.spec.ts`. Importan los modelos de `generated/`.
+- Los servicios son `@Injectable({ providedIn: 'root' })`:
+  - Las lecturas devuelven `httpResource`: `getProducts()`, `getProduct(id: Signal<number>)`.
+  - Las escrituras (crear, editar, borrar) usan `HttpClient`, porque `httpResource` solo sirve para leer.
 
 ## `core/`
 Servicios sin interfaz comunes a toda la app, cada uno en la carpeta de su tema. Hoy solo existe `auth/`:

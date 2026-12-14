@@ -25,7 +25,7 @@ shared/
 | `mp-edit-field` | `mat-form-field` y `matInput` | Etiqueta, campo y ver contraseña |
 | `mp-loading` | `mat-progress-bar` | Barra al cargar, errores y contenido al terminar |
 | `mp-resource` | `mp-loading` | Recibe un `httpResource` de `api/` |
-| `mp-dialog` | `mat-dialog-close` | Marco de los diálogos: título y botón de cerrar |
+| `mp-dialog` | HTML propio; solo el botón × usa `mat-dialog-close` | Marco de los diálogos: título y botón de cerrar |
 | `mp-title`, `mp-text`, `mp-messages`, `mp-read-field` | HTML propio | Material no tiene equivalente |
 
 - Excepción: el botón `<button button>` no usa `matButton`; tiene su CSS con BEM y tokens, copiando medidas y estados de Material 3 pero no sus clases.

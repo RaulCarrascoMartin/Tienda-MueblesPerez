@@ -3,7 +3,7 @@
 Referencia: https://logongas.es/doku.php?id=clase:daw:diw:angular-estructura-carpetas
 
 ```
-front/
+frontend/
  └─ src/
     ├─ app/
     │  ├─ app.config.ts   providers de toda la app
@@ -24,8 +24,11 @@ front/
 - Los componentes los pone Angular Material: no se programan tablas, tarjetas, campos, menús ni diálogos. Se usan los de Material y se cambia su aspecto con tokens (ver `styles.md`).
 - Un componente propio solo se crea si Material no lo tiene (título, mensajes de error, campo de solo lectura) o si el mismo código de Material se repite en muchas páginas. Un componente que solo envuelve a uno de Material sobra (`mat-icon` se usa directamente).
 - Los selectores llevan el prefijo `mp-`.
-- Los nombres de carpetas, ficheros y clases van en inglés (convención del proyecto); los textos visibles, en español.
-- Las carpetas van en singular y en kebab-case; las URL, en plural y en kebab-case (`/products`, `/orders/:id`).
+- Idioma, con el criterio de `AGENTS.md`:
+  - En español va todo lo que ve cualquier usuario de la web, sea cliente o trabajador, incluidas las URL del navegador: `/tienda/productos`, `/panel/pedidos/:id`.
+  - En inglés va lo que solo ve quien lee el código: carpetas, ficheros, clases, clases CSS y los endpoints de la API (`/api/...`).
+- Las carpetas van en singular y en kebab-case; las URL, en kebab-case. La carpeta no tiene por qué llamarse como la URL: `features/product/` puede servir la ruta `productos`.
+- Los componentes se nombran por lo que hacen, de forma descriptiva. Si se reutilizan para varias cosas, el nombre es general: `icon-button` y no `close-button` si también sirve para abrir.
 
 ## `app.config.ts`
 - `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)` y `provideHttpClient(withInterceptors([authInterceptor]))`.

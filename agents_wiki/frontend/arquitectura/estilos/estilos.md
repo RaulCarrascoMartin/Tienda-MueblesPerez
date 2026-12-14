@@ -1,10 +1,10 @@
 # Estilos y sistema de diseño: material de referencia
 
-Resúmenes de los temas 11 a 19 del curso DIW (logongas.es, `clase:daw:diw:*`) sobre componentes Angular y sistema de diseño. Es material de consulta: lo que manda para el proyecto está en `../estructura/styles.md`. Cada resumen acaba con "Para Muebles Pérez", con reglas derivadas que son propuestas hasta que se pasen a la wiki.
+Resúmenes de los temas 11 a 19 del curso DIW (logongas.es, `clase:daw:diw:*`) sobre componentes Angular y sistema de diseño. Es material de consulta: lo que manda para el proyecto está en `../estructura/`, sobre todo en `styles.md` y `diseno.md`. Cada resumen acaba con "Para Muebles Pérez", con reglas derivadas; las aprobadas ya están en `../estructura/diseno.md`, y si alguna no coincide, manda `estructura/`.
 
 Los resúmenes no llevan código: cada bloque está en `examples/<nombre>Example.md` (por ejemplo `examples/componentesExample.md`) y el resumen lo enlaza en su sitio. Abre el Example solo cuando necesites el código.
 
-Léelo antes de crear un componente, una clase global o un layout, o de decidir cómo se nombran y se organizan los estilos.
+Consúltalo si necesitas el porqué de una regla o un ejemplo. Ojo: el curso usa nombres en español (`c-boton`, `paginas/`) y el prefijo `mlt-`; en el proyecto no se copian.
 
 | Documento | Cuándo leerlo |
 |---|---|

@@ -55,7 +55,8 @@ Frontend:
 - `agents_wiki/frontend/arquitectura/estructura/shared.md`: antes de tocar `shared/`.
 - `agents_wiki/frontend/arquitectura/estructura/features.md`: antes de tocar una funcionalidad del frontend.
 - `agents_wiki/frontend/arquitectura/estructura/styles.md`: antes de tocar el SASS o el tema de Material.
-- `agents_wiki/frontend/arquitectura/estilos/estilos.md`: antes de crear un componente, una clase global o un layout, o de decidir cómo se nombran los estilos.
+- `agents_wiki/frontend/arquitectura/estructura/diseno.md`: antes de crear un componente, una clase global, un layout o un diálogo, o de decidir cómo se nombran los estilos.
+- `agents_wiki/frontend/arquitectura/estilos/estilos.md`: consúltalo si necesitas el porqué o un ejemplo.
 
 Preguntas abiertas:
 - `docs/pendiente.md`: antes de dar por hecho algo que los documentos anteriores no resuelven.

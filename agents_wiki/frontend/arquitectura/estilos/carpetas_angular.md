@@ -201,7 +201,7 @@ Ese comando trae los 5 skills. Si solo quieres este, descarga el repositorio y c
 
 ## Para Muebles Pérez
 
-- El código va en inglés (carpetas, ficheros, clases, selectores, rutas técnicas) y la interfaz en español. Aquí el curso difiere de la wiki: usa nombres en español (`paginas/`, `dialogos/`, `componentes/`, `mlt-*`); la wiki del proyecto usa `pages/`, `dialogs/`, `components/`, el prefijo `mp-` y URL en plural en inglés (`/products`, `/orders/:id`).
+- El código va en inglés (carpetas, ficheros, clases, selectores, rutas técnicas) y la interfaz en español. Aquí el curso difiere de la wiki: usa nombres en español (`paginas/`, `dialogos/`, `componentes/`, `mlt-*`); la wiki del proyecto usa `pages/`, `dialogs/`, `components/`, el prefijo `mp-` y URL en español (`/tienda/productos`, `/panel/pedidos/:id`).
 - Respeta el sentido de las dependencias, igual que `estructura/features.md`: `features` -> `shared`, `api` y `components`/`dialogs` de otra funcionalidad (nunca sus `pages/`); `shared/common` -> `shared/ui`, `core`, `api`; `core` -> `api`; `shared/ui` y `api` solo de sí mismas.
 - En SASS los tokens son `--mp-sys-*` (el curso usa `--mlt-sys-*`) y todo se cambia con los `*-overrides` de Material; nunca se tocan las clases `.mdc-*` ni `.mat-mdc-*`. Los colores se cambian en `s01_utilities/_variables.scss`.
 - Crea un componente propio solo si Material no lo cubre o el marcado se repite; las páginas no llevan `.scss`. Otras diferencias: la wiki añade el guard por rol para el panel de trabajadores y desglosa en `core/auth/` los ficheros de guards e interceptor, que el árbol del curso no muestra.

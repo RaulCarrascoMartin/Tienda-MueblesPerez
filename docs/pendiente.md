@@ -212,3 +212,12 @@ Se evalúa (requisitos no funcionales) y de momento solo está decidida `/do-git
 La sección de contratos de `decidido_1.md` pone `spring-boot-starter-amqp`, pero en Spring Boot 4.2 el módulo `spring-boot-amqp` pasó a llamarse `spring-boot-rabbitmq`.
 
 **Recomendación:** comprobar el nombre del starter al crear el `pom.xml` y corregirlo en `decidido_1.md`.
+
+---
+
+## Nuevas (salen de la revisión de frontend del 14/12)
+
+### Q69 — Nombres de dominio en los ejemplos de `features/` y `api/` del frontend
+`estructura/api_core.md` y `estructura/features.md` traducen literalmente el ejemplo de tienda del propio curso (`producto/`, `carrito/`, `pedido/`, `administracion/categoria`, `administracion/usuario`) a `product/`, `cart/`, `order/`, `admin/category/`, `admin/user/`. Pero el glosario de `producto.md` no tiene ninguna clase `Product` ni `User`: el mueble es `Furniture` y el personal es `Worker`. Tampoco aparece la gestión del INE (`AutonomousCommunity`, `Province`, `Municipality`), que Q7 deja fuera del MVP pero es obligatoria en la entrega final, y que es justo el ejemplo base del propio curso (`ComunidadAutonomaController`, `MunicipioController`).
+
+**Recomendación:** renombrar los ejemplos a los sustantivos reales del dominio (`furniture/`, `FurnitureController`, `features/furniture/`; sustituir `admin/user` por algo ligado a `Worker`, no a un `User` genérico que no existe en el contrato) y añadir la gestión del INE como otra subfuncionalidad de `panel`/`administracion`, para que quien construya `features/` no copie nombres que no existen en el contrato.

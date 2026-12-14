@@ -42,3 +42,7 @@ features/
 | `core/` | `api/` |
 | `shared/ui/` | solo `shared/ui/` |
 | `api/` | solo `api/` |
+| `styles/` | solo `styles/` y `@angular/material`; nunca `app/` |
+
+- Las carpetas de `styles/` van en orden, de `s01` a `s06`. `s01_utilities` no genera CSS y la usan las demás.
+- El `.scss` de un componente puede hacer `@use` de `s01_utilities` y usar los tokens `var(--mp-sys-*)`. En su HTML puede usar las clases `l-` y `g--`.
