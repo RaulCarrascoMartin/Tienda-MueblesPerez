@@ -1,0 +1,294 @@
+openapi: 3.0.3
+info:
+  title: Muebles Pérez API
+  version: 1.0.0
+  description: Contrato de la API de Muebles Pérez.
+servers:
+  - url: /api
+
+tags:
+  - name: Healthcheck
+    description: Comprobación de salud de la aplicación.
+  - name: AutonomousCommunities
+    description: Consulta de las comunidades autónomas del INE.
+  - name: Provinces
+    description: Consulta de las provincias del INE.
+  - name: Municipalities
+    description: Consulta de los municipios del INE.
+
+paths:
+  /hola:
+    get:
+      operationId: getHola
+      tags:
+        - Healthcheck
+      summary: Comprueba que la aplicación responde.
+      security: []
+      responses:
+        "200":
+          description: La aplicación responde correctamente.
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: hola
+
+  /autonomous-communities:
+    get:
+      operationId: getAutonomousCommunities
+      tags:
+        - AutonomousCommunities
+      summary: Lista todas las comunidades autónomas.
+      security: []
+      responses:
+        "200":
+          description: Lista de comunidades autónomas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AutonomousCommunity"
+
+  /provinces:
+    get:
+      operationId: getProvinces
+      tags:
+        - Provinces
+      summary: Lista las provincias, opcionalmente filtradas por comunidad autónoma.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/CommunityCodeQuery"
+      responses:
+        "200":
+          description: Lista de provincias. Si communityCode no existe, la lista va vacía.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Province"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /provinces/{code}:
+    get:
+      operationId: getProvinceByCode
+      tags:
+        - Provinces
+      summary: Obtiene una provincia por su código.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/ProvinceCodePath"
+      responses:
+        "200":
+          description: La provincia solicitada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Province"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /municipalities:
+    get:
+      operationId: getMunicipalities
+      tags:
+        - Municipalities
+      summary: Lista los municipios de una provincia.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/ProvinceCodeQueryRequired"
+      responses:
+        "200":
+          description: Lista de municipios. Si provinceCode no existe, la lista va vacía.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Municipality"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /municipalities/{code}:
+    get:
+      operationId: getMunicipalityByCode
+      tags:
+        - Municipalities
+      summary: Obtiene un municipio por su código.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/MunicipalityCodePath"
+      responses:
+        "200":
+          description: El municipio solicitado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Municipality"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    CommunityCodeQuery:
+      name: communityCode
+      in: query
+      required: false
+      description: Filtra las provincias por el código de su comunidad autónoma.
+      schema:
+        type: string
+        pattern: ^\d{2}$
+    ProvinceCodeQueryRequired:
+      name: provinceCode
+      in: query
+      required: true
+      description: Código de la provincia cuyos municipios se listan.
+      schema:
+        type: string
+        pattern: ^\d{2}$
+    ProvinceCodePath:
+      name: code
+      in: path
+      required: true
+      description: Código de la provincia.
+      schema:
+        type: string
+        pattern: ^\d{2}$
+    MunicipalityCodePath:
+      name: code
+      in: path
+      required: true
+      description: Código del municipio.
+      schema:
+        type: string
+        pattern: ^\d{5}$
+
+  schemas:
+    Problem:
+      type: object
+      description: Error según RFC 9457.
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+        errors:
+          type: array
+          description: 'Lista de errores de formato, uno por campo, como "campo: mensaje".'
+          items:
+            type: string
+
+    Page:
+      type: object
+      description: Formato de página reutilizable para listados paginados. No se usa todavía en el INE.
+      properties:
+        page:
+          type: integer
+          minimum: 0
+        size:
+          type: integer
+          minimum: 1
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+
+    AutonomousCommunity:
+      type: object
+      required:
+        - code
+        - name
+      properties:
+        code:
+          type: string
+          pattern: ^\d{2}$
+        name:
+          type: string
+
+    Province:
+      type: object
+      required:
+        - code
+        - name
+        - communityCode
+      properties:
+        code:
+          type: string
+          pattern: ^\d{2}$
+        name:
+          type: string
+        communityCode:
+          type: string
+          pattern: ^\d{2}$
+
+    Municipality:
+      type: object
+      required:
+        - code
+        - name
+        - provinceCode
+      properties:
+        code:
+          type: string
+          pattern: ^\d{5}$
+        name:
+          type: string
+        provinceCode:
+          type: string
+          pattern: ^\d{2}$
+
+  responses:
+    BadRequest:
+      description: Petición mal formada o datos con formato inválido.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    NotFound:
+      description: El recurso solicitado no existe.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    UnprocessableContent:
+      description: La petición es válida pero incumple una regla de negocio.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Unauthorized:
+      description: Falta autenticación o el token no es válido.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Forbidden:
+      description: La persona autenticada no tiene permiso para esta operación.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+
+security:
+  - bearerAuth: []
