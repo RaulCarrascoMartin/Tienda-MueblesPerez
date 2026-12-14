@@ -199,15 +199,6 @@ El glosario traduce los estados de `Order`, pero no los de `Purchase`, que son l
 
 **Recomendación:** añadirlos al glosario: `PENDING_PAYMENT`, `RECEIVED`, `IN_MANUFACTURING`, `PENDING_SECOND_PAYMENT`, `READY`, `SHIPPED`, `DELIVERED` y `CANCELLED`. El subestado se guarda tal cual llega, como `String`.
 
-### Q67 — Arnés de agentes
-Se evalúa (requisitos no funcionales) y de momento solo está decidida `/do-git-flow`. Falta decidir lo de los apuntes 7, 8 y 9.
-
-**Recomendación:**
-- `AGENTS.md` en la raíz, corto (mejor menos de 60 líneas): qué es el proyecto, órdenes, convenciones que no se deducen del código, límites y el índice de `agents_wiki/` con cuándo leer cada documento (rutas entre comillas invertidas, nunca con `@`).
-- `agents_wiki/` con `producto.md`, `tecnologia.md`, `arquitectura.md`, `despliegue.md` y `ADR.md`. `decidido_1.md` se reparte ahí: el stack a `tecnologia.md`, módulos y capas a `arquitectura.md`, y cada decisión con sus alternativas descartadas a `ADR.md`.
-- Ningún `CLAUDE.md`, con un test que falle si aparece uno.
-- Skills de conocimiento `k-` (por ejemplo `k-modulos`, `k-tests`, `k-openapi`) y agentes `do-` (por ejemplo `do-crear-modulo`), con sus subagentes en `subagents/` que responden `PASS` o `FAIL`.
-
 ### Q68 — Dependencia de RabbitMQ en Spring Boot 4.2
 La sección de contratos de `decidido_1.md` pone `spring-boot-starter-amqp`, pero en Spring Boot 4.2 el módulo `spring-boot-amqp` pasó a llamarse `spring-boot-rabbitmq`.
 

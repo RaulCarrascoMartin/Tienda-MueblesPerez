@@ -57,6 +57,20 @@ Seguís el flujo del tema 3, con la skill `/do-git-flow`:
 - Prohibidos: `git pull`, `--force`, `--no-verify`, `stash` y `rebase`.
 - El repositorio de la aplicación debe ser público.
 
+## Arnés de agentes (Q67, cerrada el 14/12)
+
+Sale de los apuntes 7, 8 y 9:
+- **`AGENTS.md`** en la raíz, corto: qué es el proyecto, órdenes, convenciones que no se deducen del código, límites y el índice de `agents_wiki/` con cuándo leer cada documento.
+- **Ningún `CLAUDE.md`.** Cuando haya código, un test fallará si aparece uno.
+- **El conocimiento va en `agents_wiki/`, no en skills.** Se descartan las skills de conocimiento `k-` (`k-modulos`, `k-tests`, `k-openapi`): repetirían la wiki y acabarían diciendo cosas distintas.
+- **Las acciones van en skills `do-`**, en `.claude/skills/<skill>/`, con sus subagentes en `subagents/`. Una skill `do-` no copia reglas: manda leer la wiki.
+- **Skills del proyecto:**
+  - `/do-git-flow`: todo el git (Q12).
+  - `/do-programar`: programa siguiendo la wiki y lo revisa en bucle con subagentes nuevos. Un revisor comprueba solo las reglas de la wiki y escribe `revision-programacion.md`; una cadena de falsadores comprueba si esa revisión es cierta. Máximo 5 rondas y 5 falsadores seguidos; al llegar a un tope, explica al usuario qué falla y por qué se repite, y le pide una solución.
+  - `/do-comprobar-peticion-usuario`: con el mismo par revisor y falsador, comprueba si lo hecho es lo que pidió el usuario y le propone corregirlo con `/do-programar`.
+- Cada revisor y cada falsador es un subagente nuevo, porque quien ha escrito algo tiende a darlo por bueno.
+- Para Angular se usan además las skills externas `angular-developer` (de `angular/skills`) y `angular-material-developer` (de `mofirojean/angular-ui-skills`), copiadas tal cual en `.claude/skills/` (ver `agents_wiki/frontend/arquitectura/estructura/raiz.md`). Son la excepción a las skills en español porque no son nuestras, y si chocan con la wiki, manda la wiki.
+
 ## Pruebas y entorno (Q33)
 
 - **Entorno local:** la base de datos va en Docker. El backend y el frontend se ejecutan directamente en la máquina, con puertos propios por worktree. Los datos de cada worktree están en `tmp/db`. Si también va RabbitMQ en local queda por decidir (Q49).

@@ -14,6 +14,8 @@ Tienda de muebles online con una tienda pública y un panel para trabajadores; p
 - Los importes son `BigDecimal` en Java y `DECIMAL(12,2)` en MariaDB; nunca `double`.
 - API first: escribe `openapi.yaml` antes que el código.
 - Los mensajes de las integraciones externas mantienen los nombres de campo de su contrato.
+- Se programa con `/do-programar` y lo hecho se compara con la petición con `/do-comprobar-peticion-usuario`.
+- Las reglas van en `agents_wiki/`, no en skills; las skills del proyecto son `do-` y van en `.claude/skills/`.
 
 ## Límites
 - El git de este repositorio pasa solo por `/do-git-flow` (no uses `git-flow` ni `git-auto`); fuera de ella, solo órdenes git de consulta.

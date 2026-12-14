@@ -102,3 +102,9 @@
 **Decisión:** no se usan repositorios de Spring Data. Cada módulo escribe en `persistence` una interfaz `<Nombre>Dao`, su implementación `<Nombre>DaoJpa` con `EntityManager`, las entidades `<Nombre>Entity` y un `<Nombre>PersistenceMapper` manual; `<Nombre>RepositoryImpl` implementa el repositorio del dominio con ellos. Se siguen las reglas de https://cesguiro.es/doku.php/clase/daw/dws/jpa (ver `arquitectura.md` del backend, «Persistencia», y `datos.md`, «Entidades JPA»).
 **Alternativas descartadas:** repositorios de Spring Data.
 **Consecuencias:** las consultas se escriben a mano (JPQL, `join fetch`); el `EntityManager` y los DAOs no salen de `persistence`; `@Transactional` sigue en el caso de uso; el starter `spring-boot-starter-data-jpa` se mantiene solo por Hibernate y JPA, y ArchUnit prohíbe `JpaRepository`.
+
+## [2026-12-14] Conocimiento en la wiki, acciones en skills `do-`
+**Contexto:** el arnés de agentes se evalúa y había que decidir qué skills lleva el proyecto (Q67).
+**Decisión:** las reglas del proyecto viven solo en `AGENTS.md` y `agents_wiki/`. Las skills del proyecto son de acción (`do-`), van en `.claude/skills/` y mandan leer la wiki en vez de copiarla. Se programa con `/do-programar`, que revisa lo hecho en bucle con un subagente revisor y una cadena de subagentes falsadores nuevos, y se comprueba la petición con `/do-comprobar-peticion-usuario`.
+**Alternativas descartadas:** skills de conocimiento `k-` (`k-modulos`, `k-tests`, `k-openapi`), porque repetirían la wiki; revisar en el mismo agente que programa, porque tiende a dar por bueno lo suyo.
+**Consecuencias:** cambiar una regla es cambiar solo la wiki; las skills `do-` no se tocan. Cada revisión cuesta varios subagentes, con un tope de 5 rondas y 5 falsadores seguidos. Las skills externas de Angular (`angular-developer` y `angular-material-developer`) se copian tal cual, en inglés, y si chocan con la wiki manda la wiki.

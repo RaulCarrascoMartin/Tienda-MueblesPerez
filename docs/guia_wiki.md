@@ -101,7 +101,15 @@ El git diario pasa por la skill `/do-git-flow`, en `.claude/skills/do-git-flow/`
 
 Cómo se usa y para qué caso es cada comando: `docs/guia_git_flow.md`.
 
+## Skills para programar
+
+Las reglas están en la wiki; las skills solo hacen pasos (Q67). Todas van en `.claude/skills/<skill>/`.
+
+- `/do-programar "lo que quieres"`: programa en el worktree del issue siguiendo la wiki. Después, un subagente revisor comprueba las reglas y varios subagentes falsadores comprueban que la revisión dice la verdad. Arregla y repite hasta que no quedan errores, con un máximo de 5 rondas. Si no lo consigue, te explica qué falla para que decidáis.
+- `/do-comprobar-peticion-usuario`: comprueba que lo hecho es lo que pediste (qué falta, qué es distinto, qué sobra) y te propone corregirlo con `/do-programar`. `/do-programar` lo ofrece al terminar.
+
+Los ficheros de trabajo (`revision-programacion.md` y `revision-peticion.md`) los crea y borra la propia skill. El commit se hace después con `/do-git-flow commit`.
+
 ## Lo que todavía está abierto
 
 - No hay código, así que `AGENTS.md` aún no tiene órdenes de compilar ni de probar. Hay que añadirlas cuando exista el build.
-- El resto de skills y agentes del proyecto está sin decidir (Q67).
