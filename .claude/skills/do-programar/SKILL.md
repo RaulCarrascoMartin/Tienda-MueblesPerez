@@ -22,6 +22,8 @@ $ARGUMENTS
 
 Es la petición del usuario. Si está vacía, usa lo que haya pedido en la conversación.
 
+Si viene de `do-comprobar-peticion-usuario`, trae dos secciones: `## Petición original` y `## Diferencias que corregir`. Corrige cada diferencia para que cumpla la `Petición` citada (en `sobra`, quita lo que sobra), usando la petición original como contexto, y no cambies nada más.
+
 ## Outline
 1. Comprobar dónde se trabaja.
 2. Leer la wiki que toca.
@@ -74,7 +76,7 @@ Lee `revision-programacion.md` aprobado.
 ### 7. Cerrar
 1. Borra `revision-programacion.md`.
 2. Resume al usuario qué has hecho, cuántas rondas hicieron falta y qué se arregló en ellas.
-3. Si has terminado sin errores, ofrécele lanzar `/do-comprobar-peticion-usuario` para comprobar que lo hecho es lo que pidió, y recuérdale que el commit se hace con `/do-git-flow commit`.
+3. Si has terminado sin errores, ofrécele lanzar `/do-comprobar-peticion-usuario` para comprobar que lo hecho es lo que pidió, y recuérdale que el commit se hace con `/do-git-flow commit`. Pásale como petición la petición original: si la entrada traía `## Petición original`, solo esa sección, sin las diferencias.
 
 ## Quick Guidelines
 1. Programa siguiendo la wiki desde el principio; la revisión es una red, no el plan.

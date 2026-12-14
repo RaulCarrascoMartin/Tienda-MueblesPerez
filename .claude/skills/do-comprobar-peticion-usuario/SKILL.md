@@ -20,7 +20,7 @@ Compruebas si lo hecho responde a lo que pidió el usuario: que esté todo, que 
 $ARGUMENTS
 ```
 
-Es la petición del usuario. Si está vacía, usa la petición que se programó en la conversación con `do-programar`. Si tampoco la hay, para y pide al usuario que la escriba.
+Es la petición del usuario. Si está vacía, usa la petición que se programó en la conversación con `do-programar`; si aquella corregía diferencias, usa su «Petición original», nunca la lista de diferencias. Si tampoco la hay, para y pide al usuario que la escriba.
 
 ## Outline
 1. Reunir la petición y los cambios.
@@ -54,7 +54,22 @@ Lanza un subagente nuevo con `subagents/falsador.md` y pásale `worktree`, `peti
 ### 4. Resultado
 1. Lee `revision-peticion.md` aprobado y bórralo.
 2. **Sin diferencias:** dile al usuario que lo hecho es lo que pidió.
-3. **Con diferencias:** cuéntale cada una en lenguaje sencillo (qué pidió, qué hay y dónde) y proponle lanzar `/do-programar` con esas diferencias para corregirlas.
+3. **Con diferencias:** cuéntale cada una en lenguaje sencillo (qué pidió, qué hay y dónde) y proponle lanzar `/do-programar` para corregirlas.
+4. Si acepta, lanza `/do-programar` con esta petición, tomada del fichero leído en el punto 1:
+
+   ```markdown
+   ## Petición original
+   <la petición del usuario, literal>
+
+   ## Diferencias que corregir
+   ### D<n>
+   - **Tipo:** <falta | distinto | sobra>
+   - **Petición:** «<parte literal de la petición>»
+   - **Dónde:** `<fichero>:<línea>`
+   - **Qué pasa:** <qué se pidió y qué hay>
+   ```
+
+   Copia solo las diferencias aprobadas, no las descartadas.
 
 ## Quick Guidelines
 1. Compara con las palabras del usuario, no con lo que crees que quería.
