@@ -19,11 +19,12 @@ Todas las rutas de esta tabla cuelgan de `agents_wiki/`.
 
 | Documento | Léelo antes de... |
 |---|---|
-| `general/producto/producto.md` | escribir una especificación o poner nombre a un concepto (tiene el glosario) |
+| `general/producto/producto.md` | escribir o revisar una especificación, o nombrar un concepto del dominio (tiene el glosario) |
 | `general/tecnologia/tecnologia.md` | añadir una dependencia |
 | `general/arquitectura/arquitectura.md` | crear cualquier clase o fichero |
+| `general/tests/tests.md` | escribir, cambiar o ejecutar un test |
 | `general/despliegue/despliegue.md` | tocar el despliegue o la configuración |
-| `general/despliegue/desarrollo.md` | levantar la aplicación o los tests en local, o usar git |
+| `general/despliegue/desarrollo.md` | levantar la aplicación o sus tests en local, o usar git |
 | `general/despliegue/produccion.md` | tocar producción |
 | `general/decisiones/ADR.md` | tomar una decisión de diseño o proponer un cambio de arquitectura |
 | `backend/tecnologia/tecnologia.md` | añadir una dependencia al backend |
@@ -34,17 +35,18 @@ Todas las rutas de esta tabla cuelgan de `agents_wiki/`.
 | `backend/arquitectura/capas/persistence.md` | tocar DAOs, repositorios, mappers o consultas |
 | `backend/arquitectura/datos.md` | tocar el esquema, las migraciones o las entidades |
 | `backend/arquitectura/api_seguridad.md` | tocar endpoints, errores o autenticación |
-| `backend/integraciones/integraciones.md` | trabajar con VISA, el banco, la fábrica o RabbitMQ |
+| `backend/integraciones/integraciones.md` | trabajar en una integración con VISA, el banco, la fábrica o RabbitMQ |
 | `frontend/tecnologia/tecnologia.md` | añadir una dependencia al frontend |
 | `frontend/arquitectura/arquitectura.md` | tocar el frontend |
-| `frontend/arquitectura/estructura/raiz.md` | ver la raíz de `src/`, las rutas raíz y las reglas generales del frontend |
+| `frontend/arquitectura/estructura/raiz.md` | crear ficheros en `src/` o tocar las rutas raíz |
 | `frontend/arquitectura/estructura/api_core.md` | tocar `api/` o `core/` |
 | `frontend/arquitectura/estructura/shared.md` | tocar `shared/` |
-| `frontend/arquitectura/estructura/features.md` | tocar una funcionalidad o las dependencias entre carpetas |
-| `frontend/arquitectura/estructura/styles.md` | tocar el SASS, los tokens o el tema de Material |
-| `frontend/arquitectura/estilos/estilos.md` | crear un componente, una clase global o un layout, o decidir cómo se nombran los estilos |
+| `frontend/arquitectura/estructura/features.md` | tocar una funcionalidad del frontend |
+| `frontend/arquitectura/estructura/styles.md` | tocar el SASS o el tema de Material |
+| `frontend/arquitectura/estructura/diseno.md` | crear un componente, una clase global, un layout o un diálogo, o decidir cómo se nombran los estilos |
+| `frontend/arquitectura/estilos/estilos.md` | solo de consulta: el porqué o un ejemplo |
 
-La estructura es siempre `agents_wiki/<área>/<tema>/<documento>.md`, con las áreas `general`, `backend` y `frontend`.
+La estructura es `agents_wiki/<área>/<tema>/<documento>.md`, con las áreas `general`, `backend` y `frontend`. Algunos temas agrupan sus documentos en una subcarpeta más (`capas/`, `estructura/`, `estilos/`).
 
 ## Cómo se usa
 
