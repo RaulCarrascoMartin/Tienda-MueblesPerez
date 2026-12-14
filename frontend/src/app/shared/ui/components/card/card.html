@@ -1,0 +1,23 @@
+<mat-card class="c-card">
+  <mat-card-header class="c-card__header" [class.c-card__header--clickable]="collapsible()" (click)="toggle()">
+    @if (icon()) {
+      <mat-icon class="c-card__icon">{{ icon() }}</mat-icon>
+    }
+    <mat-card-title class="c-card__title">{{ title() }}</mat-card-title>
+    @if (collapsible()) {
+      <button
+        type="button"
+        mat-icon-button
+        class="c-card__toggle"
+        [attr.aria-label]="collapsed() ? 'Mostrar contenido' : 'Ocultar contenido'"
+      >
+        <mat-icon>{{ collapsed() ? 'expand_more' : 'expand_less' }}</mat-icon>
+      </button>
+    }
+  </mat-card-header>
+  @if (!collapsed()) {
+    <mat-card-content class="c-card__content">
+      <ng-content />
+    </mat-card-content>
+  }
+</mat-card>

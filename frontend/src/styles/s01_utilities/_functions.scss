@@ -1,0 +1,8 @@
+// Funciones de ayuda para generar los tokens de sistema a partir de styles/s01_utilities/_variables.scss.
+
+@use "sass:map";
+
+// Nombre de breakpoint ("tablet", "desktop"...) -> su ancho mínimo, desde $breakpoints.
+@function breakpoint-min-width($name, $breakpoints) {
+  @return map.get($breakpoints, $name);
+}

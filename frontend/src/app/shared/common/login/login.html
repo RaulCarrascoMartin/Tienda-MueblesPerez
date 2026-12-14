@@ -1,0 +1,9 @@
+<div class="l-centered">
+  <mp-card class="l-centered__area" title="Acceder" icon="storefront">
+    <form class="c-login" (ngSubmit)="logIn()">
+      <mp-edit-field label="Correo electrónico" type="email" [(value)]="email" />
+      <mp-edit-field label="Contraseña" type="password" [(value)]="password" />
+      <button type="submit" mat-flat-button class="c-login__submit">Entrar</button>
+    </form>
+  </mp-card>
+</div>

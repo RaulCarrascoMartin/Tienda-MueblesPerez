@@ -1,0 +1,22 @@
+// Bloque de layout l-grid: coloca sus áreas en una rejilla de N columnas.
+// Solo cambia posición y tamaño; los colores y las fuentes van en los componentes.
+
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--mp-sys-padding-3);
+
+  @for $i from 1 through 12 {
+    &--#{$i} {
+      grid-template-columns: repeat($i, 1fr);
+    }
+  }
+
+  &__area {
+    @for $i from 2 through 12 {
+      &--span#{$i} {
+        grid-column: span $i;
+      }
+    }
+  }
+}

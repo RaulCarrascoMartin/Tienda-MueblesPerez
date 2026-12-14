@@ -1,0 +1,13 @@
+<mp-header />
+<mat-sidenav-container class="c-main-layout">
+  <mat-sidenav
+    class="c-main-layout__area-menu"
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="!isHandset()"
+  >
+    <mp-side-menu />
+  </mat-sidenav>
+  <mat-sidenav-content class="c-main-layout__area-content">
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

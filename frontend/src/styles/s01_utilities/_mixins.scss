@@ -1,0 +1,11 @@
+// Mixins de ayuda para styles/. Hoy solo uno; se amplía cuando haga falta.
+
+// Repite el contenido una vez por breakpoint de styles/s01_utilities/_variables.scss,
+// envuelto en su media query, para generar las clases globales responsivas (@tablet, @desktop...).
+@mixin for-each-breakpoint($breakpoints) {
+  @each $name, $min-width in $breakpoints {
+    @media (min-width: $min-width) {
+      @content ($name);
+    }
+  }
+}

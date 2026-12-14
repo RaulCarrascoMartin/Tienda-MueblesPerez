@@ -1,0 +1,11 @@
+// mat-sidenav: menú lateral de shared/common/main-layout.
+
+@use "@angular/material" as mat;
+
+@include mat.sidenav-overrides(
+  (
+    container-background-color: var(--mp-sys-color-cream-9),
+    container-text-color: var(--mp-sys-color-gray-1),
+    content-background-color: var(--mp-sys-color-cream-9),
+  )
+);

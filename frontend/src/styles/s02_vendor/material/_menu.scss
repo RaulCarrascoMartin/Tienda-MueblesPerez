@@ -1,0 +1,9 @@
+// mat-menu: menú de usuario de shared/common/header.
+
+@use "@angular/material" as mat;
+
+@include mat.menu-overrides(
+  (
+    container-color: var(--mp-sys-color-white-9),
+  )
+);

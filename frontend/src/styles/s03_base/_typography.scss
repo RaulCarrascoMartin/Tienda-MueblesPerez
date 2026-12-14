@@ -1,0 +1,7 @@
+// Tipografía base, con los tokens de sistema en vez de valores sueltos.
+
+body {
+  font-family: var(--mp-sys-font-default);
+  font-size: var(--mp-sys-font-size-4);
+  color: var(--mp-sys-color-gray-1);
+}

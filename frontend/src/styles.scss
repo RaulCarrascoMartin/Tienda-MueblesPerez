@@ -1,0 +1,36 @@
+// Tema de Angular Material y carga de styles/, siguiendo el patrón 7-1 de
+// agents_wiki/frontend/arquitectura/estructura/styles.md.
+@use "@angular/material" as mat;
+@use "styles/s01_utilities";
+@use "styles/s02_vendor" as vendor;
+@use "styles/s03_base";
+@use "styles/s04_components";
+@use "styles/s05_layouts";
+@use "styles/s06_global";
+
+html {
+  color-scheme: light;
+  height: 100%;
+
+  // La paleta de mat.theme no se ve en ningún sitio: mat.theme-overrides la
+  // reescribe justo después con nuestros tokens --mp-sys-* (salvia y crema).
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+  @include mat.theme-overrides(vendor.$sistema-material);
+}
+
+body {
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}

@@ -1,0 +1,15 @@
+// Bloque de layout l-centered: centra una única área, por ejemplo la tarjeta de login.
+// Solo cambia posición y tamaño; los colores y las fuentes van en los componentes.
+
+.l-centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: var(--mp-sys-padding-4);
+
+  &__area {
+    width: 100%;
+    max-width: 420px;
+  }
+}

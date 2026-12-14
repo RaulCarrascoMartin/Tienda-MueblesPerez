@@ -1,0 +1,35 @@
+// Bloque de layout l-flex: coloca sus áreas en fila o columna.
+// Solo cambia posición y tamaño; los colores y las fuentes van en los componentes.
+
+.l-flex {
+  display: flex;
+  gap: var(--mp-sys-padding-3);
+
+  &--direction-column {
+    flex-direction: column;
+  }
+
+  &--wrap {
+    flex-wrap: wrap;
+  }
+
+  &--align-items-center {
+    align-items: center;
+  }
+
+  &--justify-content-center {
+    justify-content: center;
+  }
+
+  &--justify-content-space-between {
+    justify-content: space-between;
+  }
+
+  &__area {
+    @for $i from 1 through 4 {
+      &--grow#{$i} {
+        flex-grow: $i;
+      }
+    }
+  }
+}

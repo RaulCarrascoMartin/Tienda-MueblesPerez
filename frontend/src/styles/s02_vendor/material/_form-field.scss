@@ -1,0 +1,10 @@
+// mat-form-field: usado por mp-edit-field (shared/ui/components/edit-field).
+
+@use "@angular/material" as mat;
+
+@include mat.form-field-overrides(
+  (
+    outlined-focus-outline-color: var(--mp-sys-color-primary-5),
+    outlined-focus-label-text-color: var(--mp-sys-color-primary-5),
+  )
+);

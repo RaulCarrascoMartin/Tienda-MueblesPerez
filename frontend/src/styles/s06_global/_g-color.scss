@@ -1,0 +1,34 @@
+// Modificadores globales de color de texto, fondo y borde, generados con SASS
+// desde los colores y los semánticos de s01_utilities/_variables.scss.
+
+@use "sass:list";
+@use "sass:map";
+@use "../s01_utilities" as utilities;
+
+@each $name, $tones in utilities.$colors {
+  @for $i from 1 through list.length($tones) {
+    .g--color-#{$name}-#{$i} {
+      color: var(--mp-sys-color-#{$name}-#{$i}) !important;
+    }
+    .g--background-color-#{$name}-#{$i} {
+      background-color: var(--mp-sys-color-#{$name}-#{$i}) !important;
+    }
+    .g--border-color-#{$name}-#{$i} {
+      border-color: var(--mp-sys-color-#{$name}-#{$i}) !important;
+    }
+  }
+}
+
+@each $name, $scale in utilities.$semantic-colors {
+  @for $i from 1 through list.length(map.get(utilities.$colors, $scale)) {
+    .g--color-#{$name}-#{$i} {
+      color: var(--mp-sys-color-#{$name}-#{$i}) !important;
+    }
+    .g--background-color-#{$name}-#{$i} {
+      background-color: var(--mp-sys-color-#{$name}-#{$i}) !important;
+    }
+    .g--border-color-#{$name}-#{$i} {
+      border-color: var(--mp-sys-color-#{$name}-#{$i}) !important;
+    }
+  }
+}

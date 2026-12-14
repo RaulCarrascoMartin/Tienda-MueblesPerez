@@ -1,0 +1,10 @@
+// mat-table: usado por defecto, dentro de mat-card, por el componente mp-table.
+
+@use "@angular/material" as mat;
+
+@include mat.table-overrides(
+  (
+    background-color: transparent,
+    header-headline-color: var(--mp-sys-color-gray-2),
+  )
+);

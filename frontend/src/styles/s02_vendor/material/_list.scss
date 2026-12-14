@@ -1,0 +1,9 @@
+// mat-nav-list: usado por shared/common/side-menu.
+
+@use "@angular/material" as mat;
+
+@include mat.list-overrides(
+  (
+    active-indicator-color: var(--mp-sys-color-primary-8),
+  )
+);

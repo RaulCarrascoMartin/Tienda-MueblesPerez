@@ -1,0 +1,17 @@
+// Reset mínimo. Angular Material ya normaliza sus propios componentes;
+// esto solo cubre lo que queda fuera de ellos.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}

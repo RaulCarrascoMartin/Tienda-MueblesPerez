@@ -1,0 +1,18 @@
+.c-table {
+  --table-row-color-hover: var(--mp-sys-color-primary-9);
+  --table-row-color-selected: var(--mp-sys-color-primary-8);
+
+  width: 100%;
+
+  &__row {
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--table-row-color-hover);
+    }
+
+    &--selected {
+      background-color: var(--table-row-color-selected);
+    }
+  }
+}

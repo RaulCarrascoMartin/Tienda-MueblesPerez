@@ -1,0 +1,47 @@
+// Cambia los System Tokens --mat-sys-* de Angular Material por los nuestros
+// (--mp-sys-*), con mat.theme-overrides($sistema-material) en styles.scss.
+// La paleta que recibe mat.theme no se ve en ningún sitio: la pisa este mapa.
+
+$sistema-material: (
+  primary: var(--mp-sys-color-primary-5),
+  on-primary: var(--mp-sys-color-white-9),
+  primary-container: var(--mp-sys-color-primary-8),
+  on-primary-container: var(--mp-sys-color-primary-1),
+  inverse-primary: var(--mp-sys-color-primary-7),
+
+  secondary: var(--mp-sys-color-alternative-5),
+  on-secondary: var(--mp-sys-color-white-9),
+  secondary-container: var(--mp-sys-color-alternative-8),
+  on-secondary-container: var(--mp-sys-color-alternative-1),
+
+  tertiary: var(--mp-sys-color-alternative-4),
+  on-tertiary: var(--mp-sys-color-white-9),
+  tertiary-container: var(--mp-sys-color-alternative-7),
+  on-tertiary-container: var(--mp-sys-color-alternative-1),
+
+  error: var(--mp-sys-color-danger-5),
+  on-error: var(--mp-sys-color-white-9),
+  error-container: var(--mp-sys-color-danger-8),
+  on-error-container: var(--mp-sys-color-danger-1),
+
+  background: var(--mp-sys-color-cream-9),
+  on-background: var(--mp-sys-color-gray-1),
+
+  surface: var(--mp-sys-color-white-9),
+  on-surface: var(--mp-sys-color-gray-1),
+  surface-variant: var(--mp-sys-color-cream-8),
+  on-surface-variant: var(--mp-sys-color-gray-3),
+  surface-container-lowest: var(--mp-sys-color-white-9),
+  surface-container-low: var(--mp-sys-color-cream-9),
+  surface-container: var(--mp-sys-color-cream-8),
+  surface-container-high: var(--mp-sys-color-cream-7),
+  surface-container-highest: var(--mp-sys-color-cream-6),
+
+  outline: var(--mp-sys-color-gray-6),
+  outline-variant: var(--mp-sys-color-gray-8),
+
+  corner-small: var(--mp-sys-border-radius-2),
+  corner-medium: var(--mp-sys-border-radius-2),
+  corner-large: var(--mp-sys-border-radius-3),
+  corner-extra-large: var(--mp-sys-border-radius-4),
+);

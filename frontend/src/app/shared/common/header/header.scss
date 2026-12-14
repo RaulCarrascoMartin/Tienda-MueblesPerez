@@ -1,0 +1,15 @@
+.c-header {
+  &__title {
+    font-size: var(--mp-sys-font-size-6);
+    font-weight: 500;
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  &__username {
+    padding: var(--mp-sys-padding-2) var(--mp-sys-padding-3);
+    color: var(--mp-sys-color-gray-4);
+  }
+}

@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.c-main-layout {
+  flex: 1;
+
+  &__area-content {
+    padding: var(--mp-sys-padding-4);
+  }
+}

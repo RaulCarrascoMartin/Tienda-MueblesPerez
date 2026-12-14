@@ -1,0 +1,53 @@
+// Tokens de sistema --mp-sys-*, generados con bucles desde las escalas de
+// s01_utilities/_variables.scss. Nadie más declara listas de colores o medidas:
+// para cambiar el sistema se cambia _variables.scss y esto se regenera solo.
+
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "../s01_utilities" as utilities;
+
+:root {
+  @each $name, $tones in utilities.$colors {
+    @for $i from 1 through list.length($tones) {
+      --mp-sys-color-#{$name}-#{$i}: #{list.nth($tones, $i)};
+    }
+  }
+
+  // Cada tono de un color semántico apunta al mismo tono de su gama.
+  @each $name, $scale in utilities.$semantic-colors {
+    @for $i from 1 through list.length(map.get(utilities.$colors, $scale)) {
+      --mp-sys-color-#{$name}-#{$i}: var(--mp-sys-color-#{$scale}-#{$i});
+    }
+  }
+
+  @each $name, $font in utilities.$fonts {
+    --mp-sys-font-#{$name}: #{meta.inspect($font)};
+  }
+  --mp-sys-font-default: var(--mp-sys-font-sans-serif);
+
+  @for $i from 1 through list.length(utilities.$font-sizes) {
+    --mp-sys-font-size-#{$i}: #{list.nth(utilities.$font-sizes, $i)};
+  }
+
+  // Los paddings, los márgenes y los anchos empiezan en 0.
+  @for $i from 0 through list.length(utilities.$paddings) - 1 {
+    --mp-sys-padding-#{$i}: #{list.nth(utilities.$paddings, $i + 1)};
+  }
+
+  @for $i from 0 through list.length(utilities.$margins) - 1 {
+    --mp-sys-margin-#{$i}: #{list.nth(utilities.$margins, $i + 1)};
+  }
+
+  @for $i from 1 through list.length(utilities.$border-radius) {
+    --mp-sys-border-radius-#{$i}: #{list.nth(utilities.$border-radius, $i)};
+  }
+
+  @for $i from 0 through list.length(utilities.$widths) - 1 {
+    --mp-sys-width-#{$i}: #{list.nth(utilities.$widths, $i + 1)};
+  }
+
+  @for $i from 0 through list.length(utilities.$shadows) - 1 {
+    --mp-sys-shadow-#{$i}: #{list.nth(utilities.$shadows, $i + 1)};
+  }
+}

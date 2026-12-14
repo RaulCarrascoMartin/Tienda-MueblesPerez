@@ -1,0 +1,11 @@
+// Modificadores globales de tipografía, generados con SASS. Van con !important
+// y se usan desde el HTML.
+
+@use "sass:list";
+@use "../s01_utilities" as utilities;
+
+@for $i from 1 through list.length(utilities.$font-sizes) {
+  .g--font-size-#{$i} {
+    font-size: var(--mp-sys-font-size-#{$i}) !important;
+  }
+}

@@ -1,0 +1,27 @@
+.c-card {
+  // Tokens de diseño
+  --card-icon-color: var(--mp-sys-color-primary-5);
+  --card-header-gap: var(--mp-sys-padding-2);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: var(--card-header-gap);
+
+    &--clickable {
+      cursor: pointer;
+    }
+  }
+
+  &__icon {
+    color: var(--card-icon-color);
+  }
+
+  &__title {
+    flex: 1;
+  }
+
+  &__toggle {
+    margin-left: auto;
+  }
+}
