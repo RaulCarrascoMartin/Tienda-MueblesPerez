@@ -10,6 +10,7 @@ La wiki es la documentación que usamos nosotros y los agentes de IA. En vez de 
 |---|---|---|
 | `AGENTS.md` | Órdenes, convenciones, límites e índice de la wiki | Sí |
 | `agents_wiki/` | Cómo es el proyecto, por temas | Sí |
+| `agents_plans/` | Planes de lo que se va a hacer o ya se hizo | No: cómo es el proyecto lo dice la wiki |
 | `docs/pendiente.md` | Preguntas sin decidir, cada una con su recomendación | No: son propuestas |
 | `docs/decidido_1.md` | Registro de la sesión de preguntas, con numeración Q | Es el historial; para trabajar usa la wiki |
 
@@ -103,10 +104,12 @@ El git diario pasa por la skill `/do-git-flow`, en `.claude/skills/do-git-flow/`
 
 Cómo se usa y para qué caso es cada comando: `docs/guia_git_flow.md`.
 
-## Skills para programar
+## Skills para planificar y programar
 
 Las reglas están en la wiki; las skills solo hacen pasos (Q67). Todas van en `.claude/skills/<skill>/`.
 
+- `/do-planificar "tema"`: para pensar o preparar algo antes de programarlo. Investiga y te pregunta, pero no cambia nada. Cuando aceptas, guarda el plan en `agents_plans/`, dentro del worktree de un issue, y te pregunta si es solo de ese issue o general. Necesita Node. Después hay que abrir una sesión nueva, porque la protección contra cambios sigue activa.
+- `/do-planificar-aplicar`: coge un plan guardado, lanza `/do-programar` una vez por fase (la wiki se actualiza en la misma petición), marca cada tarea con `✅` o `❌` y al final comprueba todo con `/do-comprobar-peticion-usuario`. Si quedan tareas sin hacer te avisa: `issue-finish` no mira las de `agents_plans/`.
 - `/do-programar "lo que quieres"`: programa en el worktree del issue siguiendo la wiki. Después, un subagente revisor comprueba las reglas y varios subagentes falsadores comprueban que la revisión dice la verdad. Arregla y repite hasta que no quedan errores, con un máximo de 5 rondas. Si no lo consigue, te explica qué falla para que decidáis.
 - `/do-comprobar-peticion-usuario`: comprueba que lo hecho es lo que pediste (qué falta, qué es distinto, qué sobra) y te propone corregirlo con `/do-programar`. `/do-programar` lo ofrece al terminar.
 - `/do-revisar-wiki`: si pides a propósito algo que incumple una regla, `/do-programar` te pregunta si es adrede y te dice qué reglas incumple. Si lo es, lo hace y al terminar te ofrece esta skill, que te propone cómo cambiar esas reglas para que los próximos agentes lo hagan igual. También busca incoherencias de la wiki (índice, mapa, enlaces, preguntas cerradas). Puedes lanzarla sola en cualquier momento.

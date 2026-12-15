@@ -15,6 +15,7 @@ Tienda de muebles online con una tienda pública y un panel para trabajadores; p
 - Los importes son `BigDecimal` en Java y `DECIMAL(12,2)` en MariaDB; nunca `double`.
 - API first: escribe `openapi.yaml` antes que el código.
 - Los mensajes de las integraciones externas mantienen los nombres de campo de su contrato.
+- Se planifica con `/do-planificar`, que guarda los planes en `agents_plans/`, y se aplican con `/do-planificar-aplicar`.
 - Se programa con `/do-programar` y lo hecho se compara con la petición con `/do-comprobar-peticion-usuario`.
 - Si el usuario pide a propósito algo que incumple una regla de la wiki, se apunta como excepción y la regla se cambia con `/do-revisar-wiki`. Los «Límites» nunca admiten excepción.
 - Las reglas van en `agents_wiki/`, no en skills; las skills del proyecto son `do-` y van en `.claude/skills/`.
