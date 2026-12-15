@@ -4,7 +4,7 @@ Tienda de muebles online con una tienda pública y un panel para trabajadores; p
 
 ## Órdenes
 - Frontend, desde `frontend/`: `npm ci` (instala las dependencias), `npm run build` (compila) y `npm test -- --watch=false` (pruebas unitarias, una sola vez).
-- El backend aún no tiene build: añade sus órdenes aquí cuando exista.
+- Backend, desde `backend/`: `./mvnw compile` (compila y genera el código de la API), `./mvnw package` (compila y pasa los tests `unit` y `arch`, sin Docker) y `./mvnw test` (solo los tests). Requiere Java 25.
 - El código generado de la API no se edita: cambia `openapi.yaml` y ejecuta `mvn compile`.
 
 ## Convenciones

@@ -1,0 +1,18 @@
+# Base de datos de desarrollo. Cada worktree usa su propio puerto (DB_PORT en .env) y sus datos en tmp/db.
+services:
+  db:
+    image: mariadb:12.3.4
+    environment:
+      MARIADB_DATABASE: tienda
+      MARIADB_USER: tienda
+      MARIADB_PASSWORD: tienda
+      MARIADB_ROOT_PASSWORD: tienda
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - ./tmp/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20

@@ -4,3 +4,4 @@ review.md
 tmp/
 .DS_Store
 revision-*.md
+build/
