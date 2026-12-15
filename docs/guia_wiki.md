@@ -46,6 +46,23 @@ Todas las rutas de esta tabla cuelgan de `agents_wiki/`.
 | `frontend/arquitectura/estructura/styles.md` | tocar el SASS o el tema de Material |
 | `frontend/arquitectura/estructura/diseno.md` | crear un componente, una clase global, un layout o un diálogo, o decidir cómo se nombran los estilos |
 | `frontend/arquitectura/estilos/estilos.md` | solo de consulta: el porqué o un ejemplo |
+| `frontend/arquitectura/estilos/carpetas_angular.md` | solo de consulta (material del curso, no son reglas): carpetas de `src/` en Angular y dependencias permitidas, según el curso |
+| `frontend/arquitectura/estilos/dialogos.md` | solo de consulta (material del curso, no son reglas): diálogos con `MatDialog` y servicios de mensaje o confirmación, según el curso |
+| `frontend/arquitectura/estilos/examples/dialogosExample.md` | solo de consulta (material del curso, no son reglas): el código de ejemplo de los diálogos |
+| `frontend/arquitectura.md` | solo de consulta (material del curso, no son reglas): la arquitectura del front tal como la explica el curso, con su app de ejemplo |
+| `frontend/dialogos.md` | solo de consulta (material del curso, no son reglas): los diálogos del curso, con el marco `mlt-dialogo` |
+| `frontend/recurso-y-tabla.md` | solo de consulta (material del curso, no son reglas): `mlt-recurso` y `mlt-tabla` del curso |
+| `frontend/glosario.md` | solo de consulta (material del curso, no son reglas): las palabras propias del front del curso |
+| `frontend/ADR.md` | solo de consulta (material del curso, no son reglas): las decisiones de la arquitectura del front del curso |
+| `frontend/sistema-diseno/TEMA.md` | solo de consulta (material del curso, no son reglas): el sistema de diseño del curso: índice de BEM, tokens, globales, layouts y carpetas de SASS |
+| `frontend/sistema-diseno/ADR.md` | solo de consulta (material del curso, no son reglas): las decisiones del sistema de diseño del curso |
+| `frontend/sistema-diseno/bem.md` | solo de consulta (material del curso, no son reglas): BEM, bloques, elementos y modificadores del sistema de diseño del curso |
+| `frontend/sistema-diseno/estructura-carpetas.md` | solo de consulta (material del curso, no son reglas): las seis carpetas de `src/styles` del curso |
+| `frontend/sistema-diseno/globales.md` | solo de consulta (material del curso, no son reglas): las clases globales `g--` del curso |
+| `frontend/sistema-diseno/glosario.md` | solo de consulta (material del curso, no son reglas): las palabras del sistema de diseño del curso |
+| `frontend/sistema-diseno/layout.md` | solo de consulta (material del curso, no son reglas): los bloques de layout `l-` del curso |
+| `frontend/sistema-diseno/material-tokens.md` | solo de consulta (material del curso, no son reglas): la personalización de Angular Material con tokens, según el curso |
+| `frontend/sistema-diseno/tokens.md` | solo de consulta (material del curso, no son reglas): los tokens de sistema del curso |
 
 La estructura es `agents_wiki/<área>/<tema>/<documento>.md`, con las áreas `general`, `backend` y `frontend`. Algunos temas agrupan sus documentos en una subcarpeta más (`capas/`, `estructura/`, `estilos/`).
 

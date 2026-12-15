@@ -62,6 +62,23 @@ Frontend:
 - `agents_wiki/frontend/arquitectura/estructura/styles.md`: antes de tocar el SASS o el tema de Material.
 - `agents_wiki/frontend/arquitectura/estructura/diseno.md`: antes de crear un componente, una clase global, un layout o un diálogo, o de decidir cómo se nombran los estilos.
 - `agents_wiki/frontend/arquitectura/estilos/estilos.md`: consúltalo si necesitas el porqué o un ejemplo.
+- `agents_wiki/frontend/arquitectura/estilos/carpetas_angular.md`: solo de consulta (material del curso, no son reglas): carpetas de `src/` en Angular y dependencias permitidas, según el curso.
+- `agents_wiki/frontend/arquitectura/estilos/dialogos.md`: solo de consulta (material del curso, no son reglas): diálogos con `MatDialog` y servicios de mensaje o confirmación, según el curso.
+- `agents_wiki/frontend/arquitectura/estilos/examples/dialogosExample.md`: solo de consulta (material del curso, no son reglas): el código de ejemplo de los diálogos.
+- `agents_wiki/frontend/arquitectura.md`: solo de consulta (material del curso, no son reglas): la arquitectura del front tal como la explica el curso, con su app de ejemplo.
+- `agents_wiki/frontend/dialogos.md`: solo de consulta (material del curso, no son reglas): los diálogos del curso, con el marco `mlt-dialogo`.
+- `agents_wiki/frontend/recurso-y-tabla.md`: solo de consulta (material del curso, no son reglas): `mlt-recurso` y `mlt-tabla` del curso.
+- `agents_wiki/frontend/glosario.md`: solo de consulta (material del curso, no son reglas): las palabras propias del front del curso.
+- `agents_wiki/frontend/ADR.md`: solo de consulta (material del curso, no son reglas): las decisiones de la arquitectura del front del curso.
+- `agents_wiki/frontend/sistema-diseno/TEMA.md`: solo de consulta (material del curso, no son reglas): el sistema de diseño del curso: índice de BEM, tokens, globales, layouts y carpetas de SASS.
+- `agents_wiki/frontend/sistema-diseno/ADR.md`: solo de consulta (material del curso, no son reglas): las decisiones del sistema de diseño del curso.
+- `agents_wiki/frontend/sistema-diseno/bem.md`: solo de consulta (material del curso, no son reglas): BEM, bloques, elementos y modificadores del sistema de diseño del curso.
+- `agents_wiki/frontend/sistema-diseno/estructura-carpetas.md`: solo de consulta (material del curso, no son reglas): las seis carpetas de `src/styles` del curso.
+- `agents_wiki/frontend/sistema-diseno/globales.md`: solo de consulta (material del curso, no son reglas): las clases globales `g--` del curso.
+- `agents_wiki/frontend/sistema-diseno/glosario.md`: solo de consulta (material del curso, no son reglas): las palabras del sistema de diseño del curso.
+- `agents_wiki/frontend/sistema-diseno/layout.md`: solo de consulta (material del curso, no son reglas): los bloques de layout `l-` del curso.
+- `agents_wiki/frontend/sistema-diseno/material-tokens.md`: solo de consulta (material del curso, no son reglas): la personalización de Angular Material con tokens, según el curso.
+- `agents_wiki/frontend/sistema-diseno/tokens.md`: solo de consulta (material del curso, no son reglas): los tokens de sistema del curso.
 
 Preguntas abiertas:
 - `docs/pendiente.md`: antes de dar por hecho algo que los documentos anteriores no resuelven.

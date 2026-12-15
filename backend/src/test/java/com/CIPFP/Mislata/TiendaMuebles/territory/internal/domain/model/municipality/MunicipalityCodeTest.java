@@ -1,0 +1,29 @@
+package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.municipality;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.InvalidTerritoryCodeException;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
+
+class MunicipalityCodeTest {
+
+	@Test
+	@DisplayName("acepta un código de municipio con 5 dígitos y conserva los ceros a la izquierda")
+	void acceptsValidCode() {
+		assertThat(new MunicipalityCode("46250").value()).isEqualTo("46250");
+		assertThat(new MunicipalityCode("00000").value()).isEqualTo("00000");
+	}
+
+	@ParameterizedTest
+	@NullSource
+	@ValueSource(strings = {"", " ", "1111", "111111", "1111a", "1111 ", "11111\n", "-1111"})
+	@DisplayName("rechaza un código nulo o con un formato distinto de 5 dígitos")
+	void rejectsInvalidCode(String value) {
+		assertThatThrownBy(() -> new MunicipalityCode(value)).isInstanceOf(InvalidTerritoryCodeException.class);
+	}
+}

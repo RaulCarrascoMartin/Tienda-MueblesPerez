@@ -1,6 +1,6 @@
 # Capa application
 
-Casos de uso y `<Nombre>ModuleImpl` del módulo, en `catalog.internal.application`. Ver el mapa de paquetes y las reglas de dependencia entre casos de uso, servicios y módulos en `arquitectura.md`.
+Casos de uso (en `catalog.internal.application.usecase`) y `<Nombre>ModuleImpl` (en la raíz de `catalog.internal.application`) del módulo. Ver el mapa de paquetes y las reglas de dependencia entre casos de uso, servicios y módulos en `arquitectura.md`.
 
 ## Casos de uso
 - Flujo de una persona usuaria: `Controller → UseCase → Service`.
@@ -9,7 +9,7 @@ Casos de uso y `<Nombre>ModuleImpl` del módulo, en `catalog.internal.applicatio
 - Las reglas e invariantes de negocio van en el servicio, porque deben cumplirse venga la llamada de una persona o de otro módulo. Ejemplo: el módulo de envíos puede cancelar un pedido sin actuar como su dueña, así que «ser la dueña» se comprueba en el caso de uso y no en el servicio.
 - Si varios flujos necesitan la misma operación, la comparten a través del servicio, no entre casos de uso.
 - Cada caso de uso es una clase separada `<Accion><Entidad>UseCase`, con una sola responsabilidad; nunca se agrupan varios en un mismo fichero ni en una clase `<Nombre>UseCase` genérica.
-- Si varios casos de uso pertenecen al mismo contexto (por ejemplo, todos los de `product`), se agrupan en una subcarpeta de `application` con el nombre de ese contexto.
+- Los casos de uso van en `application/usecase`, agrupados en una carpeta por modelo con el nombre `<modelo>UseCase` en `lowerCamelCase` (por ejemplo, los de `Product` en `catalog.internal.application.usecase.productUseCase`). `<Nombre>ModuleImpl` y las demás clases de `application` van en la raíz de `application`.
 - Un caso de uso no llama a otro (acoplaría ambos flujos y arrastraría las decisiones de acceso del invocado), y `<Nombre>Module` no depende de casos de uso.
 - Los mensajes de RabbitMQ de las integraciones externas entran por un listener que llama a un caso de uso.
 

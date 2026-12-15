@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Muebles Pérez API
-  version: 1.1.0
+  version: 1.2.0
   description: Contrato de la API de Muebles Pérez.
 servers:
   - url: /api
@@ -10,11 +10,11 @@ tags:
   - name: Healthcheck
     description: Comprobación de salud de la aplicación.
   - name: AutonomousCommunities
-    description: Consulta de las comunidades autónomas del INE.
+    description: Consulta y mantenimiento de las comunidades autónomas del INE.
   - name: Provinces
-    description: Consulta de las provincias del INE.
+    description: Consulta y mantenimiento de las provincias del INE.
   - name: Municipalities
-    description: Consulta de los municipios del INE.
+    description: Consulta y mantenimiento de los municipios del INE.
 
 paths:
   /hola:
@@ -49,6 +49,101 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/AutonomousCommunity"
+    post:
+      operationId: createAutonomousCommunity
+      tags:
+        - AutonomousCommunities
+      summary: Crea una comunidad autónoma con su código oficial del INE. Solo trabajadores.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AutonomousCommunity"
+      responses:
+        "201":
+          description: La comunidad autónoma creada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AutonomousCommunity"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /autonomous-communities/{code}:
+    get:
+      operationId: getAutonomousCommunityByCode
+      tags:
+        - AutonomousCommunities
+      summary: Obtiene una comunidad autónoma por su código.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/CommunityCodePath"
+      responses:
+        "200":
+          description: La comunidad autónoma solicitada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AutonomousCommunity"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      operationId: updateAutonomousCommunity
+      tags:
+        - AutonomousCommunities
+      summary: Cambia el nombre de una comunidad autónoma. Solo trabajadores.
+      parameters:
+        - $ref: "#/components/parameters/CommunityCodePath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AutonomousCommunityUpdate"
+      responses:
+        "200":
+          description: La comunidad autónoma actualizada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AutonomousCommunity"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteAutonomousCommunity
+      tags:
+        - AutonomousCommunities
+      summary: Borra una comunidad autónoma sin provincias. Solo trabajadores.
+      parameters:
+        - $ref: "#/components/parameters/CommunityCodePath"
+      responses:
+        "204":
+          description: La comunidad autónoma se ha borrado.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
 
   /provinces:
     get:
@@ -70,6 +165,34 @@ paths:
                   $ref: "#/components/schemas/Province"
         "400":
           $ref: "#/components/responses/BadRequest"
+    post:
+      operationId: createProvince
+      tags:
+        - Provinces
+      summary: Crea una provincia con su código oficial del INE. Solo trabajadores.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Province"
+      responses:
+        "201":
+          description: Creado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Province"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableContent"
 
   /provinces/{code}:
     get:
@@ -91,6 +214,56 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+    put:
+      operationId: updateProvince
+      tags:
+        - Provinces
+      summary: Cambia el nombre y la comunidad autónoma de una provincia. Solo trabajadores.
+      parameters:
+        - $ref: "#/components/parameters/ProvinceCodePath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProvinceUpdate"
+      responses:
+        "200":
+          description: Actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Province"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableContent"
+    delete:
+      operationId: deleteProvince
+      tags:
+        - Provinces
+      summary: Borra una provincia sin municipios. Solo trabajadores.
+      parameters:
+        - $ref: "#/components/parameters/ProvinceCodePath"
+      responses:
+        "204":
+          description: Borrado.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
 
   /municipalities:
     get:
@@ -112,6 +285,34 @@ paths:
                   $ref: "#/components/schemas/Municipality"
         "400":
           $ref: "#/components/responses/BadRequest"
+    post:
+      operationId: createMunicipality
+      tags:
+        - Municipalities
+      summary: Crea un municipio con su código oficial del INE. Solo trabajadores.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Municipality"
+      responses:
+        "201":
+          description: Creado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Municipality"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableContent"
 
   /municipalities/{code}:
     get:
@@ -133,6 +334,56 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+    put:
+      operationId: updateMunicipality
+      tags:
+        - Municipalities
+      summary: Cambia el nombre y la provincia de un municipio. Solo trabajadores.
+      parameters:
+        - $ref: "#/components/parameters/MunicipalityCodePath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MunicipalityUpdate"
+      responses:
+        "200":
+          description: Actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Municipality"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableContent"
+    delete:
+      operationId: deleteMunicipality
+      tags:
+        - Municipalities
+      summary: Borra un municipio. Solo trabajadores.
+      parameters:
+        - $ref: "#/components/parameters/MunicipalityCodePath"
+      responses:
+        "204":
+          description: Borrado.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
 
 components:
   securitySchemes:
@@ -173,6 +424,14 @@ components:
       in: query
       required: true
       description: Código de la provincia cuyos municipios se listan.
+      schema:
+        type: string
+        pattern: ^\d{2}$
+    CommunityCodePath:
+      name: code
+      in: path
+      required: true
+      description: Código de la comunidad autónoma.
       schema:
         type: string
         pattern: ^\d{2}$
@@ -253,6 +512,46 @@ components:
           pattern: ^\d{2}$
         name:
           type: string
+          minLength: 1
+          maxLength: 100
+
+    AutonomousCommunityUpdate:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+
+    ProvinceUpdate:
+      type: object
+      required:
+        - name
+        - communityCode
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        communityCode:
+          type: string
+          pattern: ^\d{2}$
+
+    MunicipalityUpdate:
+      type: object
+      required:
+        - name
+        - provinceCode
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        provinceCode:
+          type: string
+          pattern: ^\d{2}$
 
     Province:
       type: object
@@ -266,6 +565,8 @@ components:
           pattern: ^\d{2}$
         name:
           type: string
+          minLength: 1
+          maxLength: 100
         communityCode:
           type: string
           pattern: ^\d{2}$
@@ -282,6 +583,8 @@ components:
           pattern: ^\d{5}$
         name:
           type: string
+          minLength: 1
+          maxLength: 150
         provinceCode:
           type: string
           pattern: ^\d{2}$
@@ -295,6 +598,12 @@ components:
             $ref: "#/components/schemas/Problem"
     NotFound:
       description: El recurso solicitado no existe.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Conflict:
+      description: El código ya existe o el recurso tiene elementos que dependen de él.
       content:
         application/json:
           schema:

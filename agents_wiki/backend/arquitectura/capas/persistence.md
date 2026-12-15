@@ -6,7 +6,7 @@ Ver `arquitectura.md` para el mapa de paquetes y `datos.md` para el esquema y la
 Referencia: https://cesguiro.es/doku.php/clase/daw/dws/jpa
 
 Capas y responsabilidades (ejemplo con `Order`):
-- `OrderRepository` (en `domain`) es el contrato; `OrderRepositoryImpl` (`@Repository`, en `persistence.repository.impl`) lo implementa con `OrderDao` y `OrderPersistenceMapper`, inyectados por constructor.
+- `OrderRepository` (en `domain.repository`) es el contrato; `OrderRepositoryImpl` (`@Repository`, en `persistence.repository.impl`) lo implementa con `OrderDao` y `OrderPersistenceMapper`, inyectados por constructor.
 - `OrderDao` es una interfaz en `persistence.dao` que habla de entidades (`findById`, `save`, `flush`). `OrderDaoJpa` (`@Repository`, en `persistence.dao.impl.jpa`) la implementa con `@PersistenceContext EntityManager`.
 - Las entidades (`OrderEntity`) describen el almacenamiento y el modelo de dominio describe el negocio: nunca son la misma clase, aunque representen lo mismo. Un mapper manual convierte entre ambos (`toModel`, `toNewEntity`, `updateManagedEntity`). MapStruct solo sirve para conversiones triviales, no para la sincronización de entidades gestionadas.
 - La dependencia va de `persistence` hacia `domain`. Un módulo no depende de las entidades de otro: guarda su identificador y consulta por la API pública del otro.

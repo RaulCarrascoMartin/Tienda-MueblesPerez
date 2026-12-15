@@ -9,9 +9,9 @@
 
 ## Errores
 - Los errores usan el esquema `Problem` (RFC 9457): `type`, `title`, `status`, `detail`.
-- Un `@RestControllerAdvice` central los construye: 400 con campo y motivo para el formato, y las excepciones de dominio traducidas al estado del contrato (por ejemplo 404, 409 o 422).
+- Los errores se construyen en dos sitios. Un `@RestControllerAdvice` central (`shared.web.GlobalExceptionHandler`) devuelve el 400 con campo y motivo para el formato. Las excepciones de dominio de cada módulo (por ejemplo 404, 409 o 422) las traduce al estado del contrato un `@RestControllerAdvice` propio del módulo, `<Nombre>ExceptionHandler`, en `<modulo>.internal.controller`, limitado a su paquete con `basePackageClasses`; el central no puede ver `internal`.
 - El 400 por `MethodArgumentNotValidException` lleva una lista `errors` con una cadena `campo: mensaje` por cada fallo. Todas las operaciones comparten este formato, que se prueba una sola vez en el manejador.
-- Las excepciones de los objetos de valor (`InvalidIbanException`...) las traduce el mismo manejador al estado que documente el contrato; el estado de cada una está por decidir.
+- Las excepciones de los objetos de valor (`InvalidIbanException`...) las traduce el manejador del módulo que las lanza al estado que documente el contrato; el estado de cada una está por decidir.
 - Los 401 y 403 usan el mismo esquema `Problem`; como no pasan por el manejador central, los escribe la configuración de Spring Security (`AuthenticationEntryPoint` y `AccessDeniedHandler`).
 
 ## Paginación

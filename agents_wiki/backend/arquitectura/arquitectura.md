@@ -6,9 +6,9 @@ Referencia: https://cesguiro.es/doku.php/clase/daw/dws/modulith
 Un módulo por funcionalidad (`catalog`, `order`, `payment`...). Ejemplo para `catalog`:
 
 - `catalog` (raíz): la API pública `CatalogModule`; los DTOs públicos en `catalog.dto`.
-- `catalog.internal.application`: `CatalogModuleImpl`, que implementa la API pública y llama directamente a `CatalogService`, y los casos de uso de los flujos de usuario, cada uno en su propia clase (`CreateProductUseCase`, `GetProductUseCase`...). Los que comparten contexto se agrupan en una subcarpeta, por ejemplo `catalog.internal.application.product`.
+- `catalog.internal.application`: `CatalogModuleImpl`, que implementa la API pública y llama directamente a `CatalogService`; en la raíz van también las demás clases de `application`. Los casos de uso de los flujos de usuario, cada uno en su propia clase (`CreateProductUseCase`, `GetProductUseCase`...), van en `catalog.internal.application.usecase`, en una carpeta por modelo (`productUseCase`).
 - `catalog.internal.controller`: `CatalogController`, que llama a los casos de uso.
-- `catalog.internal.domain`: modelos, las interfaces `CatalogService` y `CatalogRepository`, y `CatalogServiceImpl`.
+- `catalog.internal.domain`, con una subcarpeta por tipo: `model` (una carpeta por modelo en `lowerCamelCase`, por ejemplo `product`, con el modelo y sus objetos de valor), `service` (`CatalogService` y `CatalogServiceImpl`), `repository` (`CatalogRepository`) y `exception` (las excepciones «no encontrado» en una carpeta por modelo, y las que sirven a varios modelos en la raíz de `exception`).
 - `catalog.internal.persistence`, con estos subpaquetes (ver `capas/persistence.md`):
   - `dao`: la interfaz `ProductDao`.
   - `dao.entity`: las entidades JPA (`ProductEntity`).
@@ -25,7 +25,7 @@ El dominio es el centro de cada módulo y las dependencias del código apuntan h
 `controller → application → domain ← persistence`
 
 - Las reglas de negocio viven en `domain`, que no depende de ninguna otra capa ni de ningún otro módulo: ni de su API pública ni de sus DTOs. Lo que necesita de fuera lo declara como interfaz propia, que `application` o `persistence` implementan.
-- Lo que el dominio necesita del exterior (base de datos, servicios externos) lo declara como interfaz propia, y la capa externa la implementa. Ejemplo: `CatalogRepository` está en `domain` y `CatalogRepositoryImpl`, en `persistence`.
+- Lo que el dominio necesita del exterior (base de datos, servicios externos) lo declara como interfaz propia, y la capa externa la implementa. Ejemplo: `CatalogRepository` está en `domain.repository` y `CatalogRepositoryImpl`, en `persistence`.
 - El dominio no recibe ni devuelve entidades JPA ni DTOs de la API o de contratos externos; la conversión se hace en la capa externa.
 
 ## Reglas de dependencia
@@ -36,7 +36,7 @@ El dominio es el centro de cada módulo y las dependencias del código apuntan h
 - Las reglas e invariantes de negocio van en el servicio, porque deben cumplirse venga la llamada de una persona o de otro módulo. Ejemplo: el módulo de envíos puede cancelar un pedido sin actuar como su dueña, así que «ser la dueña» se comprueba en el caso de uso y no en el servicio.
 - Si varios flujos necesitan la misma operación, la comparten a través del servicio, no entre casos de uso.
 - Cada caso de uso es una clase separada `<Accion><Entidad>UseCase`, con una sola responsabilidad; nunca se agrupan varios en un mismo fichero ni en una clase `<Nombre>UseCase` genérica.
-- Si varios casos de uso pertenecen al mismo contexto (por ejemplo, todos los de `product`), se agrupan en una subcarpeta de `application` con el nombre de ese contexto.
+- Los casos de uso van en `application/usecase`, agrupados en una carpeta por modelo con el nombre `<modelo>UseCase` en `lowerCamelCase` (por ejemplo, los de `Product` en `catalog.internal.application.usecase.productUseCase`). `<Nombre>ModuleImpl` y las demás clases de `application` van en la raíz de `application`.
 - Un caso de uso no llama a otro (acoplaría ambos flujos y arrastraría las decisiones de acceso del invocado), y `<Nombre>Module` no depende de casos de uso.
 - Los modelos de dominio son privados del módulo; entre módulos solo se guardan identificadores.
 - El dominio no depende de JPA, MapStruct, Spring ni `jakarta.validation`.

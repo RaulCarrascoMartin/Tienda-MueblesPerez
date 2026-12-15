@@ -1,16 +1,16 @@
 # Capa domain
 
-Modelos, servicios, interfaces de repositorio y objetos de valor en `<modulo>.internal.domain`. Ver `arquitectura.md` para el flujo de dependencias.
+Modelos, servicios, interfaces de repositorio, excepciones y objetos de valor en `<modulo>.internal.domain`, repartidos en las subcarpetas `model` (una carpeta por modelo), `service`, `repository` y `exception`. Ver `arquitectura.md` para el mapa de paquetes y el flujo de dependencias.
 
 ## Objetos de valor
-- Los conceptos con reglas (`Money`, `Iban`, el número de documento…) son tipos propios en `domain`, inmutables, que validan al construirse y lanzan su propia excepción de dominio.
+- Los conceptos con reglas (`Money`, `Iban`, el número de documento…) son tipos propios en `domain`, junto al modelo al que sirven (`domain.model.<modelo>`), inmutables, que validan al construirse y lanzan una excepción de dominio: la suya o, si varios objetos de valor de un módulo comparten motivo, una común (`InvalidTerritoryCodeException` para los tres códigos del INE).
 - `Money` es un decimal con dos decimales, mayor o igual que cero; la condición «mayor que cero» se aplica al importe de `Payment`.
 - Los DTOs validan el formato con Jakarta Validation; los objetos de valor garantizan la regla venga de donde venga el dato.
 
 ## Validación
 Hay dos preguntas distintas, cada una en su capa:
 - **¿Cumple el formato del contrato?** Lo comprueba el DTO de entrada con las restricciones de `openapi.yaml`, y responde 400 antes de tocar el dominio.
-- **¿Es un estado válido para el negocio?** Lo comprueba el modelo de dominio, con invariantes en código, y lanza una excepción de dominio que el manejador central traduce al error del contrato.
+- **¿Es un estado válido para el negocio?** Lo comprueba el modelo de dominio, con invariantes en código, y lanza una excepción de dominio que el manejador del módulo traduce al error del contrato.
 
 La regla se repite a propósito en las dos fronteras, porque ninguna cubre todas las vías: el DTO solo actúa en una petición HTTP, y el objeto de valor existe aunque el dato venga de un mapeador, de otro módulo o de una integración.
 

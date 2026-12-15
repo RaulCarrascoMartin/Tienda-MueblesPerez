@@ -108,3 +108,15 @@
 **Decisión:** las reglas del proyecto viven solo en `AGENTS.md` y `agents_wiki/`. Las skills del proyecto son de acción (`do-`), van en `.claude/skills/` y mandan leer la wiki en vez de copiarla. Se programa con `/do-programar`, que revisa lo hecho en bucle con un subagente revisor y una cadena de subagentes falsadores nuevos, y se comprueba la petición con `/do-comprobar-peticion-usuario`.
 **Alternativas descartadas:** skills de conocimiento `k-` (`k-modulos`, `k-tests`, `k-openapi`), porque repetirían la wiki; revisar en el mismo agente que programa, porque tiende a dar por bueno lo suyo.
 **Consecuencias:** cambiar una regla es cambiar solo la wiki; las skills `do-` no se tocan. Cada revisión cuesta varios subagentes, con un tope de 5 rondas y 5 falsadores seguidos. Las skills externas de Angular (`angular-developer` y `angular-material-developer`) se copian tal cual, en inglés, y si chocan con la wiki manda la wiki.
+
+## [2026-12-15] Dominio en subcarpetas por tipo
+**Contexto:** al crear el módulo `territory`, con tres modelos, sus códigos del INE como objetos de valor y varias excepciones, el dominio plano mezclaba tipos distintos en una sola carpeta.
+**Decisión:** `<modulo>.internal.domain` se divide en `model` (una carpeta por modelo con su objeto de valor), `service`, `repository` y `exception` (las de un solo modelo en su carpeta, las compartidas en la raíz).
+**Alternativas descartadas:** dominio plano, como en el ejemplo del tema 4 de DWS.
+**Consecuencias:** más carpetas e imports más largos; los tests `unit` siguen el mismo árbol de paquetes; las reglas de ArchUnit (`..domain..`) no cambian.
+
+## [2026-12-15] Una excepción común para los objetos de valor de un mismo módulo
+**Contexto:** los tres códigos del INE de `territory` (`AutonomousCommunityCode`, `ProvinceCode`, `MunicipalityCode`) fallan por el mismo motivo, un formato de código no válido.
+**Decisión:** los objetos de valor de un módulo que comparten motivo lanzan una excepción de dominio común (`InvalidTerritoryCodeException`) en vez de una cada uno; `TerritoryModule.municipalityExists` la captura y devuelve `false`, de modo que no cruza la API pública.
+**Alternativas descartadas:** una excepción propia por objeto de valor, como pedía Q53; excepciones genéricas en `shared` (`NotFoundException`, `ConflictException`...) traducidas por el handler central, que obligarían a que `domain` dependa de `shared`.
+**Consecuencias:** el manejador del módulo traduce una sola excepción; los objetos de valor con motivos distintos siguen teniendo la suya.
