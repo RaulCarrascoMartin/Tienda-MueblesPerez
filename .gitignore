@@ -5,3 +5,23 @@ tmp/
 .DS_Store
 revision-*.md
 build/
+
+# Carpetas y ficheros de los IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.fleet/
+.vs/
+.project
+.classpath
+.settings/
+.factorypath
+nbproject/
+nbbuild/
+nbdist/
+.nb-gradle/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
