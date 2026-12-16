@@ -29,21 +29,24 @@ propia sobre lo que pide el profesor (ver ADR).
 
 - Fondo de página: `white-3`.
 - Tarjetas, cabecera y tabla: fondo `white-8` (no blanco puro), con borde de 1px en
-  `gray-7` y sin sombra.
+  `gray-7` y sin sombra. En la cabecera, el fondo va al 80 % y con desenfoque detrás.
+- Pie de página de la tienda: banda con fondo `primary-1` y texto `alternative-9`.
 - Campos de formulario: fondo transparente, borde de 1px en `gray-5` (no `gray-7`: el
   borde de un campo es más oscuro que el de una tarjeta).
-- Menú desplegable (`mat-menu`): fondo `white-8`; de momento sin borde propio.
-- Cabecera de la tabla: fondo `cream-9`, texto en mayúsculas, 12px (posición 1), negrita y
+- Menú desplegable (`mat-menu`): fondo `white-8`, con borde de 1px en `gray-7`.
+- Cabecera de la tabla: fondo `alternative-9`, texto en mayúsculas, 12px (posición 1), negrita y
   `gray-4`, con separación entre letras en la posición 1 (0.12em).
 - Texto principal: `gray-1`. Texto secundario: `gray-4`. Placeholder: `gray-5`.
 - Botón primario: fondo `primary-3` (no `primary-5`, demasiado claro para texto blanco),
   texto blanco, hover `primary-2`.
 - Botón secundario: fondo `alternative-8`, sin borde, texto `gray-1`, hover `alternative-7`.
 - Enlaces: `primary-3`, hover `primary-2`.
-- Menú lateral, elemento activo: fondo `sage-8`, texto e icono `sage-1` en negrita.
-- Hover de filas de tabla y del menú lateral: `cream-9`.
+- Menú lateral, elemento activo: fondo `primary-8`, texto e icono `primary-1` en negrita.
+- Hover de filas de tabla y del menú lateral: `alternative-9`.
 - Regla general: el hover es un tono más oscuro de la misma gama; si el componente no
-  tiene gama propia, usa `cream-9`.
+  tiene gama propia, usa `alternative-9`. Excepción: las categorías de la cabecera de la
+  tienda marcan el hover con una línea inferior `alternative-6`, y la activa con una
+  `primary-3`.
 
 ## Estados (pendiente)
 
@@ -59,13 +62,17 @@ siempre con icono y texto, nunca solo con color. El texto va en el tono 2 de su 
 
 ## Tipografía
 
-- `Cormorant Infant` (gama `serif`): solo en títulos de 24px o más (`h1`, `h2`, `h3`).
+- `Cormorant Infant` (gama `serif`): solo en títulos de 24px o más (`h1`, `h2`, `h3`)
+  y en el logo, en peso 600, mayúsculas y 24px o más.
   Nunca en precios, botones ni formularios. `h1` en peso 500; `h2` y `h3` en peso 600.
 - `Mulish` (gama `sans-serif`): el resto del texto y de la interfaz (cuerpo, botones,
   formularios).
 - Escala de tamaños, de la posición 1 a la 10: `12px, 14px, 16px, 18px, 20px, 24px, 30px,
   36px, 48px, 64px`. El cuerpo usa la posición 3 (16px); `h3`, la 6 (24px); `h2`, la 8
-  (36px); `h1`, la 9 (48px).
+  (36px); `h1`, la 9 (48px). Son los tamaños por
+  defecto: un componente puede poner a su título otra posición de la 6 a la 10. El título de
+  una pantalla del panel usa siempre la 8 (36px), y el que va sobre una banda en la tienda,
+  la 10 (64px; en móvil, la 9).
 
 ## Radios, anchos de borde y separación entre letras
 
@@ -77,13 +84,13 @@ siempre con icono y texto, nunca solo con color. El texto va en el tono 2 de su 
   bordes de tarjetas, campos y tabla; la 2 (2px) en el anillo y el hueco del foco de
   teclado; la 3 (3px) en su contorno. Es una ampliación propia (ver ADR).
 - `$letter-spacings`, de la posición 1 a la 2: `0.12em, 0.16em`. La posición 1 (0.12em) en
-  la cabecera de la tabla, en mayúsculas; la 2 (0.16em) está reservada para las etiquetas
-  pequeñas en mayúsculas (pendiente, ver más abajo). Es una ampliación propia (ver ADR).
+  la cabecera de la tabla, en mayúsculas; la 2 (0.16em) es para el logo y para las etiquetas
+  pequeñas en mayúsculas (pendientes, ver más abajo). En móvil el logo usa la 1. Es una ampliación propia (ver ADR).
 
 ## Foco de teclado
 
 En `a`, `button` e `input`, al enfocar con teclado (`:focus-visible`), de dentro hacia
-fuera: un anillo de 2px en `sage-3` pegado al elemento, y un contorno de 3px en `sage-8`
+fuera: un anillo de 2px en `primary-3` pegado al elemento, y un contorno de 3px en `primary-8`
 separado del elemento por ese mismo hueco de 2px.
 
 ## Pendiente de aplicar
@@ -98,6 +105,6 @@ componente exista.
 - Cursiva de Cormorant en peso 500, solo en una palabra destacada por título.
 - `font-feature-settings: 'lnum'` en las cifras que son números de pasos.
 - Etiqueta pequeña en mayúsculas (tamaño en la posición 1, 12px; negrita; separación entre
-  letras en la posición 2, 0.16em; color `cream-3`) como clase de componente cuando exista
+  letras en la posición 2, 0.16em; color `alternative-3`) como clase de componente cuando exista
   uno que la use. Nunca en el elemento `small`: cambiaría todas las notas y avisos de la
   app, que no deben salir en mayúsculas.

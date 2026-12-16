@@ -25,3 +25,10 @@ nbdist/
 *.code-workspace
 *.sublime-project
 *.sublime-workspace
+
+# Fotos de las pantallas para /do-mockup: solo se sube la carpeta
+docs/references/*
+!docs/references/.gitkeep
+# Mockups sin aprobar de /do-mockup: solo se sube la carpeta
+docs/output/inProcess/*
+!docs/output/inProcess/.gitkeep

@@ -13,6 +13,7 @@ Cómo se nombran y se escriben los estilos de los componentes. Las carpetas del 
 ## Tokens
 - Los tokens de sistema son `--mp-sys-*` (el curso usa `--mlt-sys-*`). Se generan con bucles en `s03_base/_system-tokens.scss` a partir de `s01_utilities/_variables.scss`.
 - En un componente nunca van colores ni medidas sueltos: siempre `var(--mp-sys-*)`.
+- Un color que tiene rol se nombra por su rol, nunca por su gama: `--mp-sys-color-primary-8`, no `--mp-sys-color-sage-8`. Así, si cambia la gama del rol, no hay que tocar los componentes. `gray` y `white` no tienen rol y se nombran tal cual.
 - Cada componente declara sus tokens de diseño `--<component>-*`, que apuntan a `--mp-sys-*`, y su estado privado `--<component>-privateState-*`.
 - Los modificadores solo cambian el estado privado, nunca los tokens ni las propiedades CSS.
 
@@ -25,6 +26,12 @@ Cómo se nombran y se escriben los estilos de los componentes. Las carpetas del 
 - Solo cambian la posición y el tamaño. Los colores y las fuentes van en los componentes.
 - Los huecos (`gap`) usan tokens `--mp-sys-*`.
 - Un componente puede ser un área de un layout si se le añade la clase `__area`.
+
+## Pantallas
+- La cabecera es fija en todas las pantallas y translúcida, con desenfoque detrás (`backdrop-filter`).
+- El menú lateral solo está en las pantallas que lo usan. Donde está, es fijo e igual en todas.
+- Cada pantalla tiene un solo `h1`, con su título.
+- El diseño de cada pantalla, si se ha hecho con `/do-mockup`, está en `docs/output/<pantalla>/`. Si el HTML o las fotos no coinciden con el md, manda el md.
 
 ## Diálogos
 - Un diálogo es un componente de contenido dentro de `mp-dialog`, más un servicio con `open()`. Los componentes inyectan ese servicio, nunca `MatDialog`.

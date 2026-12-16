@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mp-sys-border-radius-4:6px;
+  --mp-sys-border-radius-7:16px;
+  --mp-sys-border-width-1:1px;
+  --mp-sys-border-width-2:2px;
+  --mp-sys-border-width-3:3px;
+  --mp-sys-color-alternative-2:#51432F;
+  --mp-sys-color-alternative-3:#6F5E44;
+  --mp-sys-color-alternative-4:#8D7958;
+  --mp-sys-color-alternative-5:#A59373;
+  --mp-sys-color-alternative-6:#BAAC91;
+  --mp-sys-color-alternative-7:#CFC4B0;
+  --mp-sys-color-alternative-8:#E3DCCE;
+  --mp-sys-color-alternative-9:#F6F4EE;
+  --mp-sys-color-gray-1:#191815;
+  --mp-sys-color-gray-3:#464139;
+  --mp-sys-color-gray-4:#5A5449;
+  --mp-sys-color-gray-5:#7E7667;
+  --mp-sys-color-gray-7:#D8D5CF;
+  --mp-sys-color-gray-8:#E8E6E3;
+  --mp-sys-color-primary-1:#25321A;
+  --mp-sys-color-primary-2:#3D512F;
+  --mp-sys-color-primary-3:#556E45;
+  --mp-sys-color-primary-4:#6D8B5B;
+  --mp-sys-color-primary-5:#86A375;
+  --mp-sys-color-primary-8:#D5E3CE;
+  --mp-sys-color-white-3:#F3F1EC;
+  --mp-sys-color-white-8:#FDFDFC;
+  --mp-sys-color-white-9:#FFFFFF;
+  --mp-sys-font-sans-serif:Mulish, system-ui, sans-serif;
+  --mp-sys-font-serif:"Cormorant Infant", Georgia, serif;
+  --mp-sys-font-size-1:12px;
+  --mp-sys-font-size-10:64px;
+  --mp-sys-font-size-2:14px;
+  --mp-sys-font-size-3:16px;
+  --mp-sys-font-size-4:18px;
+  --mp-sys-font-size-6:24px;
+  --mp-sys-font-size-7:30px;
+  --mp-sys-font-size-8:36px;
+  --mp-sys-font-size-9:48px;
+  --mp-sys-letter-spacing-2:0.16em;
+  --mp-sys-padding-1:4px;
+  --mp-sys-padding-10:40px;
+  --mp-sys-padding-2:8px;
+  --mp-sys-padding-3:12px;
+  --mp-sys-padding-4:16px;
+  --mp-sys-padding-5:20px;
+  --mp-sys-padding-6:24px;
+  --mp-sys-padding-7:28px;
+  --mp-sys-padding-8:32px;
+  --mp-sys-letter-spacing-1:0.12em;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:var(--mp-sys-padding-10)}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--mp-sys-color-white-3);color:var(--mp-sys-color-gray-1);font-family:var(--mp-sys-font-sans-serif);font-size:var(--mp-sys-font-size-3);line-height:1.5}
+main{flex:1}
+h1,h2{font-family:var(--mp-sys-font-serif);line-height:1.15;margin:0}
+h1{font-size:var(--mp-sys-font-size-9);font-weight:500}
+h2{font-size:var(--mp-sys-font-size-6);font-weight:600}
+p{margin:0}a{color:inherit}ul{list-style:none;margin:0;padding:0}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:var(--mp-sys-border-width-3) solid var(--mp-sys-color-primary-8);outline-offset:var(--mp-sys-border-width-2);box-shadow:0 0 0 var(--mp-sys-border-width-2) var(--mp-sys-color-primary-3)}
+.l-page{width:100%;max-width:1360px;margin:0 auto;padding-left:var(--mp-sys-padding-10);padding-right:var(--mp-sys-padding-10)}
+.c-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--mp-sys-color-white-8) 80%,transparent);backdrop-filter:blur(12px);border-bottom:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7)}
+.c-header__logo{font-family:var(--mp-sys-font-serif);font-size:var(--mp-sys-font-size-6);font-weight:600;letter-spacing:var(--mp-sys-letter-spacing-2);text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.c-header a,.c-header button{color:inherit}
+.c-nav{display:flex;gap:var(--mp-sys-padding-1)}
+.c-nav a{display:block;padding:var(--mp-sys-padding-2) var(--mp-sys-padding-3);font-weight:600;color:var(--mp-sys-color-gray-3);text-decoration:none;border-radius:var(--mp-sys-border-radius-4)}
+.c-nav a:hover{background:var(--mp-sys-color-alternative-9);color:var(--mp-sys-color-gray-1)}
+.c-nav a[aria-current]{background:var(--mp-sys-color-primary-8);color:var(--mp-sys-color-primary-1);font-weight:700}
+.c-account{display:flex;align-items:center;gap:var(--mp-sys-padding-1)}
+.c-account__item{display:flex;align-items:center;gap:var(--mp-sys-padding-2);min-height:44px;padding:0 var(--mp-sys-padding-3);border:0;background:transparent;border-radius:var(--mp-sys-border-radius-4);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.c-account__item:hover{background:var(--mp-sys-color-alternative-9)}
+.c-account__count{display:grid;place-items:center;min-width:20px;height:20px;padding:0 var(--mp-sys-padding-1);border-radius:var(--mp-sys-border-radius-7);background:var(--mp-sys-color-primary-3);color:var(--mp-sys-color-white-9);font-size:var(--mp-sys-font-size-1);font-weight:700}
+.c-account__box{position:relative}
+.c-menu{position:absolute;right:0;top:calc(100% + var(--mp-sys-padding-1));min-width:200px;padding:var(--mp-sys-padding-1);background:var(--mp-sys-color-white-8);border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);border-radius:var(--mp-sys-border-radius-4)}
+.c-menu a{display:flex;align-items:center;gap:var(--mp-sys-padding-3);padding:var(--mp-sys-padding-2) var(--mp-sys-padding-3);border-radius:var(--mp-sys-border-radius-4);text-decoration:none}
+.c-menu a:hover{background:var(--mp-sys-color-alternative-9)}.c-menu .ic{color:var(--mp-sys-color-gray-5)}
+.c-field{position:relative}
+.c-field .ic{position:absolute;left:var(--mp-sys-padding-3);top:50%;transform:translateY(-50%);color:var(--mp-sys-color-gray-5);pointer-events:none}
+.c-field input{width:100%;height:48px;padding:0 var(--mp-sys-padding-3);font:inherit;color:inherit;background:transparent;border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-5);border-radius:var(--mp-sys-border-radius-4)}
+.c-field input::placeholder{color:var(--mp-sys-color-gray-5)}.c-field input:focus{border-color:var(--mp-sys-color-primary-3)}
+.c-field--search input{padding-left:var(--mp-sys-padding-10)}
+.c-field--price{width:112px}.c-field--price input{padding-right:var(--mp-sys-padding-7)}
+.c-field__unit{position:absolute;right:var(--mp-sys-padding-3);top:50%;transform:translateY(-50%);color:var(--mp-sys-color-gray-4);pointer-events:none}
+.c-price{display:flex;align-items:center;gap:var(--mp-sys-padding-3)}.c-price__label{font-weight:600}
+.c-product a{display:flex;flex-direction:column;height:100%;text-decoration:none;border-radius:var(--mp-sys-border-radius-4)}
+.c-product__photo{display:block;width:100%;aspect-ratio:4/3}
+.c-product__category{font-size:var(--mp-sys-font-size-2);color:var(--mp-sys-color-gray-4);margin-top:var(--mp-sys-padding-1)}
+.c-product__price{font-size:var(--mp-sys-font-size-4);font-weight:700;margin-top:var(--mp-sys-padding-2)}
+.c-product a:hover h2{color:var(--mp-sys-color-primary-2);text-decoration:underline;text-decoration-thickness:var(--mp-sys-border-width-1);text-underline-offset:4px}
+.count{color:var(--mp-sys-color-gray-4)}
+.c-empty{padding:var(--mp-sys-padding-10);text-align:center;background:var(--mp-sys-color-white-8);border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);border-radius:var(--mp-sys-border-radius-4)}
+.c-empty p{margin-bottom:var(--mp-sys-padding-4)}
+.c-button{min-height:48px;padding:0 var(--mp-sys-padding-6);border:0;border-radius:var(--mp-sys-border-radius-4);font:inherit;font-weight:600;cursor:pointer;background:var(--mp-sys-color-alternative-8);color:var(--mp-sys-color-gray-1)}
+.c-button:hover{background:var(--mp-sys-color-alternative-7)}
+.c-footer{margin-top:80px;background:var(--mp-sys-color-primary-1);color:var(--mp-sys-color-alternative-9)}
+.c-footer .l-page{display:flex;align-items:center;justify-content:space-between;padding-top:var(--mp-sys-padding-8);padding-bottom:var(--mp-sys-padding-8)}
+.c-footer .c-header__logo{color:inherit}
+.w1{fill:var(--mp-sys-color-alternative-9)}.w2{fill:var(--mp-sys-color-alternative-8)}.w3{fill:var(--mp-sys-color-alternative-7)}.f{fill:var(--mp-sys-color-gray-8)}.s{fill:var(--mp-sys-color-gray-7)}
+.d1{fill:var(--mp-sys-color-alternative-2)}.d2{fill:var(--mp-sys-color-alternative-3)}.d3{fill:var(--mp-sys-color-alternative-4)}.d4{fill:var(--mp-sys-color-alternative-5)}.a{fill:var(--mp-sys-color-alternative-6)}
+.g1{fill:var(--mp-sys-color-primary-4)}.g2{fill:var(--mp-sys-color-primary-5)}.g3{fill:var(--mp-sys-color-primary-8)}
+.l,.l2{fill:none;stroke:var(--mp-sys-color-primary-2);stroke-width:2.5}.l2{stroke:var(--mp-sys-color-alternative-6)}
+
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:var(--mp-sys-padding-4)}
+.top .c-account{grid-column:3;justify-self:end}.top .c-header__logo{grid-column:2;font-size:var(--mp-sys-font-size-7)}
+.cats{display:flex;justify-content:center;padding:var(--mp-sys-padding-2) 0}
+.c-nav{gap:var(--mp-sys-padding-5)}
+.c-nav a{padding:var(--mp-sys-padding-2) 0;border-radius:0;border-bottom:var(--mp-sys-border-width-2) solid transparent}
+.c-nav a:hover{background:transparent;border-color:var(--mp-sys-color-alternative-6)}
+.c-nav a[aria-current]{background:transparent;border-color:var(--mp-sys-color-primary-3)}
+
+.band{background:var(--mp-sys-color-alternative-8)}
+.band .l-page{padding-top:var(--mp-sys-padding-10);padding-bottom:var(--mp-sys-padding-10)}
+h1{font-size:var(--mp-sys-font-size-10)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-top:var(--mp-sys-padding-6);padding-bottom:var(--mp-sys-padding-6)}
+.c-toggle{display:inline-flex;align-items:center;gap:var(--mp-sys-padding-2)}
+.c-toggle[aria-expanded=true]{background:var(--mp-sys-color-primary-8);color:var(--mp-sys-color-primary-1)}
+.shop{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--mp-sys-padding-8)}
+.shop--open{grid-template-columns:272px minmax(0,1fr)}
+.c-filters{position:sticky;top:144px;align-self:start;display:grid;gap:var(--mp-sys-padding-6);padding:var(--mp-sys-padding-5);background:var(--mp-sys-color-white-8);border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);border-radius:var(--mp-sys-border-radius-4)}
+.c-filters .c-price{flex-wrap:wrap}.c-filters .c-price__label{width:100%}.c-filters .c-field--price{flex:1;width:auto}
+.c-filters .c-field--price input{padding-right:var(--mp-sys-padding-6)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:var(--mp-sys-padding-8) var(--mp-sys-padding-6)}
+.shop--open .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c-product__photo{border-radius:var(--mp-sys-border-radius-4);aspect-ratio:4/3}
+.c-product__text{padding-top:var(--mp-sys-padding-3)}
+.c-product--big{grid-column:span 2;grid-row:span 2}
+.shop--open .c-product--right{grid-column:2 / span 2}
+.c-product--big .c-product__photo{flex:1;aspect-ratio:auto;height:0;min-height:0}
+.c-product--big h2{font-size:var(--mp-sys-font-size-8)}
+.c-header__menu{display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--mp-sys-border-radius-4);background:transparent;cursor:pointer}
+.c-header__menu:hover{background:var(--mp-sys-color-alternative-9)}
+/* Por debajo de desktop (992px): categorías plegadas, 2 columnas y filtros encima. */
+@media (max-width:991.98px){
+.l-page{padding-left:var(--mp-sys-padding-6);padding-right:var(--mp-sys-padding-6)}
+.c-header__menu{display:grid;grid-column:1}
+.top{padding-bottom:var(--mp-sys-padding-4)}
+.c-account__label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#userButton .ic:last-child{display:none}
+.cats{display:none;padding:0 0 var(--mp-sys-padding-4)}
+.cats--open{display:block}
+.c-nav{flex-direction:column;gap:0}
+.c-nav a{padding:var(--mp-sys-padding-3);border-bottom:0;border-left:var(--mp-sys-border-width-2) solid transparent}
+.shop--open,.grid,.shop--open .grid{grid-template-columns:minmax(0,1fr)}
+.grid,.shop--open .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c-filters{position:static}
+.c-product--big,.shop--open .c-product--right{grid-column:span 2;grid-row:auto}
+.c-product--big .c-product__photo{flex:none;aspect-ratio:4/3;height:auto}
+}
+/* Por debajo de tablet (600px). */
+@media (max-width:599.98px){
+.l-page{padding-left:var(--mp-sys-padding-4);padding-right:var(--mp-sys-padding-4)}
+.c-header .l-page{padding-left:var(--mp-sys-padding-2);padding-right:var(--mp-sys-padding-2)}
+.top{display:flex;justify-content:space-between;padding-top:var(--mp-sys-padding-2);padding-bottom:var(--mp-sys-padding-2)}
+.top .c-header__logo{flex:1;font-size:var(--mp-sys-font-size-6);letter-spacing:var(--mp-sys-letter-spacing-1)}
+.c-account{gap:0}.c-account__item{gap:var(--mp-sys-padding-1);padding:0 var(--mp-sys-padding-2)}
+.band .l-page{padding-top:var(--mp-sys-padding-6);padding-bottom:var(--mp-sys-padding-6)}
+h1{font-size:var(--mp-sys-font-size-9)}
+.bar{padding-top:var(--mp-sys-padding-4);padding-bottom:var(--mp-sys-padding-4)}
+.grid{gap:var(--mp-sys-padding-6) var(--mp-sys-padding-4)}
+.c-product--big h2{font-size:var(--mp-sys-font-size-7)}
+.c-footer .l-page{flex-direction:column;align-items:flex-start;gap:var(--mp-sys-padding-3)}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-chair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2M19 18v2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
+</svg>
+<header class="c-header"><div class="l-page"><div class="top"><button class="c-header__menu" id="navButton" type="button" aria-label="Categorías" aria-expanded="false" aria-controls="cats"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button><a class="c-header__logo" href="#">Muebles Pérez</a><div class="c-account"><a class="c-account__item" href="#"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><span class="c-account__label">Carrito</span><span class="c-account__count"><span class="sr">, </span>2<span class="sr"> muebles</span></span></a><div class="c-account__box"><button class="c-account__item" id="userButton" type="button" aria-expanded="false" aria-controls="userMenu"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span class="c-account__label">Ana Pérez</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+<div class="c-menu" id="userMenu" hidden><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Mis pedidos</a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Mis datos</a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>Salir</a></div></div></div></div><div class="cats" id="cats"><nav aria-label="Categorías"><ul class="c-nav"><li><a href="#">Catálogo</a></li><li><a href="#">Comedor</a></li><li><a href="#">Dormitorio</a></li><li><a href="#">Salón</a></li><li><a href="#" aria-current="page">Mesas</a></li><li><a href="#">Sillas</a></li></ul></nav></div></div></header>
+<main><div class="band"><div class="l-page"><h1>Mesas</h1></div></div>
+<div class="l-page"><div class="bar"><button class="c-button c-toggle" id="toggle" type="button" aria-expanded="false" aria-controls="filters"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg><span>Filtros y búsqueda</span><span class="c-account__count" id="active" hidden></span></button><p class="count" id="count" aria-live="polite"></p></div>
+<div class="shop" id="shop"><section class="c-filters" id="filters" aria-label="Filtros y búsqueda" hidden><div class="c-field c-field--search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar por nombre" aria-label="Buscar mesas por nombre" autocomplete="off"></div><div class="c-price" role="group" aria-labelledby="priceLabel"><span class="c-price__label" id="priceLabel">Precio</span>
+<div class="c-field c-field--price"><input id="min" inputmode="decimal" placeholder="desde" aria-label="Precio desde" autocomplete="off"><span class="c-field__unit" aria-hidden="true">€</span></div>
+<div class="c-field c-field--price"><input id="max" inputmode="decimal" placeholder="hasta" aria-label="Precio hasta" autocomplete="off"><span class="c-field__unit" aria-hidden="true">€</span></div></div><button class="c-button" id="clearAll" type="button" hidden>Borrar filtros</button></section><div><ul class="grid" id="grid"><li class="c-product" data-name="Mesa extensible Oslo" data-price="480"><a href="#"><svg class="c-product__photo" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="w2" d="M0 0h480v276H0z"/><path class="f" d="M0 276h480v84H0z"/><ellipse class="s" cx="240" cy="306" rx="190" ry="12"/>
+<path class="l" d="M240 0v66"/><path class="d1" d="M196 98c4-22 22-32 44-32s40 10 44 32z"/>
+<path class="d2" d="M92 150h8v154h-8zM92 150h52v10H92zM136 160h8v62h-8zM380 150h8v154h-8zM336 150h52v10h-52zM336 160h8v62h-8zM92 222h60v10H92zM328 222h60v10h-60z"/>
+<path class="d4" d="M72 188h336v16H72z"/><path class="d3" d="M238 188h4v16h-4zM96 204h16l-8 102h-10zM368 204h16l2 102h-10z"/>
+<path class="g2" d="M226 150h28l-4 38h-20z"/><path class="l" d="M240 150c-2-18-14-28-24-32M240 150c2-20 12-30 24-38M240 150v-44"/><path class="g1" d="M208 112c10-2 16 4 14 12-10 2-16-4-14-12zM272 106c-10-2-16 4-14 12 10 2 16-4 14-12zM240 92c8 6 8 14 0 20-8-6-8-14 0-20z"/></svg>
+<div class="c-product__text"><h2>Mesa extensible Oslo</h2><p class="c-product__category">Comedor · Mesas</p><p class="c-product__price">480,00&nbsp;€</p></div></a></li>
+<li class="c-product" data-name="Mesa de centro Bergen" data-price="140"><a href="#"><svg class="c-product__photo" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="w1" d="M0 0h480v262H0z"/><path class="f" d="M0 262h480v98H0z"/><ellipse class="s" cx="240" cy="312" rx="206" ry="28"/>
+<path class="w2" d="M60 128c0-12 8-20 20-20h320c12 0 20 8 20 20v96H60z"/><path class="w3" d="M36 176c0-10 8-16 18-16s18 6 18 16v48h336v-48c0-10 8-16 18-16s18 6 18 16v82H36z"/><path class="l2" d="M240 108v116"/>
+<path class="d4" d="M116 240h248c10 0 10 16 0 16H116c-10 0-10-16 0-16z"/><path class="d3" d="M140 256h12l-10 60h-9zM328 256h12l7 60h-9zM150 288h180v7H150z"/>
+<path class="g2" d="M176 230h76v10h-76z"/><path class="d1" d="M184 220h62v10h-62z"/><path class="w1" d="M286 214h36c0 16-6 26-18 26s-18-10-18-26z"/></svg>
+<div class="c-product__text"><h2>Mesa de centro Bergen</h2><p class="c-product__category">Salón · Mesas</p><p class="c-product__price">140,00&nbsp;€</p></div></a></li>
+<li class="c-product" data-name="Mesa auxiliar Lund" data-price="89"><a href="#"><svg class="c-product__photo" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="w3" d="M0 0h480v286H0z"/><path class="f" d="M0 286h480v74H0z"/><ellipse class="s" cx="262" cy="322" rx="110" ry="12"/>
+<path class="w1" d="M0 178h118c16 0 26 10 26 26v112H0z"/><path class="w2" d="M0 140h84c16 0 22 8 22 20v20H0z"/><path class="g2" d="M0 226h144v22H0z"/>
+<ellipse class="d4" cx="262" cy="196" rx="86" ry="13"/><path class="d4" d="M176 196h172v6c0 8-38 13-86 13s-86-5-86-13z"/><path class="d3" d="M204 210h11l-18 112h-9zM309 210h11l16 112h-9zM257 214h10v104h-10z"/>
+<path class="d2" d="M260 130h6v62h-6zM244 188h38v6h-38z"/><path class="w1" d="M234 78h58l16 54h-90z"/><path class="g1" d="M300 176h34v8h-34z"/><path class="d1" d="M304 184h28v8h-28z"/></svg>
+<div class="c-product__text"><h2>Mesa auxiliar Lund</h2><p class="c-product__category">Dormitorio · Mesas</p><p class="c-product__price">89,00&nbsp;€</p></div></a></li>
+<li class="c-product" data-name="Mesa redonda Malmö" data-price="365"><a href="#"><svg class="c-product__photo" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="g3" d="M0 0h480v280H0z"/><path class="f" d="M0 280h480v80H0z"/><ellipse class="s" cx="240" cy="318" rx="150" ry="14"/>
+<path class="w1" d="M152 30h176v112H152z"/><path class="w2" d="M164 42h152v88H164z"/><path class="g1" d="M164 130c30-40 52-44 76-22 22-34 48-28 76 4v18z"/>
+<ellipse class="d4" cx="240" cy="190" rx="154" ry="17"/><path class="d4" d="M86 190h308v6c0 10-68 17-154 17S86 206 86 196z"/><path class="d3" d="M226 212h28l6 76c22 6 46 14 56 28H164c10-14 34-22 56-28z"/>
+<path class="w1" d="M196 168h88c-4 16-18 22-44 22s-40-6-44-22z"/><circle class="a" cx="220" cy="160" r="12"/><circle class="a" cx="244" cy="156" r="13"/><circle class="g2" cx="264" cy="161" r="11"/></svg>
+<div class="c-product__text"><h2>Mesa redonda Malmö</h2><p class="c-product__category">Comedor · Mesas</p><p class="c-product__price">365,00&nbsp;€</p></div></a></li>
+<li class="c-product" data-name="Mesa nido Narvik" data-price="195"><a href="#"><svg class="c-product__photo" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="w2" d="M0 0h480v258H0z"/><path class="f" d="M0 258h480v102H0z"/><ellipse class="s" cx="246" cy="314" rx="196" ry="22"/>
+<path class="w1" d="M300 40h110v150H300z"/><path class="w3" d="M312 52h86v126h-86z"/><circle class="a" cx="355" cy="100" r="22"/><path class="g1" d="M312 178v-26c30-18 56-16 86 0v26z"/>
+<ellipse class="d4" cx="198" cy="216" rx="116" ry="14"/><path class="d4" d="M82 216h232v5c0 9-52 15-116 15s-116-6-116-15z"/><path class="d3" d="M112 230h11l-12 82h-9zM273 230h11l10 82h-9z"/>
+<ellipse class="d2" cx="322" cy="258" rx="82" ry="11"/><path class="d2" d="M240 258h164v4c0 8-36 12-82 12s-82-4-82-12z"/><path class="d1" d="M260 270h9l-8 48h-8zM375 270h9l8 48h-8z"/>
+<path class="g2" d="M168 178h36l-5 36h-26z"/><path class="g1" d="M186 180c-26-8-32-26-28-40 18 4 28 20 28 40zM186 180c0-24 12-38 28-42 4 18-6 36-28 42z"/></svg>
+<div class="c-product__text"><h2>Mesa nido Narvik</h2><p class="c-product__category">Salón · Mesas</p><p class="c-product__price">195,00&nbsp;€</p></div></a></li>
+<li class="c-product" data-name="Mesa consola Visby" data-price="220"><a href="#"><svg class="c-product__photo" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="w1" d="M0 0h480v290H0z"/><path class="f" d="M0 290h480v70H0z"/><ellipse class="s" cx="240" cy="324" rx="170" ry="11"/>
+<circle class="d3" cx="240" cy="88" r="62"/><circle class="w2" cx="240" cy="88" r="54"/><path class="w1" d="M206 122 268 52l10 8-62 72z"/>
+<path class="d4" d="M84 182h312v14H84z"/><path class="d3" d="M96 196h288v34H96zM100 230h11v94h-11zM369 230h11v94h-11zM104 296h272v8H104z"/><path class="l2" d="M240 196v34"/><circle class="w2" cx="168" cy="213" r="4"/><circle class="w2" cx="312" cy="213" r="4"/>
+<path class="g2" d="M120 146h26l5 36h-36z"/><path class="l" d="M133 146v-40M133 130l-14-16M133 124l16-18"/><path class="g1" d="M126 96c8-6 14 0 12 12-10 2-16-4-12-12zM108 106c10 0 14 6 12 14-10 0-14-6-12-14zM158 98c-10 0-14 6-12 14 10 0 14-6 12-14z"/><path class="d1" d="M304 172h62v10h-62z"/><path class="g2" d="M312 162h50v10h-50z"/></svg>
+<div class="c-product__text"><h2>Mesa consola Visby</h2><p class="c-product__category">Salón · Mesas</p><p class="c-product__price">220,00&nbsp;€</p></div></a></li></ul><div class="c-empty" id="empty" hidden><p>No hay mesas con esos filtros.</p><button class="c-button" id="clear" type="button">Borrar filtros</button></div></div></div></div></main>
+<footer class="c-footer"><div class="l-page"><span class="c-header__logo">Muebles Pérez</span><p>Todos los precios incluyen el IVA.</p></div></footer>
+<script>
+const $=(id)=>document.getElementById(id),items=[...document.querySelectorAll('.c-product')];
+const norm=(s)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),num=(id,none)=>{const v=$(id).value.trim().replace(',','.');return v===''||isNaN(v)?none:Number(v)};
+function filter(){const q=norm($('q').value),min=num('min',0),max=num('max',Infinity);let n=0;items.forEach((i)=>{const ok=norm(i.dataset.name).includes(q)&&i.dataset.price>=min&&i.dataset.price<=max;i.hidden=!ok;if(ok)n++});
+$('count').textContent=n===1?'1 mesa':n+' mesas';$('grid').hidden=!n;$('empty').hidden=n>0;$('grid').classList.toggle('grid--all',n===items.length)}
+['q','min','max'].forEach((id)=>$(id).addEventListener('input',filter));
+$('clear').addEventListener('click',()=>{['q','min','max'].forEach((id)=>$(id).value='');filter();$('q').focus()});
+const menu=(open)=>{$('userMenu').hidden=!open;$('userButton').setAttribute('aria-expanded',open)};
+$('userButton').addEventListener('click',()=>menu($('userMenu').hidden));
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape')menu(false)});
+document.addEventListener('click',(e)=>{if(!e.target.closest('.c-account__box'))menu(false);if(e.target.closest('a[href="#"]'))e.preventDefault()});
+filter();
+// In each full group of 6 visible products, the 1st and the 4th are big: it fills both 4 and 3 columns.
+function layout(){const shown=items.filter((i)=>!i.hidden),full=shown.length-shown.length%6;items.forEach((i)=>i.classList.remove('c-product--big','c-product--right'));
+shown.slice(0,full).forEach((i,n)=>{if(n%3===0)i.classList.add('c-product--big');if(n%6===3)i.classList.add('c-product--right')});
+const used=($('q').value.trim()?1:0)+($('min').value.trim()||$('max').value.trim()?1:0);$('active').hidden=!used;$('active').textContent=used;$('clearAll').hidden=!used}
+['q','min','max'].forEach((id)=>$(id).addEventListener('input',layout));$('clear').addEventListener('click',layout);$('clearAll').addEventListener('click',()=>$('clear').click());
+$('toggle').addEventListener('click',()=>{const open=$('filters').hidden;$('filters').hidden=!open;$('shop').classList.toggle('shop--open',open);$('toggle').setAttribute('aria-expanded',open);if(open)$('q').focus()});
+$('navButton').addEventListener('click',()=>{const open=$('cats').classList.toggle('cats--open');$('navButton').setAttribute('aria-expanded',open)});
+layout();</script></body></html>

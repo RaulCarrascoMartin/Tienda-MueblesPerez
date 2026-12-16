@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuevo código de descuento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mp-sys-border-radius-4:6px;
+  --mp-sys-border-width-1:1px;
+  --mp-sys-border-width-2:2px;
+  --mp-sys-border-width-3:3px;
+  --mp-sys-color-alternative-3:#6F5E44;
+  --mp-sys-color-alternative-7:#CFC4B0;
+  --mp-sys-color-alternative-8:#E3DCCE;
+  --mp-sys-color-alternative-9:#F6F4EE;
+  --mp-sys-color-danger-2:#6D1412;
+  --mp-sys-color-danger-3:#981F1B;
+  --mp-sys-color-danger-4:#C12D25;
+  --mp-sys-color-danger-9:#FCEBE9;
+  --mp-sys-color-gray-1:#191815;
+  --mp-sys-color-gray-3:#464139;
+  --mp-sys-color-gray-4:#5A5449;
+  --mp-sys-color-gray-5:#7E7667;
+  --mp-sys-color-gray-7:#D8D5CF;
+  --mp-sys-color-gray-8:#E8E6E3;
+  --mp-sys-color-primary-1:#25321A;
+  --mp-sys-color-primary-2:#3D512F;
+  --mp-sys-color-primary-3:#556E45;
+  --mp-sys-color-primary-8:#D5E3CE;
+  --mp-sys-color-success-2:#1E622B;
+  --mp-sys-color-success-4:#39AC54;
+  --mp-sys-color-success-9:#EBF9F0;
+  --mp-sys-color-warning-2:#71530F;
+  --mp-sys-color-warning-5:#E1B737;
+  --mp-sys-color-warning-9:#FCF9E8;
+  --mp-sys-color-white-3:#F3F1EC;
+  --mp-sys-color-white-8:#FDFDFC;
+  --mp-sys-color-white-9:#FFFFFF;
+  --mp-sys-font-sans-serif:Mulish, system-ui, sans-serif;
+  --mp-sys-font-serif:"Cormorant Infant", Georgia, serif;
+  --mp-sys-font-size-1:12px;
+  --mp-sys-font-size-2:14px;
+  --mp-sys-font-size-3:16px;
+  --mp-sys-font-size-6:24px;
+  --mp-sys-font-size-8:36px;
+  --mp-sys-letter-spacing-1:0.12em;
+  --mp-sys-letter-spacing-2:0.16em;
+  --mp-sys-padding-0:0px;
+  --mp-sys-padding-1:4px;
+  --mp-sys-padding-10:40px;
+  --mp-sys-padding-2:8px;
+  --mp-sys-padding-3:12px;
+  --mp-sys-padding-4:16px;
+  --mp-sys-padding-5:20px;
+  --mp-sys-padding-6:24px;
+  --mp-sys-padding-8:32px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--mp-sys-color-white-3);color:var(--mp-sys-color-gray-1);font-family:var(--mp-sys-font-sans-serif);font-size:var(--mp-sys-font-size-3);line-height:1.5}
+h1,h2{font-family:var(--mp-sys-font-serif);line-height:1.15;margin:0}
+h1{font-size:var(--mp-sys-font-size-8);font-weight:500}
+h2{font-size:var(--mp-sys-font-size-6);font-weight:600}
+p{margin:0}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:var(--mp-sys-border-width-3) solid var(--mp-sys-color-primary-8);outline-offset:var(--mp-sys-border-width-2);box-shadow:0 0 0 var(--mp-sys-border-width-2) var(--mp-sys-color-primary-3)}
+.c-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--mp-sys-padding-6);background:color-mix(in srgb,var(--mp-sys-color-white-8) 80%,transparent);backdrop-filter:blur(12px);border-bottom:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7)}
+.c-header__brand{display:flex;align-items:center;gap:var(--mp-sys-padding-4);color:inherit;text-decoration:none}
+.c-header__logo{font-family:var(--mp-sys-font-serif);font-size:var(--mp-sys-font-size-6);font-weight:600;letter-spacing:var(--mp-sys-letter-spacing-2);text-transform:uppercase}
+.c-header__tag{font-size:var(--mp-sys-font-size-1);font-weight:700;letter-spacing:var(--mp-sys-letter-spacing-2);text-transform:uppercase;color:var(--mp-sys-color-alternative-3);border-left:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);padding-left:var(--mp-sys-padding-4)}
+.c-header__user{display:flex;align-items:center;gap:var(--mp-sys-padding-2);font-weight:600}
+.c-header__user .ic{color:var(--mp-sys-color-gray-5)}
+.l-shell{display:grid;grid-template-columns:256px minmax(0,1fr)}
+.c-side-menu{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;border-right:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);padding:var(--mp-sys-padding-6) var(--mp-sys-padding-3)}
+.c-side-menu__group{font-size:var(--mp-sys-font-size-1);font-weight:700;letter-spacing:var(--mp-sys-letter-spacing-1);text-transform:uppercase;color:var(--mp-sys-color-gray-4);padding:0 var(--mp-sys-padding-3);margin:var(--mp-sys-padding-5) 0 var(--mp-sys-padding-1)}
+.c-side-menu__group:first-child{margin-top:0}
+.c-side-menu ul{list-style:none;margin:0;padding:0}
+.c-side-menu__end{margin-top:var(--mp-sys-padding-5)!important;padding-top:var(--mp-sys-padding-3)!important;border-top:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7)}
+.c-side-menu a{display:flex;align-items:center;gap:var(--mp-sys-padding-3);padding:var(--mp-sys-padding-2) var(--mp-sys-padding-3);border-radius:var(--mp-sys-border-radius-4);color:var(--mp-sys-color-gray-3);font-weight:600;text-decoration:none}
+.c-side-menu a .ic{color:var(--mp-sys-color-gray-5)}
+.c-side-menu a:hover{background:var(--mp-sys-color-alternative-9);color:var(--mp-sys-color-gray-1)}
+.c-side-menu a[aria-current]{background:var(--mp-sys-color-primary-8);color:var(--mp-sys-color-primary-1);font-weight:700}
+.c-side-menu a[aria-current] .ic{color:var(--mp-sys-color-primary-1)}
+main{padding:var(--mp-sys-padding-8) var(--mp-sys-padding-10)}
+.c-panel{background:var(--mp-sys-color-white-8);border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);border-radius:var(--mp-sys-border-radius-4)}
+.c-field{display:grid;gap:var(--mp-sys-padding-1);align-content:start}
+.c-field label{font-weight:600}
+.c-field__hint{font-size:var(--mp-sys-font-size-2);color:var(--mp-sys-color-gray-4)}
+.c-field__box{position:relative}
+.c-field input{width:100%;height:48px;padding:0 var(--mp-sys-padding-3);font:inherit;color:inherit;background:transparent;border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-5);border-radius:var(--mp-sys-border-radius-4)}
+.c-field input::placeholder{color:var(--mp-sys-color-gray-5)}
+.c-field input:focus{border-color:var(--mp-sys-color-primary-3)}
+.c-field input[aria-invalid=true]{border-color:var(--mp-sys-color-danger-3)}
+.c-field__unit{position:absolute;right:var(--mp-sys-padding-3);top:50%;transform:translateY(-50%);color:var(--mp-sys-color-gray-4);pointer-events:none}
+.c-field__error{display:flex;align-items:center;gap:var(--mp-sys-padding-1);font-size:var(--mp-sys-font-size-2);color:var(--mp-sys-color-danger-3)}
+#code{text-transform:uppercase}#code::placeholder{text-transform:none}
+.c-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--mp-sys-padding-6);border:0;border-radius:var(--mp-sys-border-radius-4);font:inherit;font-weight:600;cursor:pointer}
+.c-button--primary{background:var(--mp-sys-color-primary-3);color:var(--mp-sys-color-white-9)}
+.c-button--primary:hover{background:var(--mp-sys-color-primary-2)}
+.c-button--secondary{background:var(--mp-sys-color-alternative-8);color:var(--mp-sys-color-gray-1)}
+.c-button--secondary:hover{background:var(--mp-sys-color-alternative-7)}
+.c-button:disabled{background:var(--mp-sys-color-gray-8);color:var(--mp-sys-color-gray-4);cursor:default}
+.c-notice{display:flex;gap:var(--mp-sys-padding-3);padding:var(--mp-sys-padding-3) var(--mp-sys-padding-4);border:var(--mp-sys-border-width-1) solid;border-radius:var(--mp-sys-border-radius-4)}
+.c-notice .ic{margin-top:var(--mp-sys-padding-0)}
+.c-notice--warning{background:var(--mp-sys-color-warning-9);border-color:var(--mp-sys-color-warning-5);color:var(--mp-sys-color-warning-2)}
+.c-notice--success{background:var(--mp-sys-color-success-9);border-color:var(--mp-sys-color-success-4);color:var(--mp-sys-color-success-2)}
+.c-notice--error{background:var(--mp-sys-color-danger-9);border-color:var(--mp-sys-color-danger-4);color:var(--mp-sys-color-danger-2)}
+.actions{display:flex;gap:var(--mp-sys-padding-3)}
+#result{margin-bottom:var(--mp-sys-padding-5)}
+
+h1{margin-bottom:var(--mp-sys-padding-5)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 384px;max-width:1080px;overflow:hidden}
+.c-form{padding:var(--mp-sys-padding-8);display:grid;gap:var(--mp-sys-padding-6);align-content:start}
+.c-form .c-field input{max-width:100%}
+.c-form .c-field--short{max-width:208px}
+.c-guide{background:var(--mp-sys-color-alternative-9);border-left:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);padding:var(--mp-sys-padding-8);display:grid;gap:var(--mp-sys-padding-5);align-content:start}
+.c-guide ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--mp-sys-padding-5)}
+.c-guide li{display:flex;gap:var(--mp-sys-padding-3)}.c-guide li .ic{color:var(--mp-sys-color-alternative-3);margin-top:2px}
+.c-guide strong{display:block}.c-guide span{color:var(--mp-sys-color-gray-4)}
+.c-header__left{display:flex;align-items:center;gap:var(--mp-sys-padding-2)}
+.c-header__menu{display:none;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:var(--mp-sys-border-radius-4);background:transparent;color:var(--mp-sys-color-gray-3);cursor:pointer}
+.c-header__menu:hover{background:var(--mp-sys-color-alternative-9)}
+.scrim{display:none}
+/* Por debajo de desktop (992px): menú plegado y guía debajo del formulario. */
+@media (max-width:991.98px){
+.c-header{padding:0 var(--mp-sys-padding-4) 0 var(--mp-sys-padding-2)}
+.c-header__menu{display:grid}
+.l-shell{grid-template-columns:minmax(0,1fr)}
+.c-side-menu{position:fixed;top:64px;bottom:0;left:0;z-index:9;width:256px;height:auto;background:var(--mp-sys-color-white-8);visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s}
+.c-side-menu--open{visibility:visible;transform:none}
+.c-side-menu--open + .scrim{display:block;position:fixed;inset:64px 0 0;z-index:8;background:color-mix(in srgb,var(--mp-sys-color-gray-1) 40%,transparent)}
+.split{grid-template-columns:minmax(0,1fr)}
+.c-guide{border-left:0;border-top:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7)}
+}
+/* Por debajo de tablet (600px). */
+@media (max-width:599.98px){
+main{padding:var(--mp-sys-padding-6) var(--mp-sys-padding-4)}
+.c-header__tag,.c-header__name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-form,.c-guide{padding:var(--mp-sys-padding-5)}
+.c-form .c-button{flex:1;padding:0 var(--mp-sys-padding-3)}
+}
+@media (prefers-reduced-motion:reduce){.c-side-menu{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-chair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2M19 18v2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.2h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.5"/></symbol>
+</svg>
+<header class="c-header"><div class="c-header__left"><button class="c-header__menu" id="menuButton" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button><a class="c-header__brand" href="#"><span class="c-header__logo">Muebles Pérez</span><span class="c-header__tag">Panel</span></a></div><span class="c-header__user"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span class="c-header__name">Luis Navarro</span></span></header>
+<div class="l-shell"><nav class="c-side-menu" id="menu" aria-label="Secciones del panel">
+<p class="c-side-menu__group">Ventas</p><ul><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>Pedidos</a></li><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Clientes</a></li><li><a href="#" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Descuentos</a></li><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Facturas</a></li></ul>
+<p class="c-side-menu__group">Catálogo</p><ul><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-chair"/></svg>Muebles</a></li><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Categorías</a></li></ul>
+<p class="c-side-menu__group">Operaciones</p><ul><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>Compras</a></li><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Facturas recibidas</a></li><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg>Cuentas</a></li></ul>
+<p class="c-side-menu__group">Administración</p><ul><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Trabajadores</a></li><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Provincias</a></li></ul>
+<ul class="c-side-menu__end"><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Mis datos</a></li><li><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>Salir</a></li></ul></nav><div class="scrim" id="scrim"></div>
+<main><h1>Nuevo código de descuento</h1><div id="result" class="c-notice" role="status" hidden></div>
+<div class="c-panel split"><form class="c-form" id="form" novalidate>
+<div class="c-field"><label for="code">Código</label><input id="code" name="code" value="VERANO15" autocomplete="off" maxlength="20" aria-describedby="codeError">
+<p class="c-field__error" id="codeError" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Escribe un código.</span></p></div>
+<div class="c-field c-field--short"><label for="pct">Porcentaje</label><div class="c-field__box"><input id="pct" name="pct" value="15" inputmode="decimal" autocomplete="off" aria-describedby="pctError"><span class="c-field__unit" aria-hidden="true">%</span></div>
+<p class="c-field__error" id="pctError" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p></div>
+<div class="c-notice c-notice--warning" id="warn" role="status"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Descuento alto.</strong> Supera el 10&nbsp;%. Puedes crearlo, pero comprueba que es correcto.</p></div><div class="actions"><button class="c-button c-button--primary" id="submit" type="submit">Crear el código</button><button class="c-button c-button--secondary" id="cancel" type="button">Cancelar</button></div></form>
+<aside class="c-guide" aria-labelledby="guide"><h2 id="guide">Antes de crearlo</h2><ul>
+<li><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><div><strong>Hasta el 20&nbsp;%</strong><span>Por encima del 10&nbsp;% verás un aviso.</span></div></li>
+<li><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><div><strong>No se puede editar</strong><span>Para cambiarlo, dalo de baja y crea otro.</span></div></li>
+<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><strong>No caduca</strong><span>Vale hasta que se da de baja.</span></div></li>
+</ul></aside></div></main></div>
+<script>
+const $=(id)=>document.getElementById(id),code=$('code'),pct=$('pct');
+const value=()=>Number(pct.value.trim().replace(',','.'));
+function pctMessage(){if(!pct.value.trim())return 'Escribe un porcentaje.';if(!(value()>0))return 'Escribe un número mayor que 0.';if(value()>20)return 'No puede pasar del 20 %.';return ''}
+function show(input,box,text){box.hidden=!text;input.setAttribute('aria-invalid',!!text);if(text)box.querySelector('span').textContent=text}
+function refresh(){const m=pct.value.trim()?pctMessage():'';show(pct,$('pctError'),m);$('warn').hidden=!!m||!(value()>10);
+const mark=$('mark');if(mark){const ok=value()>0;mark.hidden=!ok;mark.style.left=Math.min(value()/25*100,100)+'%'}}
+pct.addEventListener('input',refresh);code.addEventListener('input',()=>show(code,$('codeError'),''));
+$('form').addEventListener('submit',(e)=>{e.preventDefault();show(code,$('codeError'),code.value.trim()?'':'Escribe un código.');show(pct,$('pctError'),pctMessage());
+if(!code.value.trim()||pctMessage()){(code.value.trim()?pct:code).focus();return}
+const b=$('submit');b.disabled=true;b.textContent='Creando…';setTimeout(()=>{b.disabled=false;b.textContent='Crear el código';const r=$('result');r.className='c-notice c-notice--success';r.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><p></p>';r.querySelector('p').textContent='Código '+code.value.trim().toUpperCase()+' creado. Aquí se vuelve a la lista de descuentos.';r.hidden=false},700)});
+$('cancel').addEventListener('click',()=>{const r=$('result');r.className='c-notice c-notice--success';r.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><p>Cancelado. Aquí se vuelve a la lista de descuentos.</p>';r.hidden=false});
+document.querySelectorAll('a[href="#"]').forEach((a)=>a.addEventListener('click',(e)=>e.preventDefault()));
+const setMenu=(open)=>{$('menu').classList.toggle('c-side-menu--open',open);$('menuButton').setAttribute('aria-expanded',open)};
+$('menuButton').addEventListener('click',()=>setMenu($('menuButton').getAttribute('aria-expanded')!=='true'));
+$('scrim').addEventListener('click',()=>setMenu(false));document.addEventListener('keydown',(e)=>{if(e.key==='Escape')setMenu(false)});
+refresh();</script></body></html>

@@ -132,3 +132,9 @@
 **Decisión:** dos escalas nuevas en `s01_utilities/_variables.scss`: `$border-widths` (1px, 2px, 3px) y `$letter-spacings` (0.12em, 0.16em), con sus tokens `--mp-sys-border-width-N` y `--mp-sys-letter-spacing-N` generados con un bucle en `_system-tokens.scss`, igual que las demás escalas.
 **Alternativas descartadas:** escribir estos valores sueltos en cada componente, que incumple la regla de no usar medidas sueltas fuera de `_variables.scss`.
 **Consecuencias:** cualquier borde, el foco de teclado o un texto en mayúsculas usa estos tokens en vez de un valor suelto (ver `agents_wiki/frontend/arquitectura/estructura/tema.md`).
+
+## [2026-12-16] Pantallas diseñadas con mockups y colores por rol
+**Contexto:** las pantallas llegan como bocetos con solo la funcionalidad, y programar el aspecto directamente en Angular sale lento y distinto en cada una.
+**Decisión:** el aspecto se decide antes de programar, con `/do-mockup`. El diseño aprobado va en `docs/output/<pantalla>/`, y su md manda sobre el HTML y las fotos. Los colores con rol se nombran por él (`primary-8`), nunca por su gama (`sage-8`).
+**Alternativas descartadas:** pasar el HTML del mockup tal cual a Angular, porque no usa los componentes del proyecto; nombrar los colores por su gama, porque cambiar el color principal obligaría a tocar los componentes.
+**Consecuencias:** un paso más antes de programar cada pantalla; `docs/references/` y `docs/output/inProcess/` son de trabajo y su contenido no se sube. Los estilos que ya usan `sage` y `cream` están pendientes de pasar a su rol.

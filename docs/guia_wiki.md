@@ -13,6 +13,7 @@ La wiki es la documentación que usamos nosotros y los agentes de IA. En vez de 
 | `agents_plans/` | Planes de lo que se va a hacer o ya se hizo | No: cómo es el proyecto lo dice la wiki |
 | `docs/pendiente.md` | Preguntas sin decidir, cada una con su recomendación | No: son propuestas |
 | `docs/decidido_1.md` | Registro de la sesión de preguntas, con numeración Q | Es el historial; para trabajar usa la wiki |
+| `docs/output/` | El diseño aprobado de cada pantalla, hecho con `/do-mockup` | Sí, para el aspecto de esa pantalla; las reglas generales las pone la wiki |
 
 ## Mapa de `agents_wiki/`
 
@@ -131,6 +132,7 @@ Las reglas están en la wiki; las skills solo hacen pasos (Q67). Todas van en `.
 - `/do-programar "lo que quieres"`: programa en el worktree del issue siguiendo la wiki. Después, un subagente revisor comprueba las reglas y varios subagentes falsadores comprueban que la revisión dice la verdad. Arregla y repite hasta que no quedan errores, con un máximo de 5 rondas. Si no lo consigue, te explica qué falla para que decidáis.
 - `/do-comprobar-peticion-usuario`: comprueba que lo hecho es lo que pediste (qué falta, qué es distinto, qué sobra) y te propone corregirlo con `/do-programar`. `/do-programar` lo ofrece al terminar.
 - `/do-revisar-wiki`: si pides a propósito algo que incumple una regla, `/do-programar` te pregunta si es adrede y te dice qué reglas incumple. Si lo es, lo hace y al terminar te ofrece esta skill, que te propone cómo cambiar esas reglas para que los próximos agentes lo hagan igual. También busca incoherencias de la wiki (índice, mapa, enlaces, preguntas cerradas). Puedes lanzarla sola en cualquier momento.
+- `/do-mockup "pantalla"`: para decidir cómo se ve una pantalla antes de programarla. Deja las fotos con su funcionalidad en `docs/references/`, dentro del worktree del issue (git no las sube). Hace directamente 3 mockups, sin preguntas previas, y deja sus fotos en `docs/output/inProcess/` (git no la sube). Los cambia contigo hasta que apruebas uno y deja en `docs/output/<pantalla>/` el HTML, las fotos y un md con las decisiones, que se le pasan a `/do-programar`. Al terminar borra las fotos de `docs/references/`: guarda una copia si las necesitas. Necesita Node 22 o posterior y Chrome o Edge.
 
 Los ficheros de trabajo (`revision-programacion.md`, `revision-peticion.md` y `revision-wiki.md`) los crea y borra la propia skill. El commit se hace después con `/do-git-flow commit`.
 
