@@ -22,6 +22,7 @@
 ## Partes
 | Parte | Con qué se hace | Colores | Texto y medidas |
 |---|---|---|---|
+| Títulos de sección del menú lateral | etiqueta pequeña en mayúsculas | texto `alternative-3` | `font-size-1`, peso 700, `letter-spacing-2` |
 | Título «Nuevo código de descuento» | `h1` | texto `gray-1` | `font-serif`, `font-size-8`, peso 500 |
 | Panel | contenedor propio de dos columnas | fondo `white-8`, borde `gray-7` | borde `border-width-1`, radio `border-radius-4`, sin sombra |
 | Campo «Código» | `mp-edit-field` | borde `gray-5`, al enfocar `primary-3`, con error `danger-3` | todo el ancho de la columna, se ve en mayúsculas |
@@ -58,7 +59,7 @@ Textos de la guía:
 
 ## Móvil
 - **Por debajo de `desktop` (992 px):** el menú lateral se pliega y se abre con un botón en la cabecera. La guía pasa debajo del formulario.
-- **Por debajo de `tablet` (600 px):** la cabecera enseña solo la marca y el icono del usuario, los márgenes bajan a `padding-4` a los lados y los dos botones se reparten el ancho.
+- **Por debajo de `tablet` (600 px):** la cabecera enseña solo la marca (con `letter-spacing-1`) y el icono del usuario, los márgenes bajan a `padding-4` a los lados y los dos botones se reparten el ancho.
 
 ## Decisiones
 | Decisión | Por qué | Descartado |
