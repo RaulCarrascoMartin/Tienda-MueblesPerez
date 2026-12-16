@@ -1,0 +1,103 @@
+# Estructura del frontend: valores del tema
+
+Los valores concretos del tema de Muebles Pérez: la paleta, para qué se usa cada color, la
+tipografía y las escalas de medidas. Cómo se nombran y se estructuran los estilos está en
+`diseno.md` y `styles.md`; aquí solo los valores. Las escalas viven en
+`s01_utilities/_variables.scss` y se generan como tokens `--mp-sys-*` en
+`s03_base/_system-tokens.scss` (ver `styles.md`).
+
+## Paleta
+
+Ocho gamas de color, cada una con 9 tonos del 1 (más oscuro) al 9 (más claro):
+`gray`, `white`, `sage`, `cream`, `red`, `amber`, `green`, `blue`.
+
+Colores semánticos, con el nombre de para qué se usan:
+
+| Semántico | Gama |
+|---|---|
+| `primary` | `sage` |
+| `alternative` | `cream` |
+| `danger` | `red` |
+| `success` | `green` |
+| `warning` | `amber` |
+| `info` | `blue` |
+
+Los errores usan la gama de `danger`. `success`, `warning` e `info` son una ampliación
+propia sobre lo que pide el profesor (ver ADR).
+
+## Usos
+
+- Fondo de página: `white-3`.
+- Tarjetas, cabecera y tabla: fondo `white-8` (no blanco puro), con borde de 1px en
+  `gray-7` y sin sombra.
+- Campos de formulario: fondo transparente, borde de 1px en `gray-5` (no `gray-7`: el
+  borde de un campo es más oscuro que el de una tarjeta).
+- Menú desplegable (`mat-menu`): fondo `white-8`; de momento sin borde propio.
+- Cabecera de la tabla: fondo `cream-9`, texto en mayúsculas, 12px (posición 1), negrita y
+  `gray-4`, con separación entre letras en la posición 1 (0.12em).
+- Texto principal: `gray-1`. Texto secundario: `gray-4`. Placeholder: `gray-5`.
+- Botón primario: fondo `primary-3` (no `primary-5`, demasiado claro para texto blanco),
+  texto blanco, hover `primary-2`.
+- Botón secundario: fondo `alternative-8`, sin borde, texto `gray-1`, hover `alternative-7`.
+- Enlaces: `primary-3`, hover `primary-2`.
+- Menú lateral, elemento activo: fondo `sage-8`, texto e icono `sage-1` en negrita.
+- Hover de filas de tabla y del menú lateral: `cream-9`.
+- Regla general: el hover es un tono más oscuro de la misma gama; si el componente no
+  tiene gama propia, usa `cream-9`.
+
+## Estados (pendiente)
+
+Para cuando se construyan los avisos de estado (de momento no existen en el código):
+siempre con icono y texto, nunca solo con color. El texto va en el tono 2 de su gama.
+
+| Estado | Fondo | Borde | Texto |
+|---|---|---|---|
+| Error | `danger-9` | `danger-4` | `danger-2` |
+| Éxito | `success-9` | `success-4` | `success-2` |
+| Aviso | `warning-9` | `warning-5` | `warning-2` |
+| Información | `info-9` | `info-4` | `info-2` |
+
+## Tipografía
+
+- `Cormorant Infant` (gama `serif`): solo en títulos de 24px o más (`h1`, `h2`, `h3`).
+  Nunca en precios, botones ni formularios. `h1` en peso 500; `h2` y `h3` en peso 600.
+- `Mulish` (gama `sans-serif`): el resto del texto y de la interfaz (cuerpo, botones,
+  formularios).
+- Escala de tamaños, de la posición 1 a la 10: `12px, 14px, 16px, 18px, 20px, 24px, 30px,
+  36px, 48px, 64px`. El cuerpo usa la posición 3 (16px); `h3`, la 6 (24px); `h2`, la 8
+  (36px); `h1`, la 9 (48px).
+
+## Radios, anchos de borde y separación entre letras
+
+- `$border-radius`, de la posición 1 a la 7: `0px, 2px, 4px, 6px, 8px, 12px, 16px`. Se usa
+  la posición 4 (6px) en botones, campos, tarjetas, el menú desplegable y los elementos del
+  menú lateral. La posición 3 (4px) está en `corner-extra-small` de Material, sin ningún
+  componente que la use todavía.
+- `$border-widths`, de la posición 1 a la 3: `1px, 2px, 3px`. La posición 1 (1px) en los
+  bordes de tarjetas, campos y tabla; la 2 (2px) en el anillo y el hueco del foco de
+  teclado; la 3 (3px) en su contorno. Es una ampliación propia (ver ADR).
+- `$letter-spacings`, de la posición 1 a la 2: `0.12em, 0.16em`. La posición 1 (0.12em) en
+  la cabecera de la tabla, en mayúsculas; la 2 (0.16em) está reservada para las etiquetas
+  pequeñas en mayúsculas (pendiente, ver más abajo). Es una ampliación propia (ver ADR).
+
+## Foco de teclado
+
+En `a`, `button` e `input`, al enfocar con teclado (`:focus-visible`), de dentro hacia
+fuera: un anillo de 2px en `sage-3` pegado al elemento, y un contorno de 3px en `sage-8`
+separado del elemento por ese mismo hueco de 2px.
+
+## Pendiente de aplicar
+
+Reglas ya decididas, sin aplicar todavía porque no existe el componente que las necesita.
+No se crean clases por adelantado para ellas: se documentan aquí y se aplican cuando el
+componente exista.
+
+- Paneles: mismo tratamiento que las tarjetas (fondo `white-8`, borde de 1px en `gray-7`,
+  sin sombra, radio en la posición 4, 6px), para cuando exista un componente panel.
+- Diálogos: radio en la posición 4 (6px), para el marco `c-dialog` que describe `diseno.md`.
+- Cursiva de Cormorant en peso 500, solo en una palabra destacada por título.
+- `font-feature-settings: 'lnum'` en las cifras que son números de pasos.
+- Etiqueta pequeña en mayúsculas (tamaño en la posición 1, 12px; negrita; separación entre
+  letras en la posición 2, 0.16em; color `cream-3`) como clase de componente cuando exista
+  uno que la use. Nunca en el elemento `small`: cambiaría todas las notas y avisos de la
+  app, que no deben salir en mayúsculas.

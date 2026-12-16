@@ -20,7 +20,7 @@ html {
         primary: mat.$green-palette,
         tertiary: mat.$orange-palette,
       ),
-      typography: Roboto,
+      typography: Mulish,
       density: 0,
     )
   );
@@ -28,9 +28,8 @@ html {
 }
 
 body {
-  background-color: var(--mat-sys-surface);
+  background-color: var(--mat-sys-background);
   color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
   margin: 0;
   height: 100%;
 }

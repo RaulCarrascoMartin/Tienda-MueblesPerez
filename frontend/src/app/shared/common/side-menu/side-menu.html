@@ -1,8 +1,11 @@
 <mat-nav-list class="c-side-menu">
   <a
     mat-list-item
+    class="c-side-menu__item"
     routerLink="/territorio"
     routerLinkActive="c-side-menu__item--active"
+    #rla="routerLinkActive"
+    [activated]="rla.isActive"
   >
     <mat-icon matListItemIcon>public</mat-icon>
     <span matListItemTitle>Territorio</span>

@@ -1,6 +1,6 @@
 # Estructura del frontend: diseño
 
-Cómo se nombran y se escriben los estilos de los componentes. Las carpetas del SASS están en `styles.md`; el porqué y los ejemplos del curso, en `../estilos/`.
+Cómo se nombran y se escriben los estilos de los componentes. Las carpetas del SASS están en `styles.md`; los valores concretos del tema (paleta, usos, tipografía y escalas), en `tema.md`; el porqué y los ejemplos del curso, en `../estilos/`.
 
 ## Clases (BEM)
 - Prefijos: `c-` para componentes, `l-` para layouts y `g--` para globales. Todo en inglés: `c-product-card__price`, `c-product-card--featured`.

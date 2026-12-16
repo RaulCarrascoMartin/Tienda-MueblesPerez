@@ -4,7 +4,16 @@
 
 @include mat.form-field-overrides(
   (
-    outlined-focus-outline-color: var(--mp-sys-color-primary-5),
-    outlined-focus-label-text-color: var(--mp-sys-color-primary-5),
+    outlined-outline-color: var(--mp-sys-color-gray-5),
+    outlined-outline-width: var(--mp-sys-border-width-1),
+    outlined-input-text-placeholder-color: var(--mp-sys-color-gray-5),
+    outlined-focus-outline-color: var(--mp-sys-color-primary-3),
+    outlined-focus-label-text-color: var(--mp-sys-color-primary-3),
+    error-text-color: var(--mp-sys-color-danger-3),
+    outlined-error-outline-color: var(--mp-sys-color-danger-3),
+    outlined-error-focus-outline-color: var(--mp-sys-color-danger-3),
+    outlined-error-label-text-color: var(--mp-sys-color-danger-3),
+    outlined-error-focus-label-text-color: var(--mp-sys-color-danger-3),
+    outlined-container-shape: var(--mp-sys-border-radius-4),
   )
 );

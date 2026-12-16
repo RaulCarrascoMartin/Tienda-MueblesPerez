@@ -1,6 +1,11 @@
 .c-header {
+  --header-title-font-size: var(--mp-sys-font-size-5);
+  --header-border-color: var(--mp-sys-color-gray-7);
+
+  border-bottom: var(--mp-sys-border-width-1) solid var(--header-border-color);
+
   &__title {
-    font-size: var(--mp-sys-font-size-6);
+    font-size: var(--header-title-font-size);
     font-weight: 500;
   }
 

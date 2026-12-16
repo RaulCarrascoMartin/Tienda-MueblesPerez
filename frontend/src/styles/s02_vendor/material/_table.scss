@@ -5,6 +5,10 @@
 @include mat.table-overrides(
   (
     background-color: transparent,
-    header-headline-color: var(--mp-sys-color-gray-2),
+    header-headline-color: var(--mp-sys-color-gray-4),
+    header-headline-size: var(--mp-sys-font-size-1),
+    header-headline-weight: 700,
+    header-headline-tracking: var(--mp-sys-letter-spacing-1),
+    row-item-outline-color: var(--mp-sys-color-gray-8),
   )
 );

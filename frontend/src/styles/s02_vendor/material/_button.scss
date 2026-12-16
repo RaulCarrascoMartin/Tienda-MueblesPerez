@@ -4,7 +4,20 @@
 
 @include mat.button-overrides(
   (
-    filled-container-color: var(--mp-sys-color-primary-5),
+    filled-container-color: var(--mp-sys-color-primary-3),
     filled-label-text-color: var(--mp-sys-color-white-9),
+    filled-state-layer-color: var(--mp-sys-color-primary-2),
+    filled-hover-state-layer-opacity: 1,
+    filled-container-shape: var(--mp-sys-border-radius-4),
+    filled-label-text-size: var(--mp-sys-font-size-3),
+    filled-label-text-weight: 600,
+
+    tonal-container-color: var(--mp-sys-color-alternative-8),
+    tonal-label-text-color: var(--mp-sys-color-gray-1),
+    tonal-state-layer-color: var(--mp-sys-color-alternative-7),
+    tonal-hover-state-layer-opacity: 1,
+    tonal-container-shape: var(--mp-sys-border-radius-4),
+    tonal-label-text-size: var(--mp-sys-font-size-3),
+    tonal-label-text-weight: 600,
   )
 );

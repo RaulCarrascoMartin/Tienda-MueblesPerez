@@ -7,13 +7,16 @@
 
 // Gamas de color, del tono 1 (más oscuro) al 9 (más claro), igual que Tailwind 900-100.
 $colors: (
-  "gray": (#171717, #262626, #404040, #525252, #737373, #a1a1a1, #d4d4d4, #e5e5e5, #f5f5f5),
-  "white": (#ebebeb, #ededed, #f0f0f0, #f2f2f2, #f5f5f5, #f7f7f7, #fafafa, #fcfcfc, #ffffff),
-  "red": (#82181a, #9f0712, #c10007, #e7000b, #fb2c36, #ff6467, #ffa2a2, #ffc9c9, #ffe2e2),
+  "gray": (#191815, #2A2722, #464139, #5A5449, #7E7667, #AAA397, #D8D5CF, #E8E6E3, #F6F5F4),
+  "white": (#F0EDE5, #F2EFE9, #F3F1EC, #F5F3EF, #F7F6F3, #F9F8F6, #FBFAF9, #FDFDFC, #FFFFFF),
   // Salvia: verde grisáceo, color principal de Muebles Pérez.
-  "sage": (#16201a, #203324, #2c472f, #395c3b, #4a7349, #6b9268, #93b98d, #bfdab9, #e6f0e2),
+  "sage": (#25321A, #3D512F, #556E45, #6D8B5B, #86A375, #A0B893, #BACEB1, #D5E3CE, #F1F6EE),
   // Crema: tono cálido y neutro, color alternativo.
-  "cream": (#4a3b2a, #5e4c36, #7a6446, #947b57, #ac9468, #c4af86, #d9cda8, #ece3cb, #f8f3e6),
+  "cream": (#32281B, #51432F, #6F5E44, #8D7958, #A59373, #BAAC91, #CFC4B0, #E3DCCE, #F6F4EE),
+  "red": (#430A0A, #6D1412, #981F1B, #C12D25, #DA493E, #E27369, #EC9C93, #F4C4BE, #FCEBE9),
+  "amber": (#453108, #71530F, #9D7715, #C89A1E, #E1B737, #E8C964, #F0DB8F, #F6EABB, #FCF9E8),
+  "green": (#113C19, #1E622B, #2B883F, #39AC54, #53C670, #79D291, #9EE0B1, #C4EDD1, #EBF9F0),
+  "blue": (#132A39, #22445D, #335D80, #4474A2, #5E8CBA, #81A3CA, #A4BDDB, #C7D6EA, #ECF1F9),
 );
 
 // Colores semánticos: con el nombre de para qué se usan, no de cómo son.
@@ -21,24 +24,34 @@ $semantic-colors: (
   "primary": "sage",
   "alternative": "cream",
   "danger": "red",
+  "success": "green",
+  "warning": "amber",
+  "info": "blue",
 );
 
 $fonts: (
-  "sans-serif": (Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif),
+  "sans-serif": (Mulish, system-ui, sans-serif),
   "monospace": (SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace),
-  "serif": (Georgia, "Times New Roman", Times, serif),
+  "serif": ("Cormorant Infant", Georgia, serif),
 );
 
-$font-sizes: (10px, 12px, 14px, 16px, 18px, 20px, 22px, 24px, 26px, 28px, 30px);
+$font-sizes: (12px, 14px, 16px, 18px, 20px, 24px, 30px, 36px, 48px, 64px);
 
 // Empiezan en 0.
 $paddings: (0px, 4px, 8px, 12px, 16px, 20px, 24px, 28px, 32px, 36px, 40px);
 $margins: (0px, 4px, 8px, 12px, 16px, 20px, 24px, 28px, 32px, 36px, 40px);
 
-$border-radius: (2px, 4px, 8px, 16px);
+$border-radius: (0px, 2px, 4px, 6px, 8px, 12px, 16px);
 
 // Empiezan en 0.
 $widths: (0px, 1px, 4px, 8px, 12px, 16px, 20px, 24px, 28px, 32px, 36px, 40px);
+
+// Anchos de borde: contornos, separadores y el foco de teclado.
+$border-widths: (1px, 2px, 3px);
+
+// Separación entre letras de texto en mayúsculas: 1 para cabeceras de tabla;
+// 2 para las etiquetas pequeñas en mayúsculas que se crearán más adelante.
+$letter-spacings: (0.12em, 0.16em);
 
 // Empiezan en 0 (sin sombra).
 $shadows: (

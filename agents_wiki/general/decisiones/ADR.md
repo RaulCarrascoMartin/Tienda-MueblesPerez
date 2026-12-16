@@ -120,3 +120,15 @@
 **Decisión:** los objetos de valor de un módulo que comparten motivo lanzan una excepción de dominio común (`InvalidTerritoryCodeException`) en vez de una cada uno; `TerritoryModule.municipalityExists` la captura y devuelve `false`, de modo que no cruza la API pública.
 **Alternativas descartadas:** una excepción propia por objeto de valor, como pedía Q53; excepciones genéricas en `shared` (`NotFoundException`, `ConflictException`...) traducidas por el handler central, que obligarían a que `domain` dependa de `shared`.
 **Consecuencias:** el manejador del módulo traduce una sola excepción; los objetos de valor con motivos distintos siguen teniendo la suya.
+
+## [2026-12-16] Colores semánticos ampliados: éxito, aviso e información
+**Contexto:** el profesor solo pide un color primario, uno alternativo y uno de peligro (`danger`). El panel necesita además confirmar una acción, avisar sin bloquear y mostrar información neutra, cada uno con un significado visual propio.
+**Decisión:** se añaden tres colores semánticos más en `$semantic-colors`: `success` (gama `green`), `warning` (gama `amber`) e `info` (gama `blue`), con la misma estructura de 9 tonos que el resto.
+**Alternativas descartadas:** reutilizar `danger` o `primary` para estos casos, lo que mezclaría significados distintos bajo un mismo color.
+**Consecuencias:** `$semantic-colors` tiene 6 entradas en vez de 3 (ver `agents_wiki/frontend/arquitectura/estructura/tema.md`); los avisos de estado, cuando se construyan, usarán estos tres colores además de `danger`.
+
+## [2026-12-16] Escalas nuevas: anchos de borde y separación entre letras
+**Contexto:** al personalizar Angular Material (sistema de diseño, issue #15, bloque 4) hicieron falta un ancho de borde distinto de los de `$widths` (pensada para tamaños de elementos, no para bordes) para el foco de teclado y los bordes de 1px, y una separación entre letras para la cabecera de la tabla en mayúsculas; ninguna escala existente cubría estos valores.
+**Decisión:** dos escalas nuevas en `s01_utilities/_variables.scss`: `$border-widths` (1px, 2px, 3px) y `$letter-spacings` (0.12em, 0.16em), con sus tokens `--mp-sys-border-width-N` y `--mp-sys-letter-spacing-N` generados con un bucle en `_system-tokens.scss`, igual que las demás escalas.
+**Alternativas descartadas:** escribir estos valores sueltos en cada componente, que incumple la regla de no usar medidas sueltas fuera de `_variables.scss`.
+**Consecuencias:** cualquier borde, el foco de teclado o un texto en mayúsculas usa estos tokens en vez de un valor suelto (ver `agents_wiki/frontend/arquitectura/estructura/tema.md`).

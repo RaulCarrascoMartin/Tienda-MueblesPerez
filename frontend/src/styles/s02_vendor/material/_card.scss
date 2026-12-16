@@ -1,10 +1,11 @@
-// mat-card: elevada por defecto (sin borde), con nuestra sombra y color de fondo.
+// mat-card: elevada por defecto, sin sombra (la marca el borde, no la elevación).
 
 @use "@angular/material" as mat;
 
 @include mat.card-overrides(
   (
-    elevated-container-color: var(--mp-sys-color-white-9),
-    elevated-container-elevation: var(--mp-sys-shadow-2),
+    elevated-container-color: var(--mp-sys-color-white-8),
+    elevated-container-elevation: none,
+    elevated-container-shape: var(--mp-sys-border-radius-4),
   )
 );

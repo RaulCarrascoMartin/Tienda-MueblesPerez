@@ -61,6 +61,7 @@ Frontend:
 - `agents_wiki/frontend/arquitectura/estructura/features.md`: antes de tocar una funcionalidad del frontend.
 - `agents_wiki/frontend/arquitectura/estructura/styles.md`: antes de tocar el SASS o el tema de Material.
 - `agents_wiki/frontend/arquitectura/estructura/diseno.md`: antes de crear un componente, una clase global, un layout o un diálogo, o de decidir cómo se nombran los estilos.
+- `agents_wiki/frontend/arquitectura/estructura/tema.md`: antes de elegir colores, fuentes, tamaños, radios o bordes, o de crear avisos de estado.
 - `agents_wiki/frontend/arquitectura/estilos/estilos.md`: consúltalo si necesitas el porqué o un ejemplo.
 - `agents_wiki/frontend/arquitectura/estilos/carpetas_angular.md`: solo de consulta (material del curso, no son reglas): carpetas de `src/` en Angular y dependencias permitidas, según el curso.
 - `agents_wiki/frontend/arquitectura/estilos/dialogos.md`: solo de consulta (material del curso, no son reglas): diálogos con `MatDialog` y servicios de mensaje o confirmación, según el curso.

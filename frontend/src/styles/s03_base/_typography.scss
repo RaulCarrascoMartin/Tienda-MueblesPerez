@@ -2,6 +2,51 @@
 
 body {
   font-family: var(--mp-sys-font-default);
-  font-size: var(--mp-sys-font-size-4);
+  font-size: var(--mp-sys-font-size-3);
+  line-height: 1.5;
   color: var(--mp-sys-color-gray-1);
+}
+
+// Cormorant Infant solo en títulos de 24px o más (h1, h2, h3): nunca en
+// precios, botones ni formularios.
+h1,
+h2,
+h3 {
+  font-family: var(--mp-sys-font-serif);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: var(--mp-sys-font-size-9);
+  font-weight: 500;
+}
+
+h2 {
+  font-size: var(--mp-sys-font-size-8);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: var(--mp-sys-font-size-6);
+  font-weight: 600;
+}
+
+a {
+  color: var(--mp-sys-color-primary-3);
+
+  &:hover {
+    color: var(--mp-sys-color-primary-2);
+  }
+}
+
+// De dentro hacia fuera: un anillo sage-3 de 2px pegado al elemento (la
+// sombra, sin offset propio) y, separado por ese mismo hueco de 2px, el
+// contorno sage-8 de 3px (outline-offset). La sombra rellena justo ese hueco:
+// no queda nada por fuera del contorno.
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: var(--mp-sys-border-width-3) solid var(--mp-sys-color-sage-8);
+  outline-offset: var(--mp-sys-border-width-2);
+  box-shadow: 0 0 0 var(--mp-sys-border-width-2) var(--mp-sys-color-sage-3);
 }

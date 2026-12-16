@@ -47,6 +47,14 @@
     --mp-sys-width-#{$i}: #{list.nth(utilities.$widths, $i + 1)};
   }
 
+  @for $i from 1 through list.length(utilities.$border-widths) {
+    --mp-sys-border-width-#{$i}: #{list.nth(utilities.$border-widths, $i)};
+  }
+
+  @for $i from 1 through list.length(utilities.$letter-spacings) {
+    --mp-sys-letter-spacing-#{$i}: #{list.nth(utilities.$letter-spacings, $i)};
+  }
+
   @for $i from 0 through list.length(utilities.$shadows) - 1 {
     --mp-sys-shadow-#{$i}: #{list.nth(utilities.$shadows, $i + 1)};
   }

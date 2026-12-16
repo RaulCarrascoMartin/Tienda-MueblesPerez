@@ -1,18 +1,32 @@
 .c-table {
-  --table-row-color-hover: var(--mp-sys-color-primary-9);
-  --table-row-color-selected: var(--mp-sys-color-primary-8);
+  --table-row-color-hover: var(--mp-sys-color-cream-9);
+  --table-row-color-selected: var(--mp-sys-color-sage-8);
+  --table-border-color: var(--mp-sys-color-gray-7);
+  --table-header-background-color: var(--mp-sys-color-cream-9);
 
   width: 100%;
+  border: var(--mp-sys-border-width-1) solid var(--table-border-color);
+
+  tr[mat-header-row] {
+    background-color: var(--table-header-background-color);
+  }
+
+  th[mat-header-cell] {
+    text-transform: uppercase;
+  }
 
   &__row {
+    --table-row-privateState-background: transparent;
+
     cursor: pointer;
+    background-color: var(--table-row-privateState-background);
 
     &:hover {
-      background-color: var(--table-row-color-hover);
+      --table-row-privateState-background: var(--table-row-color-hover);
     }
 
     &--selected {
-      background-color: var(--table-row-color-selected);
+      --table-row-privateState-background: var(--table-row-color-selected);
     }
   }
 }

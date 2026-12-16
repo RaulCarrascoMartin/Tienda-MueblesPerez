@@ -26,7 +26,7 @@ Cada carpeta tiene un `_index.scss` con `@forward` de sus ficheros.
 - Angular compila el SASS solo: no se instala `sass` ni existe `styles.css`.
 
 ## Reglas
-- Los colores se cambian en `s01_utilities/_variables.scss`; el resto de ficheros usan `var(--mp-sys-…)`.
+- Los colores se cambian en `s01_utilities/_variables.scss`; el resto de ficheros usan `var(--mp-sys-…)`. Los valores concretos del tema (paleta, usos, tipografía y escalas) están en `tema.md`.
 - Nunca se tocan las clases internas de Material (`.mdc-*`, `.mat-mdc-*`): solo los `*-overrides`.
 - `s02_vendor/material/` decide el aspecto de la app. `s05_layouts` y `s06_global` se usan mucho para colocar los componentes de Material.
 - Un componente es solo CSS (`s04_components/_c-button.scss`, `class="c-button"`) o un componente Angular (`shared/ui/components/button/`), nunca los dos. Igual con los layouts.

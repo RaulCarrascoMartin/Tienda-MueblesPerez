@@ -1,3 +1,41 @@
+@use "@angular/material" as mat;
+
 .c-side-menu {
   width: 100%;
+
+  // El enlace ([activated] enganchado al routerLinkActive de la plantilla):
+  // mat.list-overrides limitado a su clase, sin tocar .mdc-*/.mat-mdc-*. La
+  // propiedad se fija una sola vez aquí, leyendo el estado privado; el
+  // modificador --active solo cambia ese estado.
+  &__item {
+    // Tokens de diseño
+    --side-menu-item-text-color: var(--mp-sys-color-gray-3);
+    --side-menu-item-icon-color: var(--mp-sys-color-gray-5);
+    --side-menu-item-hover-color: var(--mp-sys-color-gray-1);
+    --side-menu-item-weight: 600;
+    --side-menu-item-active-color: var(--mp-sys-color-sage-1);
+    --side-menu-item-active-weight: 700;
+
+    --side-menu-item-privateState-text-color: var(--side-menu-item-text-color);
+    --side-menu-item-privateState-icon-color: var(--side-menu-item-icon-color);
+    --side-menu-item-privateState-hover-color: var(--side-menu-item-hover-color);
+    --side-menu-item-privateState-weight: var(--side-menu-item-weight);
+
+    @include mat.list-overrides(
+      (
+        list-item-label-text-color: var(--side-menu-item-privateState-text-color),
+        list-item-leading-icon-color: var(--side-menu-item-privateState-icon-color),
+        list-item-hover-label-text-color: var(--side-menu-item-privateState-hover-color),
+        list-item-hover-leading-icon-color: var(--side-menu-item-privateState-hover-color),
+        list-item-label-text-weight: var(--side-menu-item-privateState-weight),
+      )
+    );
+
+    &--active {
+      --side-menu-item-privateState-text-color: var(--side-menu-item-active-color);
+      --side-menu-item-privateState-icon-color: var(--side-menu-item-active-color);
+      --side-menu-item-privateState-hover-color: var(--side-menu-item-active-color);
+      --side-menu-item-privateState-weight: var(--side-menu-item-active-weight);
+    }
+  }
 }
