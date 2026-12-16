@@ -39,14 +39,14 @@ a {
   }
 }
 
-// De dentro hacia fuera: un anillo sage-3 de 2px pegado al elemento (la
+// De dentro hacia fuera: un anillo primary-3 de 2px pegado al elemento (la
 // sombra, sin offset propio) y, separado por ese mismo hueco de 2px, el
-// contorno sage-8 de 3px (outline-offset). La sombra rellena justo ese hueco:
+// contorno primary-8 de 3px (outline-offset). La sombra rellena justo ese hueco:
 // no queda nada por fuera del contorno.
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: var(--mp-sys-border-width-3) solid var(--mp-sys-color-sage-8);
+  outline: var(--mp-sys-border-width-3) solid var(--mp-sys-color-primary-8);
   outline-offset: var(--mp-sys-border-width-2);
-  box-shadow: 0 0 0 var(--mp-sys-border-width-2) var(--mp-sys-color-sage-3);
+  box-shadow: 0 0 0 var(--mp-sys-border-width-2) var(--mp-sys-color-primary-3);
 }

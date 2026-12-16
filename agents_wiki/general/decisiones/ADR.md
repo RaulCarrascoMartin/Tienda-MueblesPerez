@@ -137,4 +137,4 @@
 **Contexto:** las pantallas llegan como bocetos con solo la funcionalidad, y programar el aspecto directamente en Angular sale lento y distinto en cada una.
 **Decisión:** el aspecto se decide antes de programar, con `/do-mockup`. El diseño aprobado va en `docs/output/<pantalla>/`, y su md manda sobre el HTML y las fotos. Los colores con rol se nombran por él (`primary-8`), nunca por su gama (`sage-8`).
 **Alternativas descartadas:** pasar el HTML del mockup tal cual a Angular, porque no usa los componentes del proyecto; nombrar los colores por su gama, porque cambiar el color principal obligaría a tocar los componentes.
-**Consecuencias:** un paso más antes de programar cada pantalla; `docs/references/` y `docs/output/inProcess/` son de trabajo y su contenido no se sube. Los estilos que ya usan `sage` y `cream` están pendientes de pasar a su rol.
+**Consecuencias:** un paso más antes de programar cada pantalla; `docs/references/` y `docs/output/inProcess/` son de trabajo y su contenido no se sube.

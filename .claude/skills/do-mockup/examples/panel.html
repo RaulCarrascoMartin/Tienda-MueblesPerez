@@ -15,7 +15,7 @@
   --mp-sys-color-sage-1:#25321A;--mp-sys-color-sage-2:#3D512F;--mp-sys-color-sage-3:#556E45;--mp-sys-color-sage-8:#D5E3CE;--mp-sys-color-sage-9:#F1F6EE;
   --mp-sys-color-cream-3:#6F5E44;--mp-sys-color-cream-6:#BAAC91;--mp-sys-color-cream-7:#CFC4B0;--mp-sys-color-cream-8:#E3DCCE;--mp-sys-color-cream-9:#F6F4EE;
   --mp-sys-color-primary-2:var(--mp-sys-color-sage-2);--mp-sys-color-primary-3:var(--mp-sys-color-sage-3);
-  --mp-sys-color-alternative-6:var(--mp-sys-color-cream-6);--mp-sys-color-alternative-7:var(--mp-sys-color-cream-7);--mp-sys-color-alternative-8:var(--mp-sys-color-cream-8);
+  --mp-sys-color-alternative-3:var(--mp-sys-color-cream-3);--mp-sys-color-alternative-6:var(--mp-sys-color-cream-6);--mp-sys-color-alternative-7:var(--mp-sys-color-cream-7);--mp-sys-color-alternative-8:var(--mp-sys-color-cream-8);
   --mp-sys-font-serif:'Cormorant Infant',Georgia,'Times New Roman',serif;
   --mp-sys-font-sans-serif:'Mulish',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   --bg:var(--mp-sys-color-white-3);--surface:var(--mp-sys-color-white-8);
@@ -38,7 +38,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .bar{height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px}
 .left{display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-.logo{font-family:var(--mp-sys-font-serif);font-weight:600;font-size:22px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.logo{font-family:var(--mp-sys-font-serif);font-weight:600;font-size:24px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .sep{width:1px;height:22px;background:var(--line)}
 .tag{font:700 12px var(--mp-sys-font-sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--mp-sys-color-cream-3)}
 .right{display:flex;align-items:center;gap:6px}
@@ -63,7 +63,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* estructura */
 .shell{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:calc(100vh - var(--hdr))}
 .side{position:sticky;top:var(--hdr);align-self:start;height:calc(100vh - var(--hdr));overflow-y:auto;border-right:1px solid var(--line);padding:28px 16px 28px 12px}
-.side h2{font:700 12px var(--mp-sys-font-sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);margin:26px 0 6px;padding:0 12px}
+.side h2{font:700 12px var(--mp-sys-font-sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--mp-sys-color-alternative-3);margin:26px 0 6px;padding:0 12px}
 .side h2:first-child{margin-top:0}
 .side ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .side a{display:flex;align-items:center;gap:12px;font:600 15px var(--mp-sys-font-sans-serif);color:var(--mp-sys-color-gray-3);text-decoration:none;padding:9px 12px;border-radius:var(--r)}
@@ -122,10 +122,10 @@ td.prov a:hover{text-decoration:underline;text-decoration-color:var(--mp-sys-col
   .scrim.open{opacity:1;pointer-events:auto}
   main{padding:28px 16px 56px}
   .hsearch,.vsep,.tag,.sep{display:none}
-  .logo{font-size:18px}
+  .logo{letter-spacing:.12em}
   .bar{padding:0 12px}
 }
-@media(max-width:560px){.who,.user .ic,.help{display:none}.btn{flex:1;justify-content:center}.acts{width:100%}.foot{justify-content:center}}
+@media(max-width:560px){.bar{padding:0 4px;gap:4px}.left{gap:4px}.right{gap:0}.user{padding:4px 2px}.who,.user .ic,.help{display:none}.btn{flex:1;justify-content:center}.acts{width:100%}.foot{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
