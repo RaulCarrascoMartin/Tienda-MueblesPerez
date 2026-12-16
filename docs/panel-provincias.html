@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muebles Pérez · Panel · Provincias (maqueta de referencia)</title>
+<meta name="claude:search" content="Segunda maqueta del panel de administración de Muebles Pérez, pantalla de Provincias: cabecera con buscador y usuario, menú lateral agrupado por secciones sin iconos, buscador de provincias, provincias agrupadas por comunidad autónoma con su código, paginación sin partir comunidades y estado sin resultados. Verde salvia, crema arena y grises cálidos con Cormorant Infant y Mulish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mp-sys-color-gray-1:#191815;--mp-sys-color-gray-2:#2A2722;--mp-sys-color-gray-3:#464139;--mp-sys-color-gray-4:#5A5449;--mp-sys-color-gray-5:#7E7667;--mp-sys-color-gray-6:#AAA397;--mp-sys-color-gray-7:#D8D5CF;--mp-sys-color-gray-8:#E8E6E3;--mp-sys-color-gray-9:#F6F5F4;
+  --mp-sys-color-white-3:#F3F1EC;--mp-sys-color-white-8:#FDFDFC;--mp-sys-color-white-9:#FFFFFF;
+  --mp-sys-color-sage-1:#25321A;--mp-sys-color-sage-2:#3D512F;--mp-sys-color-sage-3:#556E45;--mp-sys-color-sage-8:#D5E3CE;--mp-sys-color-sage-9:#F1F6EE;
+  --mp-sys-color-cream-3:#6F5E44;--mp-sys-color-cream-6:#BAAC91;--mp-sys-color-cream-7:#CFC4B0;--mp-sys-color-cream-8:#E3DCCE;--mp-sys-color-cream-9:#F6F4EE;
+  --mp-sys-color-primary-2:var(--mp-sys-color-sage-2);--mp-sys-color-primary-3:var(--mp-sys-color-sage-3);
+  --mp-sys-color-alternative-6:var(--mp-sys-color-cream-6);--mp-sys-color-alternative-7:var(--mp-sys-color-cream-7);--mp-sys-color-alternative-8:var(--mp-sys-color-cream-8);
+  --mp-sys-font-serif:'Cormorant Infant',Georgia,'Times New Roman',serif;
+  --mp-sys-font-sans-serif:'Mulish',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --bg:var(--mp-sys-color-white-3);--surface:var(--mp-sys-color-white-8);
+  --text:var(--mp-sys-color-gray-1);--text-2:var(--mp-sys-color-gray-4);--line:var(--mp-sys-color-gray-7);--hair:var(--mp-sys-color-gray-8);
+  --r:6px;--hdr:65px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--mp-sys-font-sans-serif)}
+h1{font-family:var(--mp-sys-font-serif);font-weight:500;line-height:1.1;margin:0}
+a{color:inherit}
+button{font-family:inherit}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--mp-sys-color-sage-3);color:var(--mp-sys-color-white-9);padding:10px 16px;border-radius:var(--r);z-index:60;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--mp-sys-color-sage-8);outline-offset:2px;box-shadow:0 0 0 2px var(--mp-sys-color-sage-3)}
+
+/* cabecera */
+.top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px}
+.left{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo{font-family:var(--mp-sys-font-serif);font-weight:600;font-size:22px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.sep{width:1px;height:22px;background:var(--line)}
+.tag{font:700 12px var(--mp-sys-font-sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--mp-sys-color-cream-3)}
+.right{display:flex;align-items:center;gap:6px}
+.field{position:relative}
+.field .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mp-sys-color-gray-5);pointer-events:none}
+.field input{width:100%;font:400 15px var(--mp-sys-font-sans-serif);color:var(--text);background:transparent;border:1px solid var(--mp-sys-color-gray-5);border-radius:var(--r);padding:10px 12px 10px 40px;height:42px}
+.field input::placeholder{color:var(--mp-sys-color-gray-5)}
+.hsearch{width:280px;margin-right:10px}
+.hsearch input{height:40px;border-color:var(--line)}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;border:0;background:transparent;color:var(--mp-sys-color-gray-3);border-radius:var(--r);cursor:pointer}
+.icon-btn:hover{background:var(--mp-sys-color-cream-9)}
+.vsep{width:1px;height:28px;background:var(--line);margin:0 10px}
+.user{display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:4px 6px;border-radius:var(--r);cursor:pointer;color:inherit;text-align:left}
+.user:hover{background:var(--mp-sys-color-cream-9)}
+.avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r);background:var(--mp-sys-color-cream-8);border:1px solid var(--mp-sys-color-cream-6);font-size:12px;font-weight:700;color:var(--mp-sys-color-gray-2)}
+.who{display:grid;line-height:1.2}
+.who b{font-size:14px;font-weight:700}
+.who span{font-size:12px;color:var(--text-2)}
+.menu-btn{display:none}
+
+/* estructura */
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:calc(100vh - var(--hdr))}
+.side{position:sticky;top:var(--hdr);align-self:start;height:calc(100vh - var(--hdr));overflow-y:auto;border-right:1px solid var(--line);padding:28px 16px 28px 12px}
+.side h2{font:700 12px var(--mp-sys-font-sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);margin:26px 0 6px;padding:0 12px}
+.side h2:first-child{margin-top:0}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.side a{display:block;font:600 15px var(--mp-sys-font-sans-serif);color:var(--mp-sys-color-gray-3);text-decoration:none;padding:9px 12px;border-radius:var(--r)}
+.side a:hover{background:var(--mp-sys-color-cream-9);color:var(--text)}
+.side a[aria-current=page]{background:var(--mp-sys-color-sage-8);color:var(--mp-sys-color-sage-1);font-weight:700}
+.side .end{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.scrim{display:none}
+
+/* contenido */
+main{padding:28px 48px 72px}
+.inner{max-width:1160px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.head h1{font-size:clamp(30px,3vw,36px)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--mp-sys-font-sans-serif);border-radius:var(--r);padding:12px 20px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.btn-p{background:var(--mp-sys-color-primary-3);color:var(--mp-sys-color-white-9)}
+.btn-p:hover{background:var(--mp-sys-color-primary-2)}
+.btn-s{background:var(--mp-sys-color-alternative-8);color:var(--text)}
+.btn-s:hover{background:var(--mp-sys-color-alternative-7)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tools{padding:16px 24px;border-bottom:1px solid var(--line)}
+.tools .field{max-width:380px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:340px}
+thead th{background:var(--mp-sys-color-cream-9);font:700 12px var(--mp-sys-font-sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);text-align:left;padding:14px 24px;border-bottom:1px solid var(--line)}
+tbody td{padding:18px 24px;border-bottom:1px solid var(--hair)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--mp-sys-color-cream-9)}
+tbody.g th{text-align:left;font-weight:500;padding:28px 24px 12px;background:var(--surface);border-bottom:1px solid var(--hair)}
+tbody.g + tbody.g th{border-top:1px solid var(--line)}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.gn{font-family:var(--mp-sys-font-serif);font-size:24px;font-weight:500;line-height:1.2;color:var(--text)}
+.gc{font:600 13px var(--mp-sys-font-sans-serif);color:var(--text-2);white-space:nowrap}
+td.cod{width:130px;color:var(--text-2);font-variant-numeric:tabular-nums}
+td.prov a{font-weight:600;text-decoration:none}
+td.prov a:hover{text-decoration:underline;text-decoration-color:var(--mp-sys-color-sage-3);text-underline-offset:4px;color:var(--mp-sys-color-sage-2)}
+.empty{padding:56px 24px;text-align:center;color:var(--text-2)}
+.empty p{margin:0 0 16px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--line);font-size:14px;color:var(--text-2)}
+.pager{display:flex;gap:4px;align-items:center}
+.pg{display:grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border-radius:var(--r);border:1px solid transparent;background:transparent;color:var(--mp-sys-color-gray-3);font:600 14px var(--mp-sys-font-sans-serif);cursor:pointer}
+.pg:hover:not(:disabled):not([aria-current]){background:var(--mp-sys-color-cream-9)}
+.pg[aria-current=page]{background:var(--mp-sys-color-primary-3);color:var(--mp-sys-color-white-9)}
+.pg:disabled{color:var(--mp-sys-color-gray-6);cursor:not-allowed}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .side{position:fixed;left:0;top:0;bottom:0;height:100%;width:284px;background:var(--surface);z-index:50;transform:translateX(-100%);transition:transform .2s;padding-top:20px;visibility:hidden}
+  .side.open{transform:none;visibility:visible}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(25,24,21,.38);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.open{opacity:1;pointer-events:auto}
+  main{padding:28px 16px 56px}
+  .hsearch,.vsep,.tag,.sep{display:none}
+  .logo{font-size:18px}
+  .bar{padding:0 12px}
+}
+@media(max-width:560px){.who,.user .ic,.help{display:none}.btn{flex:1;justify-content:center}.acts{width:100%}.foot{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top"><div class="bar">
+  <div class="left">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="#"><span class="logo">Muebles Pérez</span><span class="sep" aria-hidden="true"></span><span class="tag">Panel</span></a>
+  </div>
+  <div class="right">
+    <div class="field hsearch"><svg class="ic"><use href="#i-search"/></svg><input id="hq" type="search" placeholder="Buscar en el panel…" aria-label="Buscar en el panel"></div>
+    <button class="icon-btn" type="button" aria-label="Notificaciones"><svg class="ic"><use href="#i-bell"/></svg></button>
+    <button class="icon-btn help" type="button" aria-label="Ayuda"><svg class="ic"><use href="#i-help"/></svg></button>
+    <span class="vsep" aria-hidden="true"></span>
+    <button class="user" type="button" aria-label="Menú de usuario"><span class="avatar" aria-hidden="true">LN</span><span class="who"><b>Luis Navarro</b><span>Administrador</span></span><svg class="ic"><use href="#i-down"/></svg></button>
+  </div>
+</div></header>
+
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <nav class="side" id="menu" aria-label="Secciones del panel">
+    <h2>Ventas</h2>
+    <ul><li><a href="#">Pedidos</a></li><li><a href="#">Clientes</a></li><li><a href="#">Descuentos</a></li><li><a href="#">Facturas</a></li></ul>
+    <h2>Catálogo</h2>
+    <ul><li><a href="#">Muebles</a></li><li><a href="#">Categorías</a></li></ul>
+    <h2>Operaciones</h2>
+    <ul><li><a href="#">Compras</a></li><li><a href="#">Facturas recibidas</a></li><li><a href="#">Cuentas</a></li></ul>
+    <h2>Administración</h2>
+    <ul><li><a href="#">Trabajadores</a></li><li><a href="#" aria-current="page">Provincias</a></li></ul>
+    <ul class="end"><li><a href="#">Mis datos</a></li><li><a href="#">Salir</a></li></ul>
+  </nav>
+
+  <main id="contenido"><div class="inner">
+    <div class="head">
+      <h1>Provincias</h1>
+      <div class="acts">
+        <a class="btn btn-p" href="#"><svg class="ic"><use href="#i-plus"/></svg>Nueva provincia</a>
+        <a class="btn btn-s" href="#"><svg class="ic"><use href="#i-list"/></svg>Comunidades autónomas</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tools"><div class="field"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar provincia o código…" aria-label="Buscar provincia o código" autocomplete="off"></div></div>
+      <div class="scroll" id="tablewrap">
+        <table id="tbl">
+          <caption class="sr">Provincias agrupadas por comunidad autónoma</caption>
+          <thead><tr><th scope="col">Código</th><th scope="col">Provincia</th></tr></thead>
+          <tbody id="rows" hidden></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden><p id="emptyMsg"></p><button class="btn btn-s" id="clear" type="button">Borrar búsqueda</button></div>
+      <div class="foot"><span id="count" aria-live="polite"></span><nav class="pager" id="pager" aria-label="Paginación"></nav></div>
+    </div>
+  </div></main>
+</div>
+
+<script>
+var DATA=[["01","Araba/Álava","País Vasco"],["02","Albacete","Castilla - La Mancha"],["03","Alicante/Alacant","Comunitat Valenciana"],["04","Almería","Andalucía"],["05","Ávila","Castilla y León"],["06","Badajoz","Extremadura"],["07","Balears, Illes","Balears, Illes"],["08","Barcelona","Cataluña"],["09","Burgos","Castilla y León"],["10","Cáceres","Extremadura"],["11","Cádiz","Andalucía"],["12","Castellón/Castelló","Comunitat Valenciana"],["13","Ciudad Real","Castilla - La Mancha"],["14","Córdoba","Andalucía"],["15","Coruña, A","Galicia"],["16","Cuenca","Castilla - La Mancha"],["17","Girona","Cataluña"],["18","Granada","Andalucía"],["19","Guadalajara","Castilla - La Mancha"],["20","Gipuzkoa","País Vasco"],["21","Huelva","Andalucía"],["22","Huesca","Aragón"],["23","Jaén","Andalucía"],["24","León","Castilla y León"],["25","Lleida","Cataluña"],["26","Rioja, La","Rioja, La"],["27","Lugo","Galicia"],["28","Madrid","Madrid, Comunidad de"],["29","Málaga","Andalucía"],["30","Murcia","Murcia, Región de"],["31","Navarra","Navarra, Comunidad Foral de"],["32","Ourense","Galicia"],["33","Asturias","Asturias, Principado de"],["34","Palencia","Castilla y León"],["35","Palmas, Las","Canarias"],["36","Pontevedra","Galicia"],["37","Salamanca","Castilla y León"],["38","Santa Cruz de Tenerife","Canarias"],["39","Cantabria","Cantabria"],["40","Segovia","Castilla y León"],["41","Sevilla","Andalucía"],["42","Soria","Castilla y León"],["43","Tarragona","Cataluña"],["44","Teruel","Aragón"],["45","Toledo","Castilla - La Mancha"],["46","Valencia/València","Comunitat Valenciana"],["47","Valladolid","Castilla y León"],["48","Bizkaia","País Vasco"],["49","Zamora","Castilla y León"],["50","Zaragoza","Aragón"],["51","Ceuta","Ceuta"],["52","Melilla","Melilla"]];
+var term='';
+function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var GROUPS=(function(){
+  var m={};
+  DATA.forEach(function(r){(m[r[2]]=m[r[2]]||[]).push(r)});
+  return Object.keys(m).sort(function(a,b){return a.localeCompare(b,'es')}).map(function(k){
+    return {name:k,items:m[k].slice().sort(function(a,b){return a[0]<b[0]?-1:1})};
+  });
+})();
+function icon(id){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+id);s.appendChild(u);return s}
+var CAP=12,page=1;
+function paginate(gs){
+  var pages=[],cur=[],n=0;
+  gs.forEach(function(g){
+    if(cur.length&&n+g.items.length>CAP){pages.push(cur);cur=[];n=0}
+    cur.push(g);n+=g.items.length;
+  });
+  if(cur.length)pages.push(cur);
+  return pages;
+}
+function render(){
+  var n=norm(term.trim()),tbl=document.getElementById('tbl');
+  Array.prototype.slice.call(tbl.querySelectorAll('tbody.g')).forEach(function(b){b.remove()});
+  var found=[],total=0;
+  GROUPS.forEach(function(g){
+    var items=g.items.filter(function(r){return !n||norm(r[0]+' '+r[1]+' '+g.name).indexOf(n)>-1});
+    if(items.length){found.push({name:g.name,items:items});total+=items.length}
+  });
+  var pages=paginate(found);
+  if(page>pages.length)page=Math.max(pages.length,1);
+  var shown=pages[page-1]||[],before=0,count=0;
+  for(var p=0;p<page-1;p++)pages[p].forEach(function(g){before+=g.items.length});
+  shown.forEach(function(g){
+    count+=g.items.length;
+    var tb=el('tbody','g'),tr=el('tr'),th=el('th'),gh=el('div','gh');
+    th.colSpan=2;th.scope='colgroup';
+    gh.appendChild(el('span','gn',g.name));
+    gh.appendChild(el('span','gc',g.items.length+(g.items.length===1?' provincia':' provincias')));
+    th.appendChild(gh);tr.appendChild(th);tb.appendChild(tr);
+    g.items.forEach(function(r){
+      var row=el('tr'),a=el('a',null,r[1]);a.href='#';
+      row.appendChild(el('td','cod',r[0]));
+      var td=el('td','prov');td.appendChild(a);row.appendChild(td);
+      tb.appendChild(row);
+    });
+    tbl.appendChild(tb);
+  });
+  var none=total===0;
+  document.getElementById('tablewrap').hidden=none;
+  document.getElementById('empty').hidden=!none;
+  document.getElementById('emptyMsg').textContent=none?'No hay provincias que coincidan con «'+term.trim()+'».':'';
+  document.getElementById('count').textContent=none?'0 provincias':'Mostrando '+(before+1)+'–'+(before+count)+' de '+total+(total===1?' provincia':' provincias');
+  var pg=document.getElementById('pager');pg.textContent='';
+  if(none||pages.length===1)return;
+  var prev=el('button','pg');prev.type='button';prev.setAttribute('aria-label','Página anterior');prev.disabled=page===1;prev.appendChild(icon('i-left'));prev.onclick=function(){go(page-1)};pg.appendChild(prev);
+  for(var i=1;i<=pages.length;i++){(function(i){var b=el('button','pg',String(i));b.type='button';b.setAttribute('aria-label','Página '+i);if(i===page)b.setAttribute('aria-current','page');b.onclick=function(){go(i)};pg.appendChild(b)})(i)}
+  var next=el('button','pg');next.type='button';next.setAttribute('aria-label','Página siguiente');next.disabled=page===pages.length;next.appendChild(icon('i-right'));next.onclick=function(){go(page+1)};pg.appendChild(next);
+}
+function go(p){page=p;render();var t=document.querySelector('.panel').getBoundingClientRect().top;if(t<70)window.scrollBy({top:t-90,behavior:'smooth'})}
+var q=document.getElementById('q');
+q.addEventListener('input',function(){term=q.value;page=1;render()});
+document.getElementById('clear').addEventListener('click',function(){q.value='';term='';page=1;render();q.focus()});
+render();
+
+var menu=document.getElementById('menu'),scrim=document.getElementById('scrim'),mb=document.getElementById('menuBtn');
+function setMenu(o){menu.classList.toggle('open',o);scrim.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Cerrar el menú':'Abrir el menú')}
+mb.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+scrim.addEventListener('click',function(){setMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+</script>
+</body>
+</html>

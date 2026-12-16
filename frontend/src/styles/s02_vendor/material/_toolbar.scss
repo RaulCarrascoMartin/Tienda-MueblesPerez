@@ -4,7 +4,9 @@
 
 @include mat.toolbar-overrides(
   (
-    container-background-color: var(--mp-sys-color-white-8),
+    // Al 80%, con el desenfoque de fondo de header.scss (tema.md): translúcida
+    // para que el contenido se note al pasar por debajo.
+    container-background-color: color-mix(in srgb, var(--mp-sys-color-white-8) 80%, transparent),
     container-text-color: var(--mp-sys-color-gray-1),
   )
 );

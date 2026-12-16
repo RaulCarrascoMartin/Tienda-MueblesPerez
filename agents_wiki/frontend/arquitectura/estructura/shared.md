@@ -23,6 +23,7 @@ shared/
 | `mp-table` | `mat-card` y `mat-table` | Columnas con `<mp-column>` |
 | `mp-card` | `mat-card` | Título con icono y plegable |
 | `mp-edit-field` | `mat-form-field` y `matInput` | Etiqueta, campo y ver contraseña |
+| `mp-page-header` | `h1` nativo | Título de pantalla y hueco para los botones de cada pantalla |
 | `mp-loading` | `mat-progress-bar` | Barra al cargar, errores y contenido al terminar |
 | `mp-resource` | `mp-loading` | Recibe un `httpResource` de `api/` |
 | `mp-dialog` | HTML propio; solo el botón × usa `mat-dialog-close` | Marco de los diálogos: título y botón de cerrar |

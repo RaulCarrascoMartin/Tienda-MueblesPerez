@@ -1,0 +1,18 @@
+.c-overline {
+  // Tokens de diseño
+  --overline-color: var(--mp-sys-color-alternative-3);
+  --overline-color-secondary: var(--mp-sys-color-gray-4);
+
+  --overline-privateState-color: var(--overline-color);
+
+  font-family: var(--mp-sys-font-sans-serif);
+  font-size: var(--mp-sys-font-size-1);
+  font-weight: 700;
+  letter-spacing: var(--mp-sys-letter-spacing-2);
+  text-transform: uppercase;
+  color: var(--overline-privateState-color);
+
+  &--variant-secondary {
+    --overline-privateState-color: var(--overline-color-secondary);
+  }
+}

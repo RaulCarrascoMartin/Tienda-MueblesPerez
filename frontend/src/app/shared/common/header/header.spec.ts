@@ -1,11 +1,26 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { Header } from './header';
 import { Session } from '../../../core/auth/session';
 
+@Component({ template: '' })
+class LoginStub {}
+
 describe('Header', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.configureTestingModule({
+      providers: [provideRouter([{ path: 'login', component: LoginStub }])],
+    });
+  });
+
+  it('shows the brand', () => {
+    const fixture = TestBed.createComponent(Header);
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('.c-header__logo')?.textContent).toBe('Muebles Pérez');
+    expect(host.querySelector('.c-overline')?.textContent).toBe('Panel');
   });
 
   it('shows the user menu only once logged in', async () => {
@@ -14,11 +29,57 @@ describe('Header', () => {
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
-    expect(host.querySelector('[aria-label="Menú de usuario"]')).toBeNull();
+    expect(host.querySelector('.c-header__user')).toBeNull();
+
+    TestBed.inject(Session).logIn('Ana García');
+    fixture.detectChanges();
+
+    expect(host.querySelector('.c-header__user')).not.toBeNull();
+  });
+
+  it('shows the initials of the first two words and the full name', () => {
+    const fixture = TestBed.createComponent(Header);
+    fixture.detectChanges();
+
+    TestBed.inject(Session).logIn('Ana García');
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('.c-header__avatar')?.textContent).toBe('AG');
+    expect(host.querySelector('.c-header__username')?.textContent).toBe('Ana García');
+  });
+
+  it('shows the initial of a one-word name', () => {
+    const fixture = TestBed.createComponent(Header);
+    fixture.detectChanges();
 
     TestBed.inject(Session).logIn('ana');
     fixture.detectChanges();
 
-    expect(host.querySelector('[aria-label="Menú de usuario"]')).not.toBeNull();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('.c-header__avatar')?.textContent).toBe('A');
+  });
+
+  it('logs out through the only menu option', async () => {
+    const fixture = TestBed.createComponent(Header);
+    fixture.detectChanges();
+
+    const session = TestBed.inject(Session);
+    session.logIn('Ana García');
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    host.querySelector<HTMLButtonElement>('.c-header__user')!.click();
+    fixture.detectChanges();
+
+    const items = Array.from(document.querySelectorAll('[mat-menu-item]')) as HTMLElement[];
+    expect(items.map((item) => item.querySelector('span')?.textContent?.trim())).toEqual(['Salir']);
+
+    items[0].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(session.username()).toBeNull();
+    expect(TestBed.inject(Router).url).toBe('/login');
   });
 });

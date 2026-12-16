@@ -47,7 +47,7 @@ Todas las rutas de esta tabla cuelgan de `agents_wiki/`.
 | `frontend/arquitectura/estructura/styles.md` | tocar el SASS o el tema de Material |
 | `frontend/arquitectura/estructura/diseno.md` | crear un componente, una clase global, un layout o un diálogo, o decidir cómo se nombran los estilos |
 | `frontend/arquitectura/estructura/tema.md` | elegir colores, fuentes, tamaños, radios o bordes, o crear avisos de estado |
-| `frontend/arquitectura/estilos/estilos.md` | solo de consulta: el porqué o un ejemplo |
+| `frontend/arquitectura/estilos/estilos.md` | solo de consulta (material del curso, no son reglas): el porqué o un ejemplo |
 | `frontend/arquitectura/estilos/carpetas_angular.md` | solo de consulta (material del curso, no son reglas): carpetas de `src/` en Angular y dependencias permitidas, según el curso |
 | `frontend/arquitectura/estilos/dialogos.md` | solo de consulta (material del curso, no son reglas): diálogos con `MatDialog` y servicios de mensaje o confirmación, según el curso |
 | `frontend/arquitectura/estilos/examples/dialogosExample.md` | solo de consulta (material del curso, no son reglas): el código de ejemplo de los diálogos |
@@ -138,4 +138,4 @@ Los ficheros de trabajo (`revision-programacion.md`, `revision-peticion.md` y `r
 
 ## Lo que todavía está abierto
 
-- `AGENTS.md` tiene ya las órdenes del frontend; las del backend se añaden cuando exista su build.
+Nada por ahora.

@@ -32,7 +32,7 @@ Tienda de muebles online con una tienda pública y un panel para trabajadores; p
 Explora primero el código que toca la tarea. Después lee el documento que necesite.
 
 General:
-- `agents_wiki/general/producto/producto.md`: antes de escribir o revisar una especificación, o de nombrar un concepto del dominio.
+- `agents_wiki/general/producto/producto.md`: antes de escribir o revisar una especificación, o de nombrar un concepto del dominio (tiene el glosario).
 - `agents_wiki/general/tecnologia/tecnologia.md`: antes de añadir una dependencia.
 - `agents_wiki/general/arquitectura/arquitectura.md`: antes de crear cualquier clase o fichero.
 - `agents_wiki/general/tests/tests.md`: antes de escribir, cambiar o ejecutar un test.
@@ -62,7 +62,7 @@ Frontend:
 - `agents_wiki/frontend/arquitectura/estructura/styles.md`: antes de tocar el SASS o el tema de Material.
 - `agents_wiki/frontend/arquitectura/estructura/diseno.md`: antes de crear un componente, una clase global, un layout o un diálogo, o de decidir cómo se nombran los estilos.
 - `agents_wiki/frontend/arquitectura/estructura/tema.md`: antes de elegir colores, fuentes, tamaños, radios o bordes, o de crear avisos de estado.
-- `agents_wiki/frontend/arquitectura/estilos/estilos.md`: consúltalo si necesitas el porqué o un ejemplo.
+- `agents_wiki/frontend/arquitectura/estilos/estilos.md`: solo de consulta (material del curso, no son reglas): el porqué o un ejemplo.
 - `agents_wiki/frontend/arquitectura/estilos/carpetas_angular.md`: solo de consulta (material del curso, no son reglas): carpetas de `src/` en Angular y dependencias permitidas, según el curso.
 - `agents_wiki/frontend/arquitectura/estilos/dialogos.md`: solo de consulta (material del curso, no son reglas): diálogos con `MatDialog` y servicios de mensaje o confirmación, según el curso.
 - `agents_wiki/frontend/arquitectura/estilos/examples/dialogosExample.md`: solo de consulta (material del curso, no son reglas): el código de ejemplo de los diálogos.

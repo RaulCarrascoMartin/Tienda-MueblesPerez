@@ -1,7 +1,34 @@
 @use "@angular/material" as mat;
 
 .c-side-menu {
+  // Tokens de diseño
+  --side-menu-padding-block: var(--mp-sys-padding-7);
+  --side-menu-padding-inline-start: var(--mp-sys-padding-3);
+  --side-menu-padding-inline-end: var(--mp-sys-padding-4);
+  --side-menu-section-gap: var(--mp-sys-margin-7);
+  --side-menu-title-gap: var(--mp-sys-margin-2);
+  --side-menu-title-padding-inline-start: var(--mp-sys-padding-4);
+
   width: 100%;
+  padding: var(--side-menu-padding-block) var(--side-menu-padding-inline-end)
+    var(--side-menu-padding-block) var(--side-menu-padding-inline-start);
+
+  &__section {
+    & + & {
+      margin-top: var(--side-menu-section-gap);
+    }
+  }
+
+  // Alinea el título con el texto de los enlaces: mat-list-item lleva 16px de
+  // relleno interno a la izquierda, que el título no tiene por su cuenta.
+  &__title {
+    padding-left: var(--side-menu-title-padding-inline-start);
+  }
+
+  &__list {
+    width: 100%;
+    margin-top: var(--side-menu-title-gap);
+  }
 
   // El enlace ([activated] enganchado al routerLinkActive de la plantilla):
   // mat.list-overrides limitado a su clase, sin tocar .mdc-*/.mat-mdc-*. La
@@ -10,32 +37,51 @@
   &__item {
     // Tokens de diseño
     --side-menu-item-text-color: var(--mp-sys-color-gray-3);
-    --side-menu-item-icon-color: var(--mp-sys-color-gray-5);
     --side-menu-item-hover-color: var(--mp-sys-color-gray-1);
     --side-menu-item-weight: 600;
     --side-menu-item-active-color: var(--mp-sys-color-primary-1);
     --side-menu-item-active-weight: 700;
+    --side-menu-item-active-indicator-color: var(--mp-sys-color-primary-8);
+    --side-menu-item-active-hover-indicator-color: var(--mp-sys-color-primary-7);
+    --side-menu-item-hover-background: var(--mp-sys-color-alternative-9);
+    --side-menu-item-hover-radius: var(--mp-sys-border-radius-4);
 
     --side-menu-item-privateState-text-color: var(--side-menu-item-text-color);
-    --side-menu-item-privateState-icon-color: var(--side-menu-item-icon-color);
     --side-menu-item-privateState-hover-color: var(--side-menu-item-hover-color);
     --side-menu-item-privateState-weight: var(--side-menu-item-weight);
+    --side-menu-item-privateState-active-indicator-color: var(--side-menu-item-active-indicator-color);
 
     @include mat.list-overrides(
       (
         list-item-label-text-color: var(--side-menu-item-privateState-text-color),
-        list-item-leading-icon-color: var(--side-menu-item-privateState-icon-color),
         list-item-hover-label-text-color: var(--side-menu-item-privateState-hover-color),
-        list-item-hover-leading-icon-color: var(--side-menu-item-privateState-hover-color),
         list-item-label-text-weight: var(--side-menu-item-privateState-weight),
+        active-indicator-color: var(--side-menu-item-privateState-active-indicator-color),
       )
     );
 
+    // Fondo del propio enlace, no la capa de hover de Material (ver
+    // _list.scss): así el texto queda delante. El indicador activo de
+    // Material pinta por encima, así que el elemento activo sigue en
+    // sage-8 al pasar el ratón por encima.
+    &:hover {
+      background: var(--side-menu-item-hover-background);
+      border-radius: var(--side-menu-item-hover-radius);
+    }
+
     &--active {
       --side-menu-item-privateState-text-color: var(--side-menu-item-active-color);
-      --side-menu-item-privateState-icon-color: var(--side-menu-item-active-color);
       --side-menu-item-privateState-hover-color: var(--side-menu-item-active-color);
       --side-menu-item-privateState-weight: var(--side-menu-item-active-weight);
+
+      // Un tono más oscuro de sage al pasar el ratón, como el resto de
+      // hovers (tema.md): solo cambia el estado privado del indicador
+      // activo, que ya lee el mat.list-overrides base de arriba.
+      &:hover {
+        --side-menu-item-privateState-active-indicator-color: var(
+          --side-menu-item-active-hover-indicator-color
+        );
+      }
     }
   }
 }

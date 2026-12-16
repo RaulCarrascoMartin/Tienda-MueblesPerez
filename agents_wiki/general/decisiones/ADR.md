@@ -133,6 +133,12 @@
 **Alternativas descartadas:** escribir estos valores sueltos en cada componente, que incumple la regla de no usar medidas sueltas fuera de `_variables.scss`.
 **Consecuencias:** cualquier borde, el foco de teclado o un texto en mayúsculas usa estos tokens en vez de un valor suelto (ver `agents_wiki/frontend/arquitectura/estructura/tema.md`).
 
+## [2026-12-16] Escala nueva: anchos de la estructura del panel
+**Contexto:** al construir la base del sistema de diseño para la estructura del panel (issue #19, bloque 1) hizo falta el ancho del menú lateral (256px); ninguna escala existente lo cubría, porque `$widths` está pensada para tamaños de elementos, no de áreas de layout.
+**Decisión:** escala nueva en `s01_utilities/_variables.scss`: `$layout-widths` (256px), con su token `--mp-sys-layout-width-N` generado con un bucle en `_system-tokens.scss`, igual que `$border-widths` y `$letter-spacings`.
+**Alternativas descartadas:** escribir 256px suelto en el layout del menú lateral, que incumple la regla de no usar medidas sueltas fuera de `_variables.scss`.
+**Consecuencias:** el ancho del menú lateral usa este token en vez de un valor suelto (ver `agents_wiki/frontend/arquitectura/estructura/tema.md`).
+
 ## [2026-12-16] Pantallas diseñadas con mockups y colores por rol
 **Contexto:** las pantallas llegan como bocetos con solo la funcionalidad, y programar el aspecto directamente en Angular sale lento y distinto en cada una.
 **Decisión:** el aspecto se decide antes de programar, con `/do-mockup`. El diseño aprobado va en `docs/output/<pantalla>/`, y su md manda sobre el HTML y las fotos. Los colores con rol se nombran por él (`primary-8`), nunca por su gama (`sage-8`).

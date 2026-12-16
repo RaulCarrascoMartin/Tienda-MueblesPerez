@@ -1,13 +1,19 @@
-<mat-nav-list class="c-side-menu">
-  <a
-    mat-list-item
-    class="c-side-menu__item"
-    routerLink="/territorio"
-    routerLinkActive="c-side-menu__item--active"
-    #rla="routerLinkActive"
-    [activated]="rla.isActive"
-  >
-    <mat-icon matListItemIcon>public</mat-icon>
-    <span matListItemTitle>Territorio</span>
-  </a>
-</mat-nav-list>
+<div class="c-side-menu">
+  <div class="c-side-menu__section">
+    <div class="c-side-menu__title" id="side-menu-title-administracion">
+      <span class="c-overline c-overline--variant-secondary"> Administración </span>
+    </div>
+    <mat-nav-list class="c-side-menu__list" aria-labelledby="side-menu-title-administracion">
+      <a
+        mat-list-item
+        class="c-side-menu__item"
+        routerLink="/territorio"
+        routerLinkActive="c-side-menu__item--active"
+        #rla="routerLinkActive"
+        [activated]="rla.isActive"
+      >
+        <span matListItemTitle>Territorio</span>
+      </a>
+    </mat-nav-list>
+  </div>
+</div>

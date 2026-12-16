@@ -5,9 +5,19 @@
 }
 
 .c-main-layout {
+  // Tokens de diseño
+  --main-layout-content-padding-top: var(--mp-sys-padding-7);
+  --main-layout-content-padding-inline: var(--mp-sys-padding-10);
+  --main-layout-content-padding-bottom: var(--mp-sys-padding-10);
+
   flex: 1;
 
+  &__area-menu {
+    width: var(--mp-sys-layout-width-1);
+  }
+
   &__area-content {
-    padding: var(--mp-sys-padding-4);
+    padding: var(--main-layout-content-padding-top) var(--main-layout-content-padding-inline)
+      var(--main-layout-content-padding-bottom);
   }
 }

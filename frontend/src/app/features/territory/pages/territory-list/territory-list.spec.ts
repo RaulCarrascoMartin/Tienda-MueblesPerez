@@ -40,6 +40,15 @@ function rowsOf(table: Element): HTMLTableRowElement[] {
 }
 
 describe('TerritoryList', () => {
+  it('shows the screen title', async () => {
+    const fixture = TestBed.createComponent(TerritoryList);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('mp-page-header h1')?.textContent?.trim()).toBe('Territorio');
+  });
+
   it('filters the province and municipality tables as the user clicks a row', async () => {
     TestBed.overrideProvider(TerritoryProvisionalData, {
       useValue: new TwoCommunitiesTerritoryData(),

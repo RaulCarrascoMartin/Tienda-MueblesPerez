@@ -47,6 +47,10 @@
     --mp-sys-width-#{$i}: #{list.nth(utilities.$widths, $i + 1)};
   }
 
+  @for $i from 1 through list.length(utilities.$layout-widths) {
+    --mp-sys-layout-width-#{$i}: #{list.nth(utilities.$layout-widths, $i)};
+  }
+
   @for $i from 1 through list.length(utilities.$border-widths) {
     --mp-sys-border-width-#{$i}: #{list.nth(utilities.$border-widths, $i)};
   }

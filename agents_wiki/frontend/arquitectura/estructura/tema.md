@@ -4,7 +4,8 @@ Los valores concretos del tema de Muebles Pérez: la paleta, para qué se usa ca
 tipografía y las escalas de medidas. Cómo se nombran y se estructuran los estilos está en
 `diseno.md` y `styles.md`; aquí solo los valores. Las escalas viven en
 `s01_utilities/_variables.scss` y se generan como tokens `--mp-sys-*` en
-`s03_base/_system-tokens.scss` (ver `styles.md`).
+`s03_base/_system-tokens.scss` (ver `styles.md`). La maqueta de referencia del panel está
+en `docs/panel-provincias.html`.
 
 ## Paleta
 
@@ -41,12 +42,22 @@ propia sobre lo que pide el profesor (ver ADR).
   texto blanco, hover `primary-2`.
 - Botón secundario: fondo `alternative-8`, sin borde, texto `gray-1`, hover `alternative-7`.
 - Enlaces: `primary-3`, hover `primary-2`.
-- Menú lateral, elemento activo: fondo `primary-8`, texto e icono `primary-1` en negrita.
+- Menú lateral, elemento activo: fondo `primary-8`, texto `primary-1` en negrita, hover `primary-7`.
 - Hover de filas de tabla y del menú lateral: `alternative-9`.
 - Regla general: el hover es un tono más oscuro de la misma gama; si el componente no
   tiene gama propia, usa `alternative-9`. Excepción: las categorías de la cabecera de la
   tienda marcan el hover con una línea inferior `alternative-6`, y la activa con una
   `primary-3`.
+- Cabecera, avatar del usuario: fondo `alternative-8`, borde de 1px en `alternative-6`, radio en la
+  posición 4 (6px), texto en negrita y `gray-2`. Botón de usuario: hover `alternative-9` y
+  radio en la posición 4 (6px).
+- Zona de contenido del panel (`main-layout`): relleno de 28px (posición 7 de
+  `$paddings`) arriba y 40px (posición 10, la más alta de la escala) a los lados y abajo.
+- El menú lateral (`mat-sidenav`) va sin esquinas redondeadas.
+- Hover de los enlaces del menú lateral: fondo del propio enlace (`alternative-9`, radio en la
+  posición 4), no la capa de hover de Material (a opacidad 0): así el texto queda delante.
+  Los enlaces miden 40px de alto (posición 11 de `$widths`), no los 48px por defecto de
+  `mat-list-item`.
 
 ## Estados (pendiente)
 
@@ -62,9 +73,10 @@ siempre con icono y texto, nunca solo con color. El texto va en el tono 2 de su 
 
 ## Tipografía
 
-- `Cormorant Infant` (gama `serif`): solo en títulos de 24px o más (`h1`, `h2`, `h3`)
-  y en el logo, en peso 600, mayúsculas y 24px o más.
-  Nunca en precios, botones ni formularios. `h1` en peso 500; `h2` y `h3` en peso 600.
+- `Cormorant Infant` (gama `serif`): solo en títulos de 24px o más (`h1`, `h2`, `h3`) y en
+  el logo, en peso 600, mayúsculas y 24px o más. Nunca en precios, botones ni formularios.
+  `h1` en peso 500; `h2` y `h3` en peso 600. El logo de la cabecera del panel va en 24px y
+  con separación entre letras en la posición 2 (0.16em).
 - `Mulish` (gama `sans-serif`): el resto del texto y de la interfaz (cuerpo, botones,
   formularios).
 - Escala de tamaños, de la posición 1 a la 10: `12px, 14px, 16px, 18px, 20px, 24px, 30px,
@@ -80,18 +92,33 @@ siempre con icono y texto, nunca solo con color. El texto va en el tono 2 de su 
   la posición 4 (6px) en botones, campos, tarjetas, el menú desplegable y los elementos del
   menú lateral. La posición 3 (4px) está en `corner-extra-small` de Material, sin ningún
   componente que la use todavía.
+- `$layout-widths`, con la posición 1: `256px`, el ancho del menú lateral del panel. Es
+  una ampliación propia (ver ADR).
 - `$border-widths`, de la posición 1 a la 3: `1px, 2px, 3px`. La posición 1 (1px) en los
   bordes de tarjetas, campos y tabla; la 2 (2px) en el anillo y el hueco del foco de
   teclado; la 3 (3px) en su contorno. Es una ampliación propia (ver ADR).
 - `$letter-spacings`, de la posición 1 a la 2: `0.12em, 0.16em`. La posición 1 (0.12em) en
-  la cabecera de la tabla, en mayúsculas; la 2 (0.16em) es para el logo y para las etiquetas
-  pequeñas en mayúsculas (pendientes, ver más abajo). En móvil el logo usa la 1. Es una ampliación propia (ver ADR).
+  la cabecera de la tabla, en mayúsculas; la 2 (0.16em) en el logo y en la etiqueta pequeña
+  en mayúsculas (`c-overline`). En móvil el logo usa la 1. Es una ampliación propia (ver ADR).
 
 ## Foco de teclado
 
 En `a`, `button` e `input`, al enfocar con teclado (`:focus-visible`), de dentro hacia
 fuera: un anillo de 2px en `primary-3` pegado al elemento, y un contorno de 3px en `primary-8`
 separado del elemento por ese mismo hueco de 2px.
+
+## Etiqueta pequeña en mayúsculas
+
+Clase `c-overline`: fuente `Mulish` (gama `sans-serif`, fijada de forma explícita para que
+no herede `Cormorant Infant` dentro de un encabezado), tamaño en la posición 1 (12px),
+negrita (700), mayúsculas, separación entre letras en la posición 2 (0.16em) y color
+`alternative-3`. El modificador `c-overline--variant-secondary` la pone en `gray-4`.
+
+- `c-overline`: etiquetas como «PANEL», junto al nombre de la marca en la cabecera.
+- `c-overline--variant-secondary`: títulos de sección del menú lateral.
+
+Nunca se aplica al elemento `small`: cambiaría todas las notas y avisos de la app, que no
+deben salir en mayúsculas.
 
 ## Pendiente de aplicar
 
@@ -104,7 +131,3 @@ componente exista.
 - Diálogos: radio en la posición 4 (6px), para el marco `c-dialog` que describe `diseno.md`.
 - Cursiva de Cormorant en peso 500, solo en una palabra destacada por título.
 - `font-feature-settings: 'lnum'` en las cifras que son números de pasos.
-- Etiqueta pequeña en mayúsculas (tamaño en la posición 1, 12px; negrita; separación entre
-  letras en la posición 2, 0.16em; color `alternative-3`) como clase de componente cuando exista
-  uno que la use. Nunca en el elemento `small`: cambiaría todas las notas y avisos de la
-  app, que no deben salir en mayúsculas.

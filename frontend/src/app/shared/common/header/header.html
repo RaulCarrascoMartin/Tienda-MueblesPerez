@@ -1,15 +1,20 @@
 <mat-toolbar class="c-header">
-  <span class="c-header__title">Muebles Pérez</span>
+  <div class="c-header__brand">
+    <span class="c-header__logo">Muebles Pérez</span>
+    <span class="c-header__separator" aria-hidden="true"></span>
+    <span class="c-overline">Panel</span>
+  </div>
   <span class="c-header__spacer"></span>
   @if (username()) {
-    <button type="button" mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="Menú de usuario">
-      <mat-icon>account_circle</mat-icon>
+    <button type="button" class="c-header__user" [matMenuTriggerFor]="userMenu">
+      <span class="c-header__avatar" aria-hidden="true">{{ initials() }}</span>
+      <span class="c-header__username">{{ username() }}</span>
+      <mat-icon>expand_more</mat-icon>
     </button>
     <mat-menu #userMenu="matMenu">
-      <div class="c-header__username">{{ username() }}</div>
       <button type="button" mat-menu-item (click)="logOut()">
         <mat-icon>logout</mat-icon>
-        <span>Cerrar sesión</span>
+        <span>Salir</span>
       </button>
     </mat-menu>
   }

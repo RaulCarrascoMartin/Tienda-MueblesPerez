@@ -1,20 +1,99 @@
-.c-header {
-  --header-title-font-size: var(--mp-sys-font-size-5);
-  --header-border-color: var(--mp-sys-color-gray-7);
+@use "sass:map";
+@use "../../../../styles/s01_utilities" as utilities;
 
+.c-header {
+  // Tokens de diseño
+  --header-padding-inline: var(--mp-sys-padding-7);
+  --header-border-color: var(--mp-sys-color-gray-7);
+  --header-brand-gap: var(--mp-sys-padding-4);
+  --header-separator-color: var(--mp-sys-color-gray-7);
+  --header-separator-height: var(--mp-sys-width-7);
+  --header-logo-font-size: var(--mp-sys-font-size-6);
+  --header-logo-letter-spacing: var(--mp-sys-letter-spacing-1);
+  --header-backdrop-blur: var(--mp-sys-width-5);
+  --header-user-gap: var(--mp-sys-padding-3);
+  --header-user-padding-block: var(--mp-sys-padding-1);
+  --header-user-padding-inline: var(--mp-sys-padding-2);
+  --header-user-radius: var(--mp-sys-border-radius-4);
+  --header-user-hover-background: var(--mp-sys-color-alternative-9);
+  --header-avatar-size: var(--mp-sys-width-10);
+  --header-avatar-background: var(--mp-sys-color-alternative-8);
+  --header-avatar-border-color: var(--mp-sys-color-alternative-6);
+  --header-avatar-font-size: var(--mp-sys-font-size-1);
+  --header-avatar-color: var(--mp-sys-color-gray-2);
+  --header-username-font-size: var(--mp-sys-font-size-2);
+
+  // Fija, por encima del contenido que se desplaza por debajo (diseno.md);
+  // el fondo translúcido al 80% (ver vendor/material/_toolbar.scss) necesita
+  // el desenfoque para distinguirse de lo que queda detrás (tema.md).
+  position: sticky;
+  top: var(--mp-sys-width-0);
+  z-index: 1;
+  backdrop-filter: blur(var(--header-backdrop-blur));
+  padding-inline: var(--header-padding-inline);
   border-bottom: var(--mp-sys-border-width-1) solid var(--header-border-color);
 
-  &__title {
-    font-size: var(--header-title-font-size);
-    font-weight: 500;
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--header-brand-gap);
+  }
+
+  &__logo {
+    font-family: var(--mp-sys-font-serif);
+    font-size: var(--header-logo-font-size);
+    font-weight: 600;
+    letter-spacing: var(--header-logo-letter-spacing);
+    text-transform: uppercase;
+
+    // En móvil el logo usa la posición 1; a partir de tablet, la 2 (tema.md).
+    @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
+      --header-logo-letter-spacing: var(--mp-sys-letter-spacing-2);
+    }
+  }
+
+  &__separator {
+    width: var(--mp-sys-border-width-1);
+    height: var(--header-separator-height);
+    background: var(--header-separator-color);
   }
 
   &__spacer {
     flex: 1;
   }
 
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: var(--header-user-gap);
+    padding: var(--header-user-padding-block) var(--header-user-padding-inline);
+    border: none;
+    border-radius: var(--header-user-radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--header-user-hover-background);
+    }
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    width: var(--header-avatar-size);
+    height: var(--header-avatar-size);
+    border: var(--mp-sys-border-width-1) solid var(--header-avatar-border-color);
+    border-radius: var(--header-user-radius);
+    background: var(--header-avatar-background);
+    font-size: var(--header-avatar-font-size);
+    font-weight: 700;
+    color: var(--header-avatar-color);
+  }
+
   &__username {
-    padding: var(--mp-sys-padding-2) var(--mp-sys-padding-3);
-    color: var(--mp-sys-color-gray-4);
+    font-size: var(--header-username-font-size);
+    font-weight: 700;
   }
 }

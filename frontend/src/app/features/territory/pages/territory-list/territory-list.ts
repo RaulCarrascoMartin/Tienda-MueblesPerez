@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { PageHeader } from '../../../../shared/ui/components/page-header/page-header';
 import { Column } from '../../../../shared/ui/components/table/column';
 import { Table } from '../../../../shared/ui/components/table/table';
 import { AutonomousCommunity, Province } from '../../provisional/territory.model';
@@ -6,7 +7,7 @@ import { TerritoryProvisionalData } from '../../provisional/territory-provisiona
 
 @Component({
   selector: 'mp-territory-list',
-  imports: [Table, Column],
+  imports: [PageHeader, Table, Column],
   templateUrl: './territory-list.html',
 })
 export class TerritoryList {
