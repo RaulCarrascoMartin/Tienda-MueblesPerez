@@ -3,15 +3,15 @@ package com.CIPFP.Mislata.TiendaMuebles.territory.internal.application;
 import com.CIPFP.Mislata.TiendaMuebles.territory.TerritoryModule;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.InvalidTerritoryCodeException;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.municipality.MunicipalityCode;
-import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.TerritoryService;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.municipality.MunicipalityService;
 import org.springframework.stereotype.Service;
 
 @Service
 class TerritoryModuleImpl implements TerritoryModule {
 
-	private final TerritoryService service;
+	private final MunicipalityService service;
 
-	TerritoryModuleImpl(TerritoryService service) {
+	TerritoryModuleImpl(MunicipalityService service) {
 		this.service = service;
 	}
 

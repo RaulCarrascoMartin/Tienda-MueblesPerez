@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Muebles Pérez API
-  version: 1.2.0
+  version: 2.0.0
   description: Contrato de la API de Muebles Pérez.
 servers:
   - url: /api
@@ -54,6 +54,7 @@ paths:
       tags:
         - AutonomousCommunities
       summary: Crea una comunidad autónoma con su código oficial del INE. Solo trabajadores.
+      description: 409 si ya existe una comunidad con ese código.
       requestBody:
         required: true
         content:
@@ -129,6 +130,7 @@ paths:
       tags:
         - AutonomousCommunities
       summary: Borra una comunidad autónoma sin provincias. Solo trabajadores.
+      description: 409 si la comunidad tiene provincias.
       parameters:
         - $ref: "#/components/parameters/CommunityCodePath"
       responses:
@@ -170,6 +172,7 @@ paths:
       tags:
         - Provinces
       summary: Crea una provincia con su código oficial del INE. Solo trabajadores.
+      description: 409 si ya existe una provincia con ese código. 422 si la comunidad no existe.
       requestBody:
         required: true
         content:
@@ -219,6 +222,7 @@ paths:
       tags:
         - Provinces
       summary: Cambia el nombre y la comunidad autónoma de una provincia. Solo trabajadores.
+      description: 422 si la comunidad no existe.
       parameters:
         - $ref: "#/components/parameters/ProvinceCodePath"
       requestBody:
@@ -249,6 +253,7 @@ paths:
       tags:
         - Provinces
       summary: Borra una provincia sin municipios. Solo trabajadores.
+      description: 409 si la provincia tiene municipios.
       parameters:
         - $ref: "#/components/parameters/ProvinceCodePath"
       responses:
@@ -290,12 +295,13 @@ paths:
       tags:
         - Municipalities
       summary: Crea un municipio con su código oficial del INE. Solo trabajadores.
+      description: 409 si ya existe un municipio con ese código. 422 si no existe la provincia de sus dos primeras cifras.
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Municipality"
+              $ref: "#/components/schemas/MunicipalityCreate"
       responses:
         "201":
           description: Creado.
@@ -338,7 +344,7 @@ paths:
       operationId: updateMunicipality
       tags:
         - Municipalities
-      summary: Cambia el nombre y la provincia de un municipio. Solo trabajadores.
+      summary: Cambia el nombre de un municipio. Solo trabajadores.
       parameters:
         - $ref: "#/components/parameters/MunicipalityCodePath"
       requestBody:
@@ -362,13 +368,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
-        "422":
-          $ref: "#/components/responses/UnprocessableContent"
     delete:
       operationId: deleteMunicipality
       tags:
         - Municipalities
       summary: Borra un municipio. Solo trabajadores.
+      description: 409 si alguna dirección (cliente, pedido o compra) usa el municipio.
       parameters:
         - $ref: "#/components/parameters/MunicipalityCodePath"
       responses:
@@ -543,15 +548,25 @@ components:
       type: object
       required:
         - name
-        - provinceCode
       properties:
         name:
           type: string
           minLength: 1
           maxLength: 150
-        provinceCode:
+
+    MunicipalityCreate:
+      type: object
+      required:
+        - code
+        - name
+      properties:
+        code:
           type: string
-          pattern: ^\d{2}$
+          pattern: ^\d{5}$
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
 
     Province:
       type: object

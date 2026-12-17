@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.InvalidTerritoryCodeException;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.province.ProvinceCode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -17,6 +18,12 @@ class MunicipalityCodeTest {
 	void acceptsValidCode() {
 		assertThat(new MunicipalityCode("46250").value()).isEqualTo("46250");
 		assertThat(new MunicipalityCode("00000").value()).isEqualTo("00000");
+	}
+
+	@Test
+	@DisplayName("provinceCode devuelve las dos primeras cifras, con sus ceros a la izquierda")
+	void provinceCodeIsTheFirstTwoDigits() {
+		assertThat(new MunicipalityCode("03014").provinceCode()).isEqualTo(new ProvinceCode("03"));
 	}
 
 	@ParameterizedTest

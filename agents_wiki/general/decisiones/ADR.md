@@ -99,7 +99,7 @@
 
 ## [2026-12-09] Persistencia con DAOs y EntityManager
 **Contexto:** la decisión del 2026-12-03 usaba repositorios de Spring Data y descartó el DAO propio.
-**Decisión:** no se usan repositorios de Spring Data. Cada módulo escribe en `persistence` una interfaz `<Nombre>Dao`, su implementación `<Nombre>DaoJpa` con `EntityManager`, las entidades `<Nombre>Entity` y un `<Nombre>PersistenceMapper` manual; `<Nombre>RepositoryImpl` implementa el repositorio del dominio con ellos. Se siguen las reglas de https://cesguiro.es/doku.php/clase/daw/dws/jpa (ver `arquitectura.md` del backend, «Persistencia», y `datos.md`, «Entidades JPA»).
+**Decisión:** no se usan repositorios de Spring Data. Cada módulo escribe en `persistence` una interfaz `<Nombre>Dao`, su implementación `<Nombre>DaoJpa` con `EntityManager`, las entidades `<Nombre>Entity` y un `<Nombre>PersistenceMapper` manual; `<Nombre>RepositoryImpl` implementa el repositorio del dominio con ellos. Se siguen las reglas de https://cesguiro.es/doku.php/clase/daw/dws/jpa (ver `agents_wiki/backend/arquitectura/capas/persistence.md`, «Persistencia», y `datos.md`, «Entidades JPA»).
 **Alternativas descartadas:** repositorios de Spring Data.
 **Consecuencias:** las consultas se escriben a mano (JPQL, `join fetch`); el `EntityManager` y los DAOs no salen de `persistence`; `@Transactional` sigue en el caso de uso; el starter `spring-boot-starter-data-jpa` se mantiene solo por Hibernate y JPA, y ArchUnit prohíbe `JpaRepository`.
 
@@ -144,6 +144,18 @@
 **Decisión:** el aspecto se decide antes de programar, con `/do-mockup`. El diseño aprobado va en `docs/output/<pantalla>/`, y su md manda sobre el HTML y las fotos. Los colores con rol se nombran por él (`primary-8`), nunca por su gama (`sage-8`).
 **Alternativas descartadas:** pasar el HTML del mockup tal cual a Angular, porque no usa los componentes del proyecto; nombrar los colores por su gama, porque cambiar el color principal obligaría a tocar los componentes.
 **Consecuencias:** un paso más antes de programar cada pantalla; `docs/references/` y `docs/output/inProcess/` son de trabajo y su contenido no se sube.
+
+## [2026-12-17] Un servicio por modelo
+**Contexto:** `territory` tiene tres modelos, y Q52 ponía un único servicio por módulo, que los mezclaba todos.
+**Decisión:** en `<modulo>.internal.domain.service` hay un servicio por modelo (`<Modelo>Service` y `<Modelo>ServiceImpl`), en todos los módulos.
+**Alternativas descartadas:** un único servicio por módulo (`<Nombre>Service`), como en Q52.
+**Consecuencias:** hay más clases; `<Nombre>ModuleImpl` y los casos de uso dependen solo de los servicios que necesitan.
+
+## [2026-12-17] Un repositorio por modelo y carpetas por modelo en el dominio
+**Contexto:** con un servicio por modelo, un único repositorio por módulo seguía mezclando todos los modelos.
+**Decisión:** hay un repositorio por modelo (`<Modelo>Repository` y `<Modelo>RepositoryImpl`). En el dominio, cada servicio y cada interfaz de repositorio van en una carpeta por modelo (`service.<modelo>`, `repository.<modelo>`). Un servicio puede usar los repositorios de otros modelos de su módulo, pero no llama a otro servicio.
+**Alternativas descartadas:** un repositorio por módulo (`<Nombre>Repository`); dejar juntos los ficheros de todos los modelos en `service` y `repository`.
+**Consecuencias:** más clases y carpetas; un servicio que comprueba referencias depende de varios repositorios, y los servicios no dependen unos de otros.
 
 ## [2026-12-17] Los modelos de Angular se generan al compilar y no se suben
 **Contexto:** la wiki decía que los tipos de Angular se generan desde `openapi.yaml`, pero no había generador y los tipos se escribían a mano.

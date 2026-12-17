@@ -1,6 +1,7 @@
 package com.CIPFP.Mislata.TiendaMuebles.territory.internal.controller;
 
 import com.CIPFP.Mislata.TiendaMuebles.generated.api.MunicipalitiesApi;
+import com.CIPFP.Mislata.TiendaMuebles.generated.dto.MunicipalityCreateDto;
 import com.CIPFP.Mislata.TiendaMuebles.generated.dto.MunicipalityDto;
 import com.CIPFP.Mislata.TiendaMuebles.generated.dto.MunicipalityUpdateDto;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.application.usecase.municipalityUseCase.CreateMunicipalityUseCase;
@@ -43,7 +44,7 @@ public class MunicipalitiesController implements MunicipalitiesApi {
 	}
 
 	@Override
-	public ResponseEntity<MunicipalityDto> createMunicipality(MunicipalityDto request) {
+	public ResponseEntity<MunicipalityDto> createMunicipality(MunicipalityCreateDto request) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(createMunicipality.execute(request));
 	}
 

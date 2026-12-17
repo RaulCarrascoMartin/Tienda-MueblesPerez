@@ -5,7 +5,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.municipality.MunicipalityCode;
-import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.TerritoryService;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.municipality.MunicipalityService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,7 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class TerritoryModuleImplTest {
 
 	@Mock
-	private TerritoryService service;
+	private MunicipalityService service;
 
 	@InjectMocks
 	private TerritoryModuleImpl module;

@@ -3,7 +3,7 @@ package com.CIPFP.Mislata.TiendaMuebles.territory.internal.application.usecase.a
 import com.CIPFP.Mislata.TiendaMuebles.generated.dto.AutonomousCommunityDto;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.application.TerritoryDtoMapper;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.autonomousCommunity.AutonomousCommunityCode;
-import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.TerritoryService;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autonomousCommunity.AutonomousCommunityService;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,10 +11,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class CreateAutonomousCommunityUseCase {
 
-	private final TerritoryService service;
+	private final AutonomousCommunityService service;
 	private final TerritoryDtoMapper mapper;
 
-	public CreateAutonomousCommunityUseCase(TerritoryService service, TerritoryDtoMapper mapper) {
+	public CreateAutonomousCommunityUseCase(AutonomousCommunityService service, TerritoryDtoMapper mapper) {
 		this.service = service;
 		this.mapper = mapper;
 	}

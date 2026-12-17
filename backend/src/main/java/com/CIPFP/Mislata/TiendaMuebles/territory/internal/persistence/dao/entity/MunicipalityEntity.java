@@ -32,9 +32,8 @@ public class MunicipalityEntity {
 		this.province = province;
 	}
 
-	public void update(String name, ProvinceEntity province) {
+	public void rename(String name) {
 		this.name = name;
-		this.province = province;
 	}
 
 	public String getCode() {

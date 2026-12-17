@@ -49,7 +49,7 @@ public class TerritoryPersistenceMapper {
 		entity.update(model.name(), autonomousCommunity);
 	}
 
-	public void updateManagedEntity(MunicipalityEntity entity, Municipality model, ProvinceEntity province) {
-		entity.update(model.name(), province);
+	public void updateManagedEntity(MunicipalityEntity entity, Municipality model) {
+		entity.rename(model.name());
 	}
 }

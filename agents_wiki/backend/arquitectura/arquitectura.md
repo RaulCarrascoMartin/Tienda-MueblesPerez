@@ -6,18 +6,18 @@ Referencia: https://cesguiro.es/doku.php/clase/daw/dws/modulith
 Un módulo por funcionalidad (`catalog`, `order`, `payment`...). Ejemplo para `catalog`:
 
 - `catalog` (raíz): la API pública `CatalogModule`; los DTOs públicos en `catalog.dto`.
-- `catalog.internal.application`: `CatalogModuleImpl`, que implementa la API pública y llama directamente a `CatalogService`; en la raíz van también las demás clases de `application`. Los casos de uso de los flujos de usuario, cada uno en su propia clase (`CreateProductUseCase`, `GetProductUseCase`...), van en `catalog.internal.application.usecase`, en una carpeta por modelo (`productUseCase`).
+- `catalog.internal.application`: `CatalogModuleImpl`, que implementa la API pública y llama directamente a los servicios del dominio que necesite (`ProductService`...); en la raíz van también las demás clases de `application`. Los casos de uso de los flujos de usuario, cada uno en su propia clase (`CreateProductUseCase`, `GetProductUseCase`...), van en `catalog.internal.application.usecase`, en una carpeta por modelo (`productUseCase`).
 - `catalog.internal.controller`: `CatalogController`, que llama a los casos de uso.
-- `catalog.internal.domain`, con una subcarpeta por tipo: `model` (una carpeta por modelo en `lowerCamelCase`, por ejemplo `product`, con el modelo y sus objetos de valor), `service` (`CatalogService` y `CatalogServiceImpl`), `repository` (`CatalogRepository`) y `exception` (las excepciones «no encontrado» en una carpeta por modelo, y las que sirven a varios modelos en la raíz de `exception`).
+- `catalog.internal.domain`, con una subcarpeta por tipo: `model` (una carpeta por modelo en `lowerCamelCase`, por ejemplo `product`, con el modelo y sus objetos de valor), `service` (un servicio por modelo, cada uno con su interfaz y su implementación en una carpeta por modelo: `service.product` con `ProductService` y `ProductServiceImpl`), `repository` (un repositorio por modelo, cada interfaz en una carpeta por modelo: `repository.product` con `ProductRepository`) y `exception` (las excepciones «no encontrado» en una carpeta por modelo, y las que sirven a varios modelos en la raíz de `exception`).
 - `catalog.internal.persistence`, con estos subpaquetes (ver `capas/persistence.md`):
   - `dao`: la interfaz `ProductDao`.
   - `dao.entity`: las entidades JPA (`ProductEntity`).
   - `dao.impl.jpa`: `ProductDaoJpa`, que usa `EntityManager`.
   - `repository.mapper`: `ProductPersistenceMapper`.
-  - `repository.impl`: `CatalogRepositoryImpl`.
+  - `repository.impl`: un `<Modelo>RepositoryImpl` por modelo (`ProductRepositoryImpl`).
   - `projection`: las proyecciones de consulta.
 
-`CatalogRepositoryImpl` implementa la interfaz del dominio apoyándose en los DAOs y en el mapper. Los DAOs usan `EntityManager` directamente (sin Spring Data), y ni ellos, ni las entidades, ni el `EntityManager` salen de `persistence`.
+`ProductRepositoryImpl` implementa la interfaz del dominio apoyándose en los DAOs y en el mapper. Los DAOs usan `EntityManager` directamente (sin Spring Data), y ni ellos, ni las entidades, ni el `EntityManager` salen de `persistence`.
 
 ## Diseño guiado por el dominio (DDD)
 El dominio es el centro de cada módulo y las dependencias del código apuntan hacia él (inversión de dependencias):
@@ -25,7 +25,7 @@ El dominio es el centro de cada módulo y las dependencias del código apuntan h
 `controller → application → domain ← persistence`
 
 - Las reglas de negocio viven en `domain`, que no depende de ninguna otra capa ni de ningún otro módulo: ni de su API pública ni de sus DTOs. Lo que necesita de fuera lo declara como interfaz propia, que `application` o `persistence` implementan.
-- Lo que el dominio necesita del exterior (base de datos, servicios externos) lo declara como interfaz propia, y la capa externa la implementa. Ejemplo: `CatalogRepository` está en `domain.repository` y `CatalogRepositoryImpl`, en `persistence`.
+- Lo que el dominio necesita del exterior (base de datos, servicios externos) lo declara como interfaz propia, y la capa externa la implementa. Ejemplo: `ProductRepository` está en `domain.repository.product` y `ProductRepositoryImpl`, en `persistence`.
 - El dominio no recibe ni devuelve entidades JPA ni DTOs de la API o de contratos externos; la conversión se hace en la capa externa.
 
 ## Reglas de dependencia
@@ -33,6 +33,7 @@ El dominio es el centro de cada módulo y las dependencias del código apuntan h
 - Flujo entre módulos: `<Nombre>Module → <Nombre>ModuleImpl → Service`. Un módulo que llama a otro nunca pasa por un caso de uso.
 - Un módulo usa a otro solo por su API pública y sus DTOs, nunca nada de `internal`.
 - Los casos de uso representan flujos de entrada iniciados por una persona usuaria. Coordinan el flujo y comprueban las condiciones de acceso propias de ese flujo (rol, estar logueada, ser la dueña) antes de llamar al servicio.
+- Un servicio puede usar los repositorios de otros modelos de su módulo, pero no llama a otro servicio.
 - Las reglas e invariantes de negocio van en el servicio, porque deben cumplirse venga la llamada de una persona o de otro módulo. Ejemplo: el módulo de envíos puede cancelar un pedido sin actuar como su dueña, así que «ser la dueña» se comprueba en el caso de uso y no en el servicio.
 - Si varios flujos necesitan la misma operación, la comparten a través del servicio, no entre casos de uso.
 - Cada caso de uso es una clase separada `<Accion><Entidad>UseCase`, con una sola responsabilidad; nunca se agrupan varios en un mismo fichero ni en una clase `<Nombre>UseCase` genérica.

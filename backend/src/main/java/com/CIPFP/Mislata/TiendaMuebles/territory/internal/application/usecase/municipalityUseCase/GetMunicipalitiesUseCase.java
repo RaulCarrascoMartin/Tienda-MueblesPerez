@@ -3,7 +3,7 @@ package com.CIPFP.Mislata.TiendaMuebles.territory.internal.application.usecase.m
 import com.CIPFP.Mislata.TiendaMuebles.generated.dto.MunicipalityDto;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.application.TerritoryDtoMapper;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.province.ProvinceCode;
-import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.TerritoryService;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.municipality.MunicipalityService;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,10 +11,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class GetMunicipalitiesUseCase {
 
-	private final TerritoryService service;
+	private final MunicipalityService service;
 	private final TerritoryDtoMapper mapper;
 
-	public GetMunicipalitiesUseCase(TerritoryService service, TerritoryDtoMapper mapper) {
+	public GetMunicipalitiesUseCase(MunicipalityService service, TerritoryDtoMapper mapper) {
 		this.service = service;
 		this.mapper = mapper;
 	}

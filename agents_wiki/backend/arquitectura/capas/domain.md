@@ -1,6 +1,6 @@
 # Capa domain
 
-Modelos, servicios, interfaces de repositorio, excepciones y objetos de valor en `<modulo>.internal.domain`, repartidos en las subcarpetas `model` (una carpeta por modelo), `service`, `repository` y `exception`. Ver `arquitectura.md` para el mapa de paquetes y el flujo de dependencias.
+Modelos, servicios, interfaces de repositorio, excepciones y objetos de valor en `<modulo>.internal.domain`, repartidos en las subcarpetas `model` (una carpeta por modelo), `service` y `repository` (un servicio y un repositorio por modelo, cada uno en una carpeta por modelo) y `exception`. Ver `arquitectura.md` para el mapa de paquetes y el flujo de dependencias.
 
 ## Objetos de valor
 - Los conceptos con reglas (`Money`, `Iban`, el número de documento…) son tipos propios en `domain`, junto al modelo al que sirven (`domain.model.<modelo>`), inmutables, que validan al construirse y lanzan una excepción de dominio: la suya o, si varios objetos de valor de un módulo comparten motivo, una común (`InvalidTerritoryCodeException` para los tres códigos del INE).
