@@ -31,7 +31,8 @@ frontend/
 - Los componentes se nombran por lo que hacen, de forma descriptiva. Si se reutilizan para varias cosas, el nombre es general: `icon-button` y no `close-button` si también sirve para abrir.
 
 ## `app.config.ts`
-- `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)` y `provideHttpClient(withInterceptors([authInterceptor]))`.
+- `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)` y `provideHttpClient()`.
+  - De momento sin `withInterceptors([authInterceptor])`: la sesión de `core/auth/session.ts` es simulada y no hace llamadas HTTP; el interceptor llega con el issue de login real.
 - `LOCALE_ID` = `es-ES` y `DEFAULT_CURRENCY_CODE` = `EUR`, con `registerLocaleData(localeEs)`.
 
 ## Rutas (`app.routes.ts`)

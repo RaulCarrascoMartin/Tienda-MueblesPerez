@@ -2,8 +2,13 @@
 
 - La base de datos va en Docker. El backend y el frontend se ejecutan directamente en la máquina.
 - Cada worktree tiene sus propios puertos y guarda sus datos en `tmp/db`.
-- Swagger UI se sirve desde `openapi.yaml`.
+- Swagger UI (`http://localhost:8080/api/swagger-ui.html`) sale del código, no de `openapi.yaml`: springdoc lo reconstruye a partir de los controladores generados, así que solo enseña lo que ya está programado y puede no coincidir con el contrato si falta regenerar.
 - Si RabbitMQ también va en local está abierto (Q49).
+
+## Arrancar en local
+1. `docker compose up -d`. Usa el `DB_PORT` de tu `.env` (copiado de `.env.example`); si no existe, el puerto por defecto es el 3306.
+2. Backend, desde `backend/`: `application.properties` no lee `.env`, así que hay que poner `DB_PORT` a mano en el entorno con el mismo valor antes de arrancar (`$env:DB_PORT=3307` en PowerShell, `export DB_PORT=3307` en bash), y luego `./mvnw spring-boot:run`.
+3. Frontend, desde `frontend/`: `npm start`. `npm start`, `npm run build` y `npm test` regeneran antes los modelos del API (`openapi-generator-cli`, que corre en la JVM), así que piden Java instalado aunque el resto del frontend no lo use.
 
 ## Migraciones
 - Se numeran con fecha y hora: `V202612031030__create_furniture.sql`.

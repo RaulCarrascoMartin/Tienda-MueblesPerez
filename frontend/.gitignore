@@ -11,6 +11,9 @@
 npm-debug.log
 yarn-error.log
 
+# Modelos generados desde openapi.yaml (ver api_core.md): se regeneran con `npm run generate:api`
+/src/app/api/generated
+
 # IDEs and editors
 .idea/
 .project
