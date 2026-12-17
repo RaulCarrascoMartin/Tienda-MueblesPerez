@@ -8,4 +8,5 @@ import { Component, input } from '@angular/core';
 export class Column {
   readonly header = input.required<string>();
   readonly field = input.required<string>();
+  readonly variant = input<'normal' | 'code' | 'name'>('normal');
 }

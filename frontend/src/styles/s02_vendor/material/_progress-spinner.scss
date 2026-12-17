@@ -1,0 +1,9 @@
+// mat-progress-spinner: usado por mp-state-message (shared/ui/components/state-message).
+
+@use "@angular/material" as mat;
+
+@include mat.progress-spinner-overrides(
+  (
+    active-indicator-color: var(--mp-sys-color-primary-3),
+  )
+);

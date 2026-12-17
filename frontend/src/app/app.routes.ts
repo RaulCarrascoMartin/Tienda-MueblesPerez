@@ -10,15 +10,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./shared/common/main-layout/main-layout').then((module) => module.MainLayout),
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'territorio' },
+      { path: '', pathMatch: 'full', redirectTo: 'provincias' },
       {
-        path: 'territorio',
+        path: 'provincias',
         loadChildren: () =>
-          import('./features/territory/pages/territory.routes').then(
-            (module) => module.TERRITORY_ROUTES,
+          import('./features/province/pages/province.routes').then(
+            (module) => module.PROVINCE_ROUTES,
           ),
       },
     ],
   },
-  { path: '**', redirectTo: 'territorio' },
+  { path: '**', redirectTo: 'provincias' },
 ];

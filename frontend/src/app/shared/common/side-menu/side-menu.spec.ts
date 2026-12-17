@@ -19,15 +19,15 @@ describe('SideMenu', () => {
     expect(list?.getAttribute('aria-labelledby')).toBe(title?.id);
   });
 
-  it('links to the territory page', async () => {
+  it('links to the provinces page', async () => {
     const fixture = TestBed.createComponent(SideMenu);
     await fixture.whenStable();
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
     const link = host.querySelector('a');
-    expect(link?.getAttribute('href')).toBe('/territorio');
-    expect(link?.textContent?.trim()).toBe('Territorio');
+    expect(link?.getAttribute('href')).toBe('/provincias');
+    expect(link?.textContent?.trim()).toBe('Provincias');
   });
 
   it('does not show icons', async () => {

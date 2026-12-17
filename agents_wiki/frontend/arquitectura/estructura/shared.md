@@ -20,16 +20,20 @@ shared/
 
 | Componente | Por dentro | Qué aporta |
 |---|---|---|
-| `mp-table` | `mat-card` y `mat-table` | Columnas con `<mp-column>` |
+| `mp-table` | `mat-table` | Columnas con `<mp-column>`; lista normal (`data`) o filas agrupadas (`groups`) |
 | `mp-card` | `mat-card` | Título con icono y plegable |
 | `mp-edit-field` | `mat-form-field` y `matInput` | Etiqueta, campo y ver contraseña |
 | `mp-page-header` | `h1` nativo | Título de pantalla y hueco para los botones de cada pantalla |
-| `mp-loading` | `mat-progress-bar` | Barra al cargar, errores y contenido al terminar |
-| `mp-resource` | `mp-loading` | Recibe un `httpResource` de `api/` |
+| `mp-panel` | HTML propio | Panel de un listado: `<mp-panel-top>`, contenido y `<mp-panel-footer>` |
+| `mp-search-field` | `mat-form-field` y `matInput` | Buscador con icono, `ariaLabel` obligatorio y `focus()` |
+| `mp-state-message` | `mat-progress-spinner` al cargar; `mat-icon` en los demás | Estado de una pantalla o listado: cargando, error o vacío, con hueco para un botón |
+| `mp-resource` | `mp-state-message` | Recibe uno o varios `httpResource` de `api/`: cargando, error con «Reintentar» o el contenido |
 | `mp-dialog` | HTML propio; solo el botón × usa `mat-dialog-close` | Marco de los diálogos: título y botón de cerrar |
 | `mp-title`, `mp-text`, `mp-messages`, `mp-read-field` | HTML propio | Material no tiene equivalente |
 
 - Excepción: el botón `<button button>` no usa `matButton`; tiene su CSS con BEM y tokens, copiando medidas y estados de Material 3 pero no sus clases.
+- El contenido de `mp-resource` va en un `<ng-template>`: no se crea hasta que todos los recursos tienen valor.
+- `mp-resource` saca los mensajes de error con el token `ERROR_MESSAGES` (`resource/error-messages.ts`), porque `ui/` no puede importar de `api/`. `app.config.ts` lo provee con `errorMessages()` de `api/api.ts`, y los tests que pintan un `mp-resource` dan una función falsa.
 
 ## `common/`
 - `main-layout`: `mat-sidenav-container` con el menú a la izquierda y `<router-outlet>` a la derecha (`mode="over"` en móvil, `mode="side"` en escritorio).

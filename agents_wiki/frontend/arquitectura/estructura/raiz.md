@@ -34,9 +34,11 @@ frontend/
 - `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)` y `provideHttpClient()`.
   - De momento sin `withInterceptors([authInterceptor])`: la sesión de `core/auth/session.ts` es simulada y no hace llamadas HTTP; el interceptor llega con el issue de login real.
 - `LOCALE_ID` = `es-ES` y `DEFAULT_CURRENCY_CODE` = `EUR`, con `registerLocaleData(localeEs)`.
+- `ERROR_MESSAGES` = `errorMessages` de `api/api.ts`, para que `mp-resource` enseñe los mensajes de error (ver `shared.md`).
 
 ## Rutas (`app.routes.ts`)
 - `login` con `canActivate: [loginGuard]`, fuera del marco.
+  - De momento sin `loginGuard`: el login es simulado y no hay sesión real; el guard llega con el issue de login real.
 - Una ruta `''` sin guard y con `loadComponent` de `main-layout`, para que la tienda se pueda ver sin sesión. Tiene dos áreas (Q10) y estos hijos:
   - `''` con `pathMatch: 'full'`, que redirige a `tienda`.
   - `tienda`, pública (visitantes y clientes): catálogo, carrito y registro, cada funcionalidad con `loadChildren` hacia su `<feature>.routes.ts`. Sin guard en el área; solo las rutas que necesitan sesión (confirmar la compra, los pedidos del cliente) llevan `canActivate: [authGuard]`.

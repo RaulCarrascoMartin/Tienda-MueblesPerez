@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muebles Pérez · Panel · Provincias</title>
+<meta name="claude:search" content="Pantalla Provincias del panel de administración de Muebles Pérez: listado de las 52 provincias agrupadas por comunidad autónoma con código y nombre, buscador que ignora tildes y mayúsculas, botones Nueva provincia y Comunidades autónomas deshabilitados, y estados de carga, error (fondo neutro con icono y título en danger), sin resultados y vacío.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+<style>
+:root{
+  --mp-sys-color-gray-1:#191815;--mp-sys-color-gray-2:#2A2722;--mp-sys-color-gray-3:#464139;--mp-sys-color-gray-4:#5A5449;--mp-sys-color-gray-5:#7E7667;--mp-sys-color-gray-6:#AAA397;--mp-sys-color-gray-7:#D8D5CF;--mp-sys-color-gray-8:#E8E6E3;
+  --mp-sys-color-white-3:#F3F1EC;--mp-sys-color-white-8:#FDFDFC;--mp-sys-color-white-9:#FFFFFF;
+  --mp-sys-color-primary-1:#25321A;--mp-sys-color-primary-2:#3D512F;--mp-sys-color-primary-3:#556E45;--mp-sys-color-primary-7:#BACEB1;--mp-sys-color-primary-8:#D5E3CE;
+  --mp-sys-color-alternative-3:#6F5E44;--mp-sys-color-alternative-6:#BAAC91;--mp-sys-color-alternative-7:#CFC4B0;--mp-sys-color-alternative-8:#E3DCCE;--mp-sys-color-alternative-9:#F6F4EE;
+  --mp-sys-color-danger-2:#6D1412;--mp-sys-color-danger-4:#C12D25;
+  --mp-sys-font-serif:'Cormorant Infant',Georgia,'Times New Roman',serif;
+  --mp-sys-font-sans-serif:'Mulish',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --mp-sys-font-size-1:12px;--mp-sys-font-size-2:14px;--mp-sys-font-size-3:16px;--mp-sys-font-size-6:24px;--mp-sys-font-size-8:36px;
+  --mp-sys-padding-1:4px;--mp-sys-padding-2:8px;--mp-sys-padding-3:12px;--mp-sys-padding-4:16px;--mp-sys-padding-6:24px;--mp-sys-padding-7:28px;--mp-sys-padding-10:40px;
+  --mp-sys-margin-0:0px;--mp-sys-margin-2:8px;--mp-sys-margin-5:20px;
+  --mp-sys-border-radius-1:0px;--mp-sys-border-radius-4:6px;
+  --mp-sys-width-0:0px;--mp-sys-width-5:16px;--mp-sys-width-7:24px;--mp-sys-width-10:36px;--mp-sys-width-11:40px;
+  --mp-sys-layout-width-1:256px;
+  --mp-sys-border-width-1:1px;--mp-sys-border-width-2:2px;--mp-sys-border-width-3:3px;
+  --mp-sys-letter-spacing-1:0.12em;--mp-sys-letter-spacing-2:0.16em;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--mp-sys-color-white-3);color:var(--mp-sys-color-gray-1);font:400 var(--mp-sys-font-size-3)/1.5 var(--mp-sys-font-sans-serif)}
+h1{font-family:var(--mp-sys-font-serif);font-weight:500;line-height:1.1;margin:0}
+button{font-family:inherit}
+.mat-icon{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;display:inline-block;width:20px;height:20px;overflow:hidden;flex:none;-webkit-font-smoothing:antialiased}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--mp-sys-color-primary-3);color:var(--mp-sys-color-white-9);padding:var(--mp-sys-padding-2) var(--mp-sys-padding-4);border-radius:var(--mp-sys-border-radius-4);z-index:60;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:var(--mp-sys-border-width-3) solid var(--mp-sys-color-primary-8);outline-offset:var(--mp-sys-border-width-2);box-shadow:0 0 0 var(--mp-sys-border-width-2) var(--mp-sys-color-primary-3)}
+
+/* previsualizador de estados: solo existe en la maqueta, no se programa */
+.preview{position:fixed;top:12px;right:12px;z-index:80;display:flex;align-items:center;gap:8px;background:var(--mp-sys-color-white-9);border:1px dashed var(--mp-sys-color-gray-6);border-radius:var(--mp-sys-border-radius-4);padding:6px 10px;font-size:12px;color:var(--mp-sys-color-gray-4)}
+.preview select{font:600 12px var(--mp-sys-font-sans-serif);border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-5);border-radius:var(--mp-sys-border-radius-4);padding:4px 6px;background:var(--mp-sys-color-white-9)}
+
+/* cabecera (c-header real) */
+.c-header{position:sticky;top:var(--mp-sys-width-0);z-index:30;display:flex;align-items:center;height:64px;padding-inline:var(--mp-sys-padding-7);background:rgba(253,253,252,.8);backdrop-filter:blur(var(--mp-sys-width-5));border-bottom:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7)}
+.c-header__brand{display:flex;align-items:center;gap:var(--mp-sys-padding-4)}
+.c-header__logo{font-family:var(--mp-sys-font-serif);font-size:var(--mp-sys-font-size-6);font-weight:600;letter-spacing:var(--mp-sys-letter-spacing-2);text-transform:uppercase}
+.c-header__separator{width:var(--mp-sys-border-width-1);height:var(--mp-sys-width-7);background:var(--mp-sys-color-gray-7)}
+.c-overline{font-family:var(--mp-sys-font-sans-serif);font-size:var(--mp-sys-font-size-1);font-weight:700;text-transform:uppercase;letter-spacing:var(--mp-sys-letter-spacing-2);color:var(--mp-sys-color-alternative-3)}
+.c-header__spacer{flex:1}
+.c-header__user{display:flex;align-items:center;gap:var(--mp-sys-padding-3);padding:var(--mp-sys-padding-1) var(--mp-sys-padding-2);border:0;border-radius:var(--mp-sys-border-radius-4);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.c-header__user:hover{background:var(--mp-sys-color-alternative-9)}
+.c-header__avatar{display:grid;place-items:center;width:var(--mp-sys-width-10);height:var(--mp-sys-width-10);border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-alternative-6);border-radius:var(--mp-sys-border-radius-4);background:var(--mp-sys-color-alternative-8);font-size:var(--mp-sys-font-size-1);font-weight:700;color:var(--mp-sys-color-gray-2)}
+.c-header__username{font-size:var(--mp-sys-font-size-2);font-weight:700}
+.menu-btn{display:none;border:0;background:transparent;color:var(--mp-sys-color-gray-3);width:40px;height:40px;border-radius:var(--mp-sys-border-radius-4);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn:hover{background:var(--mp-sys-color-alternative-9)}
+
+/* estructura (c-main-layout real) */
+.shell{display:flex;min-height:calc(100vh - 64px)}
+.scrim{display:none}
+.c-side-menu{width:var(--mp-sys-layout-width-1);flex:none;position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;border-right:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);border-radius:var(--mp-sys-border-radius-1);padding:var(--mp-sys-padding-7) var(--mp-sys-padding-4) var(--mp-sys-padding-7) var(--mp-sys-padding-3)}
+.c-side-menu__title{padding-left:var(--mp-sys-padding-4)}
+.c-overline--variant-secondary{color:var(--mp-sys-color-gray-4)}
+.c-side-menu__list{list-style:none;margin:var(--mp-sys-margin-2) 0 0;padding:0;display:grid;gap:2px}
+.c-side-menu__item{display:flex;align-items:center;height:var(--mp-sys-width-11);padding:0 var(--mp-sys-padding-4);border-radius:var(--mp-sys-border-radius-4);font:600 var(--mp-sys-font-size-3) var(--mp-sys-font-sans-serif);color:var(--mp-sys-color-gray-3);text-decoration:none}
+.c-side-menu__item:hover{background:var(--mp-sys-color-alternative-9);color:var(--mp-sys-color-gray-1)}
+.c-side-menu__item--active{background:var(--mp-sys-color-primary-8);color:var(--mp-sys-color-primary-1);font-weight:700}
+.c-side-menu__item--active:hover{background:var(--mp-sys-color-primary-7)}
+
+/* contenido */
+main{flex:1;min-width:0;padding:var(--mp-sys-padding-7) var(--mp-sys-padding-10) var(--mp-sys-padding-10)}
+.inner{max-width:1160px}
+.c-page-header{margin-bottom:var(--mp-sys-margin-5);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.c-page-header__title{margin:var(--mp-sys-margin-0);font-size:var(--mp-sys-font-size-8)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 var(--mp-sys-font-size-3) var(--mp-sys-font-sans-serif);border-radius:var(--mp-sys-border-radius-4);padding:12px 20px;border:0;cursor:pointer}
+.btn--variant-primary{background:var(--mp-sys-color-primary-3);color:var(--mp-sys-color-white-9)}
+.btn--variant-primary:hover:not(:disabled){background:var(--mp-sys-color-primary-2)}
+.btn--variant-secondary{background:var(--mp-sys-color-alternative-8);color:var(--mp-sys-color-gray-1)}
+.btn--variant-secondary:hover:not(:disabled){background:var(--mp-sys-color-alternative-7)}
+.btn:disabled{background:var(--mp-sys-color-gray-8);color:var(--mp-sys-color-gray-6);cursor:not-allowed}
+
+.panel{background:var(--mp-sys-color-white-8);border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);border-radius:var(--mp-sys-border-radius-4);overflow:hidden}
+.tools{padding:16px 24px;border-bottom:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7)}
+.field{position:relative;max-width:380px}
+.field .mat-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mp-sys-color-gray-5);pointer-events:none}
+.field input{width:100%;font:400 15px var(--mp-sys-font-sans-serif);color:var(--mp-sys-color-gray-1);background:transparent;border:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-5);border-radius:var(--mp-sys-border-radius-4);padding:var(--mp-sys-padding-3) var(--mp-sys-padding-4) var(--mp-sys-padding-3) 40px}
+.field input::placeholder{color:var(--mp-sys-color-gray-5)}
+
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:340px}
+thead th{background:var(--mp-sys-color-alternative-9);font:700 var(--mp-sys-font-size-1) var(--mp-sys-font-sans-serif);letter-spacing:var(--mp-sys-letter-spacing-1);text-transform:uppercase;color:var(--mp-sys-color-gray-4);text-align:left;padding:var(--mp-sys-padding-2) var(--mp-sys-padding-6);border-bottom:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7)}
+tbody td{padding:var(--mp-sys-padding-2) var(--mp-sys-padding-6);border-bottom:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-8)}
+tbody tr:last-child td{border-bottom:0}
+tbody.g th{text-align:left;font-weight:500;padding:var(--mp-sys-padding-4) var(--mp-sys-padding-6) var(--mp-sys-padding-2);background:var(--mp-sys-color-white-8);border-bottom:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-8)}
+tbody.g+tbody.g th{border-top:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7)}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.gn{font-family:var(--mp-sys-font-serif);font-size:var(--mp-sys-font-size-6);font-weight:500;line-height:1.2;color:var(--mp-sys-color-gray-1)}
+.gc{font:600 var(--mp-sys-font-size-2) var(--mp-sys-font-sans-serif);color:var(--mp-sys-color-gray-4);white-space:nowrap}
+td.cod{width:120px;color:var(--mp-sys-color-gray-4);font-variant-numeric:tabular-nums}
+td.prov{font-weight:600}
+
+.state{padding:var(--mp-sys-padding-10) var(--mp-sys-padding-6);text-align:center;color:var(--mp-sys-color-gray-4)}
+.state .mat-icon{width:40px;height:40px;font-size:40px;color:var(--mp-sys-color-gray-6);margin-bottom:12px}
+.state p{margin:0 0 16px;font-size:var(--mp-sys-font-size-3)}
+.state--error{background:var(--mp-sys-color-white-8);border-top:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-8)}
+.state--error .mat-icon{color:var(--mp-sys-color-danger-4)}
+.state .state__title{margin:0 0 4px;font-size:var(--mp-sys-font-size-3);font-weight:700;color:var(--mp-sys-color-danger-2)}
+.state .state__msg{margin:0 0 16px;font-size:var(--mp-sys-font-size-2);color:var(--mp-sys-color-gray-4)}
+.state--loading{display:flex;flex-direction:column;align-items:center}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--mp-sys-color-alternative-8);border-top-color:var(--mp-sys-color-primary-3);animation:spin .8s linear infinite;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.foot{padding:14px 24px;border-top:var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-7);font-size:var(--mp-sys-font-size-2);color:var(--mp-sys-color-gray-4)}
+
+@media(max-width:992px){
+  .shell{display:block}
+  .menu-btn{display:flex}
+  .c-side-menu{position:fixed;left:0;top:0;bottom:0;height:100%;width:284px;background:var(--mp-sys-color-white-8);z-index:50;transform:translateX(-100%);transition:transform .2s;padding-top:20px;visibility:hidden}
+  .c-side-menu.open{transform:none;visibility:visible}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(25,24,21,.38);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.open{opacity:1;pointer-events:auto}
+  main{padding:var(--mp-sys-padding-7) var(--mp-sys-padding-4) var(--mp-sys-padding-10)}
+  .c-header{padding-inline:var(--mp-sys-padding-4)}
+  .c-header__logo{letter-spacing:var(--mp-sys-letter-spacing-1)}
+  .preview{left:12px;right:auto}
+}
+@media(max-width:600px){.c-header__username{display:none}.acts{width:100%}.btn{flex:1;justify-content:center}td.cod{width:72px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="preview">
+  <label for="statePreview">Vista previa (solo maqueta)</label>
+  <select id="statePreview">
+    <option value="data" selected>Con datos</option>
+    <option value="loading">Cargando</option>
+    <option value="error">Error</option>
+    <option value="empty">Vacío</option>
+  </select>
+</div>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="c-header">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu"><span class="mat-icon">menu</span></button>
+  <div class="c-header__brand">
+    <span class="c-header__logo">Muebles Pérez</span>
+    <span class="c-header__separator" aria-hidden="true"></span>
+    <span class="c-overline">Panel</span>
+  </div>
+  <span class="c-header__spacer"></span>
+  <button type="button" class="c-header__user" aria-label="Menú de usuario">
+    <span class="c-header__avatar" aria-hidden="true">LN</span>
+    <span class="c-header__username">Luis Navarro</span>
+    <span class="mat-icon" aria-hidden="true">expand_more</span>
+  </button>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <nav class="c-side-menu" id="menu" aria-label="Secciones del panel">
+    <div class="c-side-menu__title" id="t-admin"><span class="c-overline c-overline--variant-secondary">Administración</span></div>
+    <ul class="c-side-menu__list" aria-labelledby="t-admin">
+      <li><a class="c-side-menu__item c-side-menu__item--active" href="#" aria-current="page">Provincias</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido"><div class="inner">
+    <div class="c-page-header">
+      <h1 class="c-page-header__title">Provincias</h1>
+      <div class="acts">
+        <button type="button" class="btn btn--variant-primary" disabled title="Se activará cuando exista la pantalla para crear una provincia."><span class="mat-icon" aria-hidden="true">add</span>Nueva provincia</button>
+        <button type="button" class="btn btn--variant-secondary" disabled title="Se activará cuando exista la pantalla de comunidades autónomas."><span class="mat-icon" aria-hidden="true">map</span>Comunidades autónomas</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tools"><div class="field"><span class="mat-icon" aria-hidden="true">search</span><input id="q" type="search" placeholder="Buscar provincia o código…" aria-label="Buscar provincia o código" autocomplete="off"></div></div>
+      <div id="body">
+        <div class="scroll" id="tablewrap">
+          <table id="tbl">
+            <caption class="sr">Provincias agrupadas por comunidad autónoma</caption>
+            <thead><tr><th scope="col">Código</th><th scope="col">Provincia</th></tr></thead>
+          </table>
+        </div>
+        <div class="state" id="noResults" hidden><span class="mat-icon" aria-hidden="true">search_off</span><p id="noResultsMsg"></p><button type="button" class="btn btn--variant-secondary" id="clear">Borrar búsqueda</button></div>
+        <div class="state" id="empty" hidden><span class="mat-icon" aria-hidden="true">location_off</span><p>Todavía no hay provincias registradas.</p></div>
+        <div class="state state--loading" id="loading" hidden><div class="spin" role="status" aria-label="Cargando"></div><p>Cargando provincias…</p></div>
+        <div class="state state--error" id="error" hidden><span class="mat-icon" aria-hidden="true">error</span><p class="state__title">No se han podido cargar las provincias</p><p class="state__msg" id="errorMsg"></p><button type="button" class="btn btn--variant-secondary" id="retry">Reintentar</button></div>
+      </div>
+      <div class="foot" id="count" aria-live="polite" hidden></div>
+    </div>
+  </div></main>
+</div>
+
+<script>
+var DATA=[["01","Araba/Álava","País Vasco"],["02","Albacete","Castilla - La Mancha"],["03","Alicante/Alacant","Comunitat Valenciana"],["04","Almería","Andalucía"],["05","Ávila","Castilla y León"],["06","Badajoz","Extremadura"],["07","Balears, Illes","Balears, Illes"],["08","Barcelona","Cataluña"],["09","Burgos","Castilla y León"],["10","Cáceres","Extremadura"],["11","Cádiz","Andalucía"],["12","Castellón/Castelló","Comunitat Valenciana"],["13","Ciudad Real","Castilla - La Mancha"],["14","Córdoba","Andalucía"],["15","Coruña, A","Galicia"],["16","Cuenca","Castilla - La Mancha"],["17","Girona","Cataluña"],["18","Granada","Andalucía"],["19","Guadalajara","Castilla - La Mancha"],["20","Gipuzkoa","País Vasco"],["21","Huelva","Andalucía"],["22","Huesca","Aragón"],["23","Jaén","Andalucía"],["24","León","Castilla y León"],["25","Lleida","Cataluña"],["26","Rioja, La","Rioja, La"],["27","Lugo","Galicia"],["28","Madrid","Madrid, Comunidad de"],["29","Málaga","Andalucía"],["30","Murcia","Murcia, Región de"],["31","Navarra","Navarra, Comunidad Foral de"],["32","Ourense","Galicia"],["33","Asturias","Asturias, Principado de"],["34","Palencia","Castilla y León"],["35","Palmas, Las","Canarias"],["36","Pontevedra","Galicia"],["37","Salamanca","Castilla y León"],["38","Santa Cruz de Tenerife","Canarias"],["39","Cantabria","Cantabria"],["40","Segovia","Castilla y León"],["41","Sevilla","Andalucía"],["42","Soria","Castilla y León"],["43","Tarragona","Cataluña"],["44","Teruel","Aragón"],["45","Toledo","Castilla - La Mancha"],["46","Valencia/València","Comunitat Valenciana"],["47","Valladolid","Castilla y León"],["48","Bizkaia","País Vasco"],["49","Zamora","Castilla y León"],["50","Zaragoza","Aragón"],["51","Ceuta","Ceuta"],["52","Melilla","Melilla"]];
+// Representa errorMessages() de src/app/api/api.ts: devuelve uno o más mensajes.
+function errorMessages(){return ['No se puede conectar con el servidor.']}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var GROUPS=(function(){
+  var m={};
+  DATA.forEach(function(r){(m[r[2]]=m[r[2]]||[]).push(r)});
+  return Object.keys(m).sort(function(a,b){return a.localeCompare(b,'es')}).map(function(k){
+    return {name:k,items:m[k].slice().sort(function(a,b){return a[0]<b[0]?-1:1})};
+  });
+})();
+var term='',mode='data';
+function render(){
+  var tbl=document.getElementById('tbl');
+  Array.prototype.slice.call(tbl.querySelectorAll('tbody.g')).forEach(function(b){b.remove()});
+  document.getElementById('tablewrap').hidden=true;
+  document.getElementById('noResults').hidden=true;
+  document.getElementById('empty').hidden=true;
+  document.getElementById('loading').hidden=true;
+  document.getElementById('error').hidden=true;
+  document.getElementById('count').hidden=true;
+
+  if(mode==='loading'){document.getElementById('loading').hidden=false;return}
+  if(mode==='error'){
+    var msgEl=document.getElementById('errorMsg');msgEl.textContent='';
+    errorMessages().forEach(function(m,i){if(i>0)msgEl.appendChild(document.createElement('br'));msgEl.appendChild(document.createTextNode(m))});
+    document.getElementById('error').hidden=false;return
+  }
+  if(mode==='empty'){document.getElementById('empty').hidden=false;return}
+
+  var n=norm(term.trim()),found=[],total=0;
+  GROUPS.forEach(function(g){
+    var items=g.items.filter(function(r){return !n||norm(r[0]+' '+r[1]+' '+g.name).indexOf(n)>-1});
+    if(items.length){found.push({name:g.name,items:items});total+=items.length}
+  });
+  if(total===0){
+    document.getElementById('noResultsMsg').textContent='No hay provincias que coincidan con «'+term.trim()+'».';
+    document.getElementById('noResults').hidden=false;
+    return;
+  }
+  document.getElementById('tablewrap').hidden=false;
+  found.forEach(function(g){
+    var tb=el('tbody','g'),tr=el('tr'),th=el('th'),gh=el('div','gh');
+    th.colSpan=2;th.scope='colgroup';
+    gh.appendChild(el('span','gn',g.name));
+    gh.appendChild(el('span','gc',g.items.length+(g.items.length===1?' provincia':' provincias')));
+    th.appendChild(gh);tr.appendChild(th);tb.appendChild(tr);
+    g.items.forEach(function(r){
+      var row=el('tr');
+      row.appendChild(el('td','cod',r[0]));
+      row.appendChild(el('td','prov',r[1]));
+      tb.appendChild(row);
+    });
+    tbl.appendChild(tb);
+  });
+  var countEl=document.getElementById('count');countEl.hidden=false;
+  countEl.textContent=n?total+(total===1?' provincia':' provincias')+' en '+found.length+(found.length===1?' comunidad':' comunidades'):'52 provincias en 19 comunidades autónomas';
+}
+var q=document.getElementById('q');
+q.addEventListener('input',function(){term=q.value;render()});
+document.getElementById('clear').addEventListener('click',function(){q.value='';term='';q.focus();render()});
+document.getElementById('retry').addEventListener('click',function(){document.getElementById('statePreview').value='data';mode='data';render()});
+document.getElementById('statePreview').addEventListener('change',function(e){mode=e.target.value;render()});
+render();
+
+var menu=document.getElementById('menu'),scrim=document.getElementById('scrim'),mb=document.getElementById('menuBtn');
+function setMenu(o){menu.classList.toggle('open',o);scrim.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Cerrar el menú':'Abrir el menú')}
+mb.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+scrim.addEventListener('click',function(){setMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<div
+  class="c-state-message"
+  [class.c-state-message--variant-error]="variant() === 'error'"
+  [attr.role]="variant() === 'error' ? 'alert' : 'status'"
+  [attr.data-testid]="shownTestId()"
+>
+  @if (variant() === 'loading') {
+    <mat-progress-spinner
+      class="c-state-message__spinner"
+      mode="indeterminate"
+      aria-hidden="true"
+    />
+  } @else if (shownIcon()) {
+    <mat-icon class="c-state-message__icon" aria-hidden="true">{{ shownIcon() }}</mat-icon>
+  }
+  @if (heading()) {
+    <p class="c-state-message__heading">{{ heading() }}</p>
+  }
+  @for (message of messages(); track $index) {
+    <p class="c-state-message__message">{{ message }}</p>
+  }
+  <p class="c-state-message__message"><ng-content /></p>
+  <ng-content select="button" />
+</div>

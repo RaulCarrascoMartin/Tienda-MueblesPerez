@@ -134,10 +134,10 @@
 **Consecuencias:** cualquier borde, el foco de teclado o un texto en mayúsculas usa estos tokens en vez de un valor suelto (ver `agents_wiki/frontend/arquitectura/estructura/tema.md`).
 
 ## [2026-12-16] Escala nueva: anchos de la estructura del panel
-**Contexto:** al construir la base del sistema de diseño para la estructura del panel (issue #19, bloque 1) hizo falta el ancho del menú lateral (256px); ninguna escala existente lo cubría, porque `$widths` está pensada para tamaños de elementos, no de áreas de layout.
-**Decisión:** escala nueva en `s01_utilities/_variables.scss`: `$layout-widths` (256px), con su token `--mp-sys-layout-width-N` generado con un bucle en `_system-tokens.scss`, igual que `$border-widths` y `$letter-spacings`.
-**Alternativas descartadas:** escribir 256px suelto en el layout del menú lateral, que incumple la regla de no usar medidas sueltas fuera de `_variables.scss`.
-**Consecuencias:** el ancho del menú lateral usa este token en vez de un valor suelto (ver `agents_wiki/frontend/arquitectura/estructura/tema.md`).
+**Contexto:** al construir la base del sistema de diseño para la estructura del panel (issue #19, bloque 1) hizo falta el ancho del menú lateral (256px); ninguna escala existente lo cubría, porque `$widths` está pensada para tamaños de elementos, no de áreas de layout. El buscador de los listados (issue #26) necesita también un ancho máximo propio (380px).
+**Decisión:** escala nueva en `s01_utilities/_variables.scss`: `$layout-widths` (256px, 380px), con su token `--mp-sys-layout-width-N` generado con un bucle en `_system-tokens.scss`, igual que `$border-widths` y `$letter-spacings`.
+**Alternativas descartadas:** escribir 256px suelto en el layout del menú lateral o 380px en el buscador, que incumple la regla de no usar medidas sueltas fuera de `_variables.scss`.
+**Consecuencias:** el ancho del menú lateral y el ancho máximo del buscador usan estos tokens en vez de un valor suelto (ver `agents_wiki/frontend/arquitectura/estructura/tema.md`).
 
 ## [2026-12-16] Pantallas diseñadas con mockups y colores por rol
 **Contexto:** las pantallas llegan como bocetos con solo la funcionalidad, y programar el aspecto directamente en Angular sale lento y distinto en cada una.
@@ -162,3 +162,9 @@
 **Decisión:** `openapi-generator` 7.28.0 (el mismo que el backend), con el generador `typescript-angular`, genera solo los modelos en `frontend/src/app/api/generated/` con `npm run generate:api`. `prebuild`, `prestart` y `pretest` lo lanzan solo. La carpeta está en `.gitignore`.
 **Alternativas descartadas:** `openapi-typescript`, porque no es la herramienta que fija la wiki y saca todos los tipos en un fichero; subir lo generado a git, porque se puede desincronizar con el contrato; generar solo a mano, porque es fácil olvidarse.
 **Consecuencias:** compilar o probar el frontend necesita Java. Los tipos nunca se editan a mano.
+
+## [2026-12-17] `shared/ui` recibe lo que necesita de la API con un token
+**Contexto:** `mp-resource` enseña los mensajes de error, pero `errorMessages()` está en `api/`, y `shared/ui/` no puede importar de ahí.
+**Decisión:** `shared/ui` declara el `InjectionToken` `ERROR_MESSAGES` con el tipo de la función, y `app.config.ts` lo provee una vez con `errorMessages`.
+**Alternativas descartadas:** copiar la función dentro de `mp-resource`, porque habría que cambiar las dos a la vez; que la pase cada página, porque se repite en todas; llevar `mp-resource` a `shared/common`, porque es genérico.
+**Consecuencias:** un componente de `ui/` que necesite algo de la app lo pide con un token; sus tests dan uno falso.

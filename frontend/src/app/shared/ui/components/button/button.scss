@@ -1,0 +1,50 @@
+.c-button {
+  // Tokens de diseño
+  --button-primary-background-color: var(--mp-sys-color-primary-3);
+  --button-primary-background-color-hover: var(--mp-sys-color-primary-2);
+  --button-primary-color: var(--mp-sys-color-white-9);
+  --button-secondary-background-color: var(--mp-sys-color-alternative-8);
+  --button-secondary-background-color-hover: var(--mp-sys-color-alternative-7);
+  --button-secondary-color: var(--mp-sys-color-gray-1);
+  --button-disabled-background-color: var(--mp-sys-color-gray-8);
+  --button-disabled-color: var(--mp-sys-color-gray-6);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mp-sys-padding-2);
+  padding: var(--mp-sys-padding-3) var(--mp-sys-padding-5);
+  border: none;
+  border-radius: var(--mp-sys-border-radius-4);
+  background-color: var(--button-privateState-background-color);
+  color: var(--button-privateState-color);
+  font-family: var(--mp-sys-font-sans-serif);
+  font-size: var(--mp-sys-font-size-3);
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+
+  &--variant-primary {
+    --button-privateState-background-color: var(--button-primary-background-color);
+    --button-privateState-background-color-hover: var(--button-primary-background-color-hover);
+    --button-privateState-color: var(--button-primary-color);
+  }
+
+  &--variant-secondary {
+    --button-privateState-background-color: var(--button-secondary-background-color);
+    --button-privateState-background-color-hover: var(--button-secondary-background-color-hover);
+    --button-privateState-color: var(--button-secondary-color);
+  }
+
+  &:hover {
+    background-color: var(--button-privateState-background-color-hover);
+  }
+
+  // Después del hover, para que deshabilitado no cambie al pasar el ratón. Sin
+  // pointer-events: none, que impediría ver su title.
+  &:disabled {
+    background-color: var(--button-disabled-background-color);
+    color: var(--button-disabled-color);
+    cursor: not-allowed;
+  }
+}

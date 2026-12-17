@@ -7,8 +7,8 @@ body {
   color: var(--mp-sys-color-gray-1);
 }
 
-// Cormorant Infant solo en títulos de 24px o más (h1, h2, h3): nunca en
-// precios, botones ni formularios.
+// Cormorant Infant solo en títulos de 24px o más (h1, h2, h3), en los nombres de
+// grupo de una tabla y en el logo: nunca en precios, botones ni formularios.
 h1,
 h2,
 h3 {
@@ -43,9 +43,10 @@ a {
 // sombra, sin offset propio) y, separado por ese mismo hueco de 2px, el
 // contorno primary-8 de 3px (outline-offset). La sombra rellena justo ese hueco:
 // no queda nada por fuera del contorno.
+// Los input de un mat-form-field se quedan fuera: el campo ya dibuja su propio foco.
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:not(mat-form-field *):focus-visible {
   outline: var(--mp-sys-border-width-3) solid var(--mp-sys-color-primary-8);
   outline-offset: var(--mp-sys-border-width-2);
   box-shadow: 0 0 0 var(--mp-sys-border-width-2) var(--mp-sys-color-primary-3);

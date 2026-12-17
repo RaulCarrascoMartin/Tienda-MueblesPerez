@@ -31,6 +31,9 @@ propia sobre lo que pide el profesor (ver ADR).
 - Fondo de página: `white-3`.
 - Tarjetas, cabecera y tabla: fondo `white-8` (no blanco puro), con borde de 1px en
   `gray-7` y sin sombra. En la cabecera, el fondo va al 80 % y con desenfoque detrás.
+- Paneles (`mp-panel`): mismo tratamiento que las tarjetas (fondo `white-8`, borde de 1px en
+  `gray-7`, sin sombra, radio en la posición 4, 6px). El texto del pie, en `gray-4` y 14px
+  (posición 2).
 - Pie de página de la tienda: banda con fondo `primary-1` y texto `alternative-9`.
 - Campos de formulario: fondo transparente, borde de 1px en `gray-5` (no `gray-7`: el
   borde de un campo es más oscuro que el de una tarjeta).
@@ -41,9 +44,11 @@ propia sobre lo que pide el profesor (ver ADR).
 - Botón primario: fondo `primary-3` (no `primary-5`, demasiado claro para texto blanco),
   texto blanco, hover `primary-2`.
 - Botón secundario: fondo `alternative-8`, sin borde, texto `gray-1`, hover `alternative-7`.
+- Botones deshabilitados: fondo `gray-8` y texto `gray-6`, sin cambio al pasar el ratón.
 - Enlaces: `primary-3`, hover `primary-2`.
 - Menú lateral, elemento activo: fondo `primary-8`, texto `primary-1` en negrita, hover `primary-7`.
-- Hover de filas de tabla y del menú lateral: `alternative-9`.
+- Hover del menú lateral y de las filas de tabla que se pueden pulsar: `alternative-9`. Las
+  filas que no se pueden pulsar no cambian al pasar el ratón.
 - Regla general: el hover es un tono más oscuro de la misma gama; si el componente no
   tiene gama propia, usa `alternative-9`. Excepción: las categorías de la cabecera de la
   tienda marcan el hover con una línea inferior `alternative-6`, y la activa con una
@@ -59,10 +64,17 @@ propia sobre lo que pide el profesor (ver ADR).
   Los enlaces miden 40px de alto (posición 11 de `$widths`), no los 48px por defecto de
   `mat-list-item`.
 
-## Estados (pendiente)
+## Estados
 
-Para cuando se construyan los avisos de estado (de momento no existen en el código):
-siempre con icono y texto, nunca solo con color. El texto va en el tono 2 de su gama.
+Siempre con icono y texto, nunca solo con color.
+
+**De una pantalla o un listado** (`mp-state-message`): fondo neutro, el del panel donde están.
+El error lleva el icono en `danger-4`, el título en `danger-2`, el mensaje en `gray-4` y una
+línea superior en `gray-8`. Cargando, vacío y sin resultados llevan el texto en `gray-4`, con
+el spinner en `primary-3` o el icono en `gray-6`.
+
+**Avisos pequeños** (como el de un campo), para cuando se construyan: de momento no existen en
+el código. El texto va en el tono 2 de su gama.
 
 | Estado | Fondo | Borde | Texto |
 |---|---|---|---|
@@ -73,9 +85,12 @@ siempre con icono y texto, nunca solo con color. El texto va en el tono 2 de su 
 
 ## Tipografía
 
-- `Cormorant Infant` (gama `serif`): solo en títulos de 24px o más (`h1`, `h2`, `h3`) y en
-  el logo, en peso 600, mayúsculas y 24px o más. Nunca en precios, botones ni formularios.
-  `h1` en peso 500; `h2` y `h3` en peso 600. El logo de la cabecera del panel va en 24px y
+- `Cormorant Infant` (gama `serif`): solo en títulos de 24px o más (`h1`, `h2`, `h3`), en los
+  nombres de grupo de una tabla y en el logo, en peso 600, mayúsculas y 24px o más. Nunca en
+  precios, botones ni formularios. `h1` en peso 500; `h2` y `h3` en peso 600. Los nombres de
+  grupo de una tabla (`mp-table` con `groups`) van en 24px (posición 6) y peso 500: no son
+  títulos `h2` ni `h3`, sino la cabecera de un grupo dentro de la tabla. El logo de la
+  cabecera del panel va en 24px y
   con separación entre letras en la posición 2 (0.16em).
 - `Mulish` (gama `sans-serif`): el resto del texto y de la interfaz (cuerpo, botones,
   formularios).
@@ -92,7 +107,8 @@ siempre con icono y texto, nunca solo con color. El texto va en el tono 2 de su 
   la posición 4 (6px) en botones, campos, tarjetas, el menú desplegable y los elementos del
   menú lateral. La posición 3 (4px) está en `corner-extra-small` de Material, sin ningún
   componente que la use todavía.
-- `$layout-widths`, con la posición 1: `256px`, el ancho del menú lateral del panel. Es
+- `$layout-widths`, de la posición 1 a la 2: `256px, 380px`. La posición 1 (256px) es el ancho
+  del menú lateral del panel; la 2 (380px), el ancho máximo del buscador de los listados. Es
   una ampliación propia (ver ADR).
 - `$border-widths`, de la posición 1 a la 3: `1px, 2px, 3px`. La posición 1 (1px) en los
   bordes de tarjetas, campos y tabla; la 2 (2px) en el anillo y el hueco del foco de
@@ -106,6 +122,9 @@ siempre con icono y texto, nunca solo con color. El texto va en el tono 2 de su 
 En `a`, `button` e `input`, al enfocar con teclado (`:focus-visible`), de dentro hacia
 fuera: un anillo de 2px en `primary-3` pegado al elemento, y un contorno de 3px en `primary-8`
 separado del elemento por ese mismo hueco de 2px.
+
+Excepción: los `input` dentro de un `mat-form-field` no llevan este anillo, porque el campo ya
+marca su foco con el borde de 2px en `primary-3`.
 
 ## Etiqueta pequeña en mayúsculas
 
@@ -126,8 +145,6 @@ Reglas ya decididas, sin aplicar todavía porque no existe el componente que las
 No se crean clases por adelantado para ellas: se documentan aquí y se aplican cuando el
 componente exista.
 
-- Paneles: mismo tratamiento que las tarjetas (fondo `white-8`, borde de 1px en `gray-7`,
-  sin sombra, radio en la posición 4, 6px), para cuando exista un componente panel.
 - Diálogos: radio en la posición 4 (6px), para el marco `c-dialog` que describe `diseno.md`.
 - Cursiva de Cormorant en peso 500, solo en una palabra destacada por título.
 - `font-feature-settings: 'lnum'` en las cifras que son números de pasos.

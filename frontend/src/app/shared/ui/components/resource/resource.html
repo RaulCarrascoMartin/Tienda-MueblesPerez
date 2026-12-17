@@ -1,0 +1,21 @@
+@switch (state()) {
+  @case ('loading') {
+    <mp-state-message variant="loading" [messages]="[loadingMessage()]" />
+  }
+  @case ('error') {
+    <mp-state-message variant="error" [heading]="errorHeading()" [messages]="messages()">
+      <button
+        button
+        type="button"
+        variant="secondary"
+        data-testid="retry-button"
+        (click)="reload()"
+      >
+        Reintentar
+      </button>
+    </mp-state-message>
+  }
+  @case ('content') {
+    <ng-container [ngTemplateOutlet]="content()" />
+  }
+}

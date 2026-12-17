@@ -1,32 +1,102 @@
+@use '@angular/material' as mat;
+
 .c-table {
-  --table-row-color-hover: var(--mp-sys-color-alternative-9);
-  --table-row-color-selected: var(--mp-sys-color-primary-8);
-  --table-border-color: var(--mp-sys-color-gray-7);
   --table-header-background-color: var(--mp-sys-color-alternative-9);
+  --table-row-border-color: var(--mp-sys-color-gray-8);
+  --table-section-border-color: var(--mp-sys-color-gray-7);
+  --table-cell-color: var(--mp-sys-color-gray-1);
+  --table-cell-color-code: var(--mp-sys-color-gray-4);
+  --table-group-name-color: var(--mp-sys-color-gray-1);
+  --table-group-count-color: var(--mp-sys-color-gray-4);
 
   width: 100%;
-  border: var(--mp-sys-border-width-1) solid var(--table-border-color);
+
+  // Sin altura fija: la da el relleno de las celdas.
+  @include mat.table-overrides(
+    (
+      header-container-height: auto,
+      row-item-container-height: auto,
+      row-item-label-text-size: var(--mp-sys-font-size-3),
+      row-item-label-text-line-height: 1.5,
+    )
+  );
 
   tr[mat-header-row] {
     background-color: var(--table-header-background-color);
   }
 
-  th[mat-header-cell] {
+  // Oculto a la vista, pero lo leen los lectores de pantalla.
+  &__caption {
+    position: absolute;
+    width: var(--mp-sys-width-1);
+    height: var(--mp-sys-width-1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__header-cell {
+    padding: var(--mp-sys-padding-2) var(--mp-sys-padding-6);
+    border-bottom-color: var(--table-section-border-color);
     text-transform: uppercase;
   }
 
   &__row {
-    --table-row-privateState-background: transparent;
+    --table-row-privateState-border-color: var(--table-row-border-color);
 
-    cursor: pointer;
-    background-color: var(--table-row-privateState-background);
+    // La última fila de un grupo, justo antes del siguiente.
+    &:has(+ .c-table__group) {
+      --table-row-privateState-border-color: var(--table-section-border-color);
+    }
+  }
 
-    &:hover {
-      --table-row-privateState-background: var(--table-row-color-hover);
+  &__cell {
+    --table-cell-privateState-color: var(--table-cell-color);
+    --table-cell-privateState-font-weight: 400;
+    --table-cell-privateState-width: auto;
+
+    width: var(--table-cell-privateState-width);
+    padding: var(--mp-sys-padding-2) var(--mp-sys-padding-6);
+    border-bottom-color: var(--table-row-privateState-border-color);
+    font-weight: var(--table-cell-privateState-font-weight);
+    color: var(--table-cell-privateState-color);
+
+    // El ancho mínimo posible: la columna se queda en lo que ocupa su cabecera.
+    &--variant-code {
+      --table-cell-privateState-color: var(--table-cell-color-code);
+      --table-cell-privateState-width: var(--mp-sys-width-1);
     }
 
-    &--selected {
-      --table-row-privateState-background: var(--table-row-color-selected);
+    &--variant-name {
+      --table-cell-privateState-font-weight: 600;
     }
+  }
+
+  &__group-cell {
+    padding: var(--mp-sys-padding-4) var(--mp-sys-padding-6) var(--mp-sys-padding-2);
+    border-bottom: var(--mp-sys-border-width-1) solid var(--table-row-border-color);
+    text-align: start;
+  }
+
+  &__group-content {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--mp-sys-padding-4);
+  }
+
+  &__group-name {
+    font-family: var(--mp-sys-font-serif);
+    font-size: var(--mp-sys-font-size-6);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--table-group-name-color);
+  }
+
+  &__group-count {
+    font-size: var(--mp-sys-font-size-2);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--table-group-count-color);
   }
 }

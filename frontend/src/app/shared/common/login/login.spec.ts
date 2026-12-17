@@ -5,15 +5,15 @@ import { Login } from './login';
 import { Session } from '../../../core/auth/session';
 
 @Component({ template: '' })
-class TerritoryStub {}
+class ProvinceListStub {}
 
 describe('Login', () => {
-  it('submits the form, logs in and navigates to the territory page', async () => {
+  it('submits the form, logs in and navigates to the provinces page', async () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([
-          { path: '', pathMatch: 'full', redirectTo: 'territorio' },
-          { path: 'territorio', component: TerritoryStub },
+          { path: '', pathMatch: 'full', redirectTo: 'provincias' },
+          { path: 'provincias', component: ProvinceListStub },
         ]),
       ],
     });
@@ -33,6 +33,6 @@ describe('Login', () => {
     await fixture.whenStable();
 
     expect(TestBed.inject(Session).username()).toBe('ana@example.com');
-    expect(TestBed.inject(Router).url).toBe('/territorio');
+    expect(TestBed.inject(Router).url).toBe('/provincias');
   });
 });

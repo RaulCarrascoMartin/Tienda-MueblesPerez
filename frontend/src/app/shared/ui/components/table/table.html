@@ -1,19 +1,56 @@
-<mat-card class="c-table">
-  <table mat-table [dataSource]="data()">
-    @for (column of columns(); track column.field()) {
-      <ng-container [matColumnDef]="column.field()">
-        <th mat-header-cell *matHeaderCellDef>{{ column.header() }}</th>
-        <td mat-cell *matCellDef="let row">{{ cellValue(row, column.field()) }}</td>
-      </ng-container>
-    }
+<table mat-table class="c-table" [dataSource]="entries()">
+  @if (caption()) {
+    <caption class="c-table__caption">
+      {{
+        caption()
+      }}
+    </caption>
+  }
+  <!-- El th de cada grupo (scope="colgroup") necesita un grupo de columnas al que referirse. -->
+  <colgroup [attr.span]="columns().length"></colgroup>
 
-    <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
-    <tr
-      mat-row
-      *matRowDef="let row; columns: displayedColumns()"
-      class="c-table__row"
-      [class.c-table__row--selected]="isSelected(row)"
-      (click)="selectedRow.emit(row)"
-    ></tr>
-  </table>
-</mat-card>
+  @for (column of columns(); track column.field()) {
+    <ng-container [matColumnDef]="column.field()">
+      <th mat-header-cell *matHeaderCellDef class="c-table__header-cell">
+        {{ column.header() }}
+      </th>
+      <td
+        mat-cell
+        *matCellDef="let entry"
+        class="c-table__cell"
+        [class.c-table__cell--variant-code]="column.variant() === 'code'"
+        [class.c-table__cell--variant-name]="column.variant() === 'name'"
+      >
+        {{ cellValue(entry.row, column.field()) }}
+      </td>
+    </ng-container>
+  }
+
+  <ng-container [matColumnDef]="groupColumns[0]">
+    <th
+      *matCellDef="let entry"
+      class="c-table__group-cell"
+      scope="colgroup"
+      [attr.colspan]="columns().length"
+    >
+      <div class="c-table__group-content">
+        <span class="c-table__group-name">{{ entry.group.name }}</span>
+        <span class="c-table__group-count">{{ entry.group.count }}</span>
+      </div>
+    </th>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+  <tr
+    mat-row
+    *matRowDef="let entry; columns: groupColumns; when: isGroup"
+    class="c-table__group"
+    data-testid="table-group"
+  ></tr>
+  <tr
+    mat-row
+    *matRowDef="let entry; columns: displayedColumns()"
+    class="c-table__row"
+    data-testid="table-row"
+  ></tr>
+</table>

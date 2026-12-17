@@ -1,0 +1,14 @@
+<mat-form-field class="c-search-field" appearance="outline" subscriptSizing="dynamic">
+  <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+  <input
+    #field
+    matInput
+    type="search"
+    autocomplete="off"
+    data-testid="search-field"
+    [attr.aria-label]="ariaLabel()"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    (input)="value.set(field.value)"
+  />
+</mat-form-field>

@@ -1,0 +1,9 @@
+<div class="c-panel">
+  @if (top()) {
+    <div class="c-panel__top"><ng-content select="mp-panel-top" /></div>
+  }
+  <div class="c-panel__content"><ng-content /></div>
+  @if (footer()) {
+    <div class="c-panel__footer"><ng-content select="mp-panel-footer" /></div>
+  }
+</div>

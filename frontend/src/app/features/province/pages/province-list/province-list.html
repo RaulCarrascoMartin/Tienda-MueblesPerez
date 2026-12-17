@@ -1,0 +1,76 @@
+<mp-page-header heading="Provincias">
+  <div class="l-flex l-flex--wrap">
+    <button
+      button
+      type="button"
+      disabled
+      title="Se activará cuando exista la pantalla para crear una provincia."
+      data-testid="new-province-button"
+    >
+      <mat-icon aria-hidden="true">add</mat-icon>
+      Nueva provincia
+    </button>
+    <button
+      button
+      type="button"
+      variant="secondary"
+      disabled
+      title="Se activará cuando exista la pantalla de comunidades autónomas."
+      data-testid="autonomous-communities-button"
+    >
+      <mat-icon aria-hidden="true">map</mat-icon>
+      Comunidades autónomas
+    </button>
+  </div>
+</mp-page-header>
+
+<mp-panel>
+  <mp-panel-top>
+    <mp-search-field
+      ariaLabel="Buscar provincia o código"
+      placeholder="Buscar provincia o código…"
+      [(value)]="search"
+    />
+  </mp-panel-top>
+
+  <mp-resource
+    [resource]="[provinces, communities]"
+    loadingMessage="Cargando provincias…"
+    errorHeading="No se han podido cargar las provincias"
+  >
+    <ng-template>
+      @if (groups().length > 0) {
+        <mp-table [groups]="groups()" caption="Provincias agrupadas por comunidad autónoma">
+          <mp-column header="Código" field="code" variant="code" />
+          <mp-column header="Provincia" field="name" variant="name" />
+        </mp-table>
+      } @else if (hasProvinces()) {
+        <mp-state-message variant="empty" icon="search_off" testId="state-no-results">
+          No hay provincias que coincidan con «<strong>{{ search().trim() }}</strong
+          >».
+          <button
+            button
+            type="button"
+            variant="secondary"
+            data-testid="clear-search-button"
+            (click)="clearSearch()"
+          >
+            Borrar búsqueda
+          </button>
+        </mp-state-message>
+      } @else {
+        <mp-state-message
+          variant="empty"
+          icon="location_off"
+          [messages]="['Todavía no hay provincias registradas.']"
+        />
+      }
+    </ng-template>
+  </mp-resource>
+
+  @if (groups().length > 0) {
+    <mp-panel-footer>
+      <span aria-live="polite" data-testid="province-count">{{ count() }}</span>
+    </mp-panel-footer>
+  }
+</mp-panel>

@@ -1,0 +1,67 @@
+.c-state-message {
+  // Tokens de diseño
+  --state-message-icon-color: var(--mp-sys-color-gray-6);
+  --state-message-icon-color-error: var(--mp-sys-color-danger-4);
+  --state-message-icon-size: var(--mp-sys-width-11);
+  --state-message-spinner-size: var(--mp-sys-width-8);
+  --state-message-heading-color: var(--mp-sys-color-gray-1);
+  --state-message-heading-color-error: var(--mp-sys-color-danger-2);
+  --state-message-message-color: var(--mp-sys-color-gray-4);
+  --state-message-message-font-size: var(--mp-sys-font-size-3);
+  --state-message-message-font-size-error: var(--mp-sys-font-size-2);
+  --state-message-border-color-error: var(--mp-sys-color-gray-8);
+
+  // Estado privado
+  --state-message-privateState-icon-color: var(--state-message-icon-color);
+  --state-message-privateState-heading-color: var(--state-message-heading-color);
+  --state-message-privateState-message-font-size: var(--state-message-message-font-size);
+  --state-message-privateState-border-color: transparent;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mp-sys-padding-3);
+  padding: var(--mp-sys-padding-10) var(--mp-sys-padding-6);
+  border-top: var(--mp-sys-border-width-1) solid var(--state-message-privateState-border-color);
+  text-align: center;
+
+  &--variant-error {
+    --state-message-privateState-icon-color: var(--state-message-icon-color-error);
+    --state-message-privateState-heading-color: var(--state-message-heading-color-error);
+    --state-message-privateState-message-font-size: var(--state-message-message-font-size-error);
+    --state-message-privateState-border-color: var(--state-message-border-color-error);
+  }
+
+  &__icon {
+    width: var(--state-message-icon-size);
+    height: var(--state-message-icon-size);
+    font-size: var(--state-message-icon-size);
+    line-height: 1;
+    color: var(--state-message-privateState-icon-color);
+  }
+
+  // Con !important porque Material escribe el tamaño en el propio elemento y solo admite
+  // números sueltos (diameter). El trazo es el 10 % del tamaño y se ajusta solo.
+  &__spinner {
+    width: var(--state-message-spinner-size) !important;
+    height: var(--state-message-spinner-size) !important;
+  }
+
+  &__heading {
+    margin: var(--mp-sys-margin-0);
+    font-size: var(--mp-sys-font-size-3);
+    font-weight: 700;
+    color: var(--state-message-privateState-heading-color);
+  }
+
+  &__message {
+    margin: var(--mp-sys-margin-0);
+    font-size: var(--state-message-privateState-message-font-size);
+    color: var(--state-message-message-color);
+
+    // El hueco del mensaje con formato, cuando no se usa.
+    &:empty {
+      display: none;
+    }
+  }
+}

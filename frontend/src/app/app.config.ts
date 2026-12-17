@@ -8,7 +8,9 @@ import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
+import { errorMessages } from './api/api';
 import { routes } from './app.routes';
+import { ERROR_MESSAGES } from './shared/ui/components/resource/error-messages';
 
 registerLocaleData(localeEs);
 
@@ -20,5 +22,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     { provide: LOCALE_ID, useValue: 'es-ES' },
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'EUR' },
+    { provide: ERROR_MESSAGES, useValue: errorMessages },
   ],
 };
