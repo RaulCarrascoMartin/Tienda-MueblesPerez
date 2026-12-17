@@ -24,7 +24,7 @@ Es la ruta de un plan, la carpeta de un proyecto, su nombre o solo su slug. Si e
 
 ## Outline
 1. Comprobar dónde se trabaja.
-2. Elegir el plan.
+2. Elegir el plan y ofrecer ver su progreso con `/do-agent-progress`.
 3. Leerlo y resolver las dudas.
 4. Aplicar cada fase con `/do-programar`.
 5. Comprobar todo el plan con `/do-comprobar-peticion-usuario`.
@@ -62,6 +62,8 @@ node .claude/skills/do-planificar/scripts/plans.mjs leaves [carpeta]
 
 - **Con argumento:** es el plan que se aplica, sin preguntar si es ese. De una carpeta, un nombre o un slug, coge su hoja. Si hay varias carpetas o varias hojas, pregunta cuál con `AskUserQuestion`. Si no existe, dilo y pide la ruta.
 - **Sin argumento:** el último plan es la primera línea. Pregunta con `AskUserQuestion` si es ese, con su ruta, su título y su descripción en dos líneas. Las opciones son «Sí, aplicar este plan (Recomendado)» y «No, es otro plan». Si su proyecto tiene varias hojas, ofrece cada una como opción. Con «No», pide la ruta y no vuelvas a preguntar. Si no hay ningún plan, dilo y pide la ruta.
+
+Con el plan elegido, pregunta con `AskUserQuestion` si quiere ver su progreso en otra ventana mientras se aplica: «Sí, abrir el progreso (Recomendado)» o «No». Con «Sí», lanza `/do-agent-progress <plan.md>`; si no se abre, cuéntalo en una línea. Con «No» o tras abrirlo, sigue en el paso 3.
 
 ### 3. Leerlo
 1. Mira el estado de las tareas: `node .claude/skills/do-planificar/scripts/plans.mjs tasks <plan.md>`. **Si hay alguna en `❌`, para**: di cuáles son (fichero y texto), que para seguir hay que arreglar lo que falla y volver a dejarlas como `- [ ]`, y que **no se cierre el issue todavía**, como en el punto 2 del paso 6. Las que están en `✅` no se repiten.

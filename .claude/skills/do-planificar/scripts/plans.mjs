@@ -14,7 +14,7 @@ const PROJECT = new RegExp(`^${PROJECT_NAME}$`);
 const PART = /^(.+)-\d{3}\.md$/;
 const ISSUE_BRANCH = /^[a-z0-9]+(?:-[a-z0-9]+)*-(\d+)$/;
 const URL_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]+:/;
-const TASK = /^\s*[-*]\s+\[(\s*|x|X|✅|❌)\]\s+(.*)$/u;
+export const TASK = /^\s*[-*]\s+\[(\s*|x|X|✅|❌)\]\s+(.*)$/u;
 
 const STATE_LABELS = { pending: 'pendiente', done: 'hecha', failed: 'fallida' };
 
@@ -75,7 +75,7 @@ function unquote(value) {
 }
 
 /** Description, sources and title of a plan. */
-function readPlan(file) {
+export function readPlan(file) {
   const lines = readLines(file);
   const plan = { description: '', sources: [], title: path.basename(file, '.md') };
   let bodyStart = 0;
@@ -117,12 +117,12 @@ function markdownFiles(folder) {
 }
 
 /** A part is named after a plan of its own folder: tareas-001.md next to tareas.md. */
-function isPart(file) {
+export function isPart(file) {
   const match = PART.exec(path.basename(file));
   return Boolean(match) && fs.existsSync(path.join(path.dirname(file), `${match[1]}.md`));
 }
 
-function partsOf(file) {
+export function partsOf(file) {
   const base = path.basename(file, '.md');
   return markdownFiles(path.dirname(file)).filter(
     (candidate) => PART.exec(path.basename(candidate))?.[1] === base,
