@@ -14,6 +14,8 @@ Tienda de muebles online con una tienda pública y un panel para trabajadores; p
 - Git (títulos de issues, mensajes de commit, ramas y slugs), la interfaz web y los PDF van en español.
 - Los importes son `BigDecimal` en Java y `DECIMAL(12,2)` en MariaDB; nunca `double`.
 - API first: escribe `openapi.yaml` antes que el código.
+- El contrato de la API (`openapi.yaml`) se diseña y se revisa con `/do-contrato-api`.
+- Los tests `unit` y `arch` del backend se escriben con `/do-tests`.
 - Los mensajes de las integraciones externas mantienen los nombres de campo de su contrato.
 - Se planifica con `/do-planificar`, que guarda los planes en `agents_plans/`, y se aplican con `/do-planificar-aplicar`.
 - Se programa con `/do-programar` y lo hecho se compara con la petición con `/do-comprobar-peticion-usuario`.

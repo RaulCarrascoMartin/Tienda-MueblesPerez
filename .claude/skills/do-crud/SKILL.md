@@ -1,12 +1,12 @@
 ---
 name: do-crud
-description: Ayuda a hacer el CRUD de una entidad de Muebles Pérez. Entrevista al usuario con preguntas sobre lo que cambia de un CRUD a otro (campos, relaciones, borrado, acceso, reglas), acuerda una ficha y lanza /do-programar por fases (backend y frontend) y /do-comprobar-peticion-usuario al final. Usar con /do-crud cuando el usuario quiera crear o ampliar el CRUD de una entidad.
+description: Ayuda a hacer el CRUD de una entidad de Muebles Pérez. Entrevista al usuario con preguntas sobre lo que cambia de un CRUD a otro (campos, relaciones, borrado, acceso, reglas), acuerda una ficha, diseña el contrato de la API con /do-contrato-api, lanza /do-programar por fases (backend y frontend) y al final revisa el contrato y lanza /do-comprobar-peticion-usuario. Usar con /do-crud cuando el usuario quiera crear o ampliar el CRUD de una entidad.
 argument-hint: "entidad o CRUD que se quiere hacer"
 ---
 
 # do-crud
 
-Ayudas al usuario a hacer el CRUD de una entidad. No generas código con una plantilla: lo que se repite entre CRUDs (el orden de trabajo y las capas) lo cubre la wiki, y lo que cambia (campos, relaciones, borrado, acceso, reglas) se lo preguntas al usuario. Con las respuestas escribes una **ficha** y se la pasas a `/do-programar`, que programa y revisa. Tú no programas.
+Ayudas al usuario a hacer el CRUD de una entidad. No generas código con una plantilla: lo que se repite entre CRUDs (el orden de trabajo y las capas) lo cubre la wiki, y lo que cambia (campos, relaciones, borrado, acceso, reglas) se lo preguntas al usuario. Con las respuestas escribes una **ficha**: `/do-contrato-api` saca de ella el contrato de la API y `/do-programar` programa y revisa. Tú no programas.
 
 ## Índice
 | Fichero | Cuándo cargarlo |
@@ -26,15 +26,18 @@ Es la entidad o el CRUD que se quiere hacer. Si está vacío, pregunta cuál.
 2. Investigar.
 3. Entrevistar.
 4. Acordar la ficha.
-5. Aplicar cada fase con `/do-programar`.
-6. Comprobar con `/do-comprobar-peticion-usuario`.
-7. Cerrar.
+5. Diseñar el contrato con `/do-contrato-api`.
+6. Aplicar cada fase con `/do-programar`.
+7. Revisar el contrato con `/do-contrato-api revisar`.
+8. Comprobar con `/do-comprobar-peticion-usuario`.
+9. Cerrar.
 
-**STOP conditions:** no estás en el worktree de un issue, la entidad no es un CRUD (ver `references/entrevista.md`) y el usuario no quiere hacer solo su parte CRUD, o una fase no se puede terminar.
+**STOP conditions:** no estás en el worktree de un issue, la entidad no es un CRUD (ver `references/entrevista.md`) y el usuario no quiere hacer solo su parte CRUD, el usuario no aprueba el contrato, o una fase no se puede terminar.
 
 ## Normas
-- **MUST** lanzar `/do-programar` y `/do-comprobar-peticion-usuario` en esta conversación, nunca dentro de un subagente: preguntan al usuario y lanzan sus propios subagentes.
+- **MUST** lanzar `/do-contrato-api`, `/do-programar` y `/do-comprobar-peticion-usuario` en esta conversación, nunca dentro de un subagente: preguntan al usuario y lanzan sus propios subagentes.
 - **MUST** lanzar `/do-programar` una vez por fase, no por tarea.
+- **MUST NOT** escribir `openapi.yaml` ni pedírselo a `/do-programar`: solo lo escribe `/do-contrato-api`, con la aprobación del usuario.
 - **MUST NOT** copiar reglas de la wiki en la ficha ni en la petición: manda leer el documento. Una regla copiada acaba contradiciendo a la wiki.
 - **MUST NOT** suponer nada de la ficha: lo que el usuario no ha dicho y no se puede comprobar leyendo es una pregunta, aunque lo tengas claro.
 - **MUST NOT** ejecutar git que cambie el repositorio. Los commits los hace `/do-git-flow commit`.
@@ -85,15 +88,20 @@ Escribe la ficha en el chat (no en un fichero) y pregunta en texto: «¿Confirma
 
 Si el usuario cambia algo, actualiza la ficha y vuelve a preguntar.
 
-### 5. Aplicar cada fase
+### 5. Diseñar el contrato
+Lanza `/do-contrato-api` con la ficha confirmada, literal, como entrada. No repitas lo que la ficha ya contesta. El usuario aprueba la tabla de endpoints y la skill escribe `openapi.yaml`.
+- Si al ver la tabla cambia algo de la ficha, actualízala y enséñala: las fases trabajan con la última.
+- Es normal que el código existente no compile todavía con el contrato nuevo: lo arregla la fase 1.
+
+### 6. Aplicar cada fase
 Las fases se aplican seguidas, sin preguntar entre una y otra. Cada una deja todo funcionando y solo depende de las anteriores. Sin frontend, solo hay la fase 1.
 
 | Fase | Qué incluye | Se da por buena cuando |
 |---|---|---|
-| 1 · Backend | `openapi.yaml`, la migración y los datos de prueba (solo si la ficha dice que hace falta una migración nueva), las capas del módulo, y los tests `unit` y `arch`, más los `api` si existe la infraestructura de tests | Compila y pasa `./mvnw package`, y los tests `api`, si los hay, pasan como diga `agents_wiki/general/despliegue/desarrollo.md` |
+| 1 · Backend | A partir del contrato aprobado, que ya está escrito: la migración y los datos de prueba (solo si la ficha dice que hace falta una migración nueva), las capas del módulo, y los tests `unit` y `arch`, más los `api` si existe la infraestructura de tests | Compila y pasa `./mvnw package`, y los tests `api`, si los hay, pasan como diga `agents_wiki/general/despliegue/desarrollo.md` |
 | 2 · Frontend | Servicio de `api/`, páginas, rutas, opción de menú, y los tests unitarios, más los `e2e` si existe la infraestructura de tests | `npm run build` y `npm test -- --watch=false` pasan, y los `e2e`, si los hay, como diga `desarrollo.md` |
 
-**Tests `api` y `e2e`:** comprueba si existe la carpeta `tests/` con `playwright.config.ts`. Si no existe, no los crees: esos tests quedan fuera de la fase, díselo al usuario en el paso 7 y anótalo como pendiente. No es un fallo de la fase.
+**Tests `api` y `e2e`:** comprueba si existe la carpeta `tests/` con `playwright.config.ts`. Si no existe, no los crees: esos tests quedan fuera de la fase, díselo al usuario en el paso 9 y anótalo como pendiente. No es un fallo de la fase.
 
 Por cada fase lanza `/do-programar` con esta petición:
 
@@ -105,6 +113,9 @@ Hacer la <fase n · nombre> del CRUD de <Entidad>. Antes de escribir nada, lee `
 
 ## Qué hay que hacer
 <lo que incluye la fase, según la tabla>
+
+## Contrato
+El contrato de `backend/src/main/resources/openapi.yaml` ya está aprobado: cúmplelo y no lo cambies. Si algo no se puede hacer sin cambiarlo, para y dilo.
 
 ## Modelo a seguir
 <el CRUD elegido, sus ficheros y en qué se distingue de este, o «ninguno»>
@@ -123,14 +134,18 @@ Documentos que cada fase debe leer, además de los que `AGENTS.md` pide para lo 
 Después de cada fase:
 1. **No cierres todavía.** Cuando `/do-programar` termine, no ofrezcas su `/do-comprobar-peticion-usuario` ni su `/do-revisar-wiki`: eso va al final, una sola vez. Guarda las excepciones que haya aceptado el usuario.
 2. **Comprueba** que se cumple la columna «Se da por buena cuando» de la tabla.
-3. **Si algo falla** y `/do-programar` no lo resuelve, para: no sigas con la fase siguiente. Cuenta al usuario qué falla y ve al paso 7.
+3. **Si hay que cambiar el contrato**, vuelve a lanzar `/do-contrato-api` con el cambio y, cuando el usuario lo apruebe, repite la fase.
+4. **Si algo falla** y `/do-programar` no lo resuelve, para: no sigas con la fase siguiente. Cuenta al usuario qué falla y ve al paso 9.
 
-### 6. Comprobar
-Con todas las fases hechas, lanza `/do-comprobar-peticion-usuario` una sola vez, con la ficha confirmada, literal, como petición.
+### 7. Revisar el contrato
+Con todas las fases hechas, lanza `/do-contrato-api revisar`, que mira los endpoints de este issue. Si hay algo mal y el usuario acepta arreglarlo, hazlo antes de seguir, para que el paso 8 compruebe también lo corregido. Igual que en las fases, no ofrezcas aquí lo que `/do-programar` ofrece al cerrar.
 
-### 7. Cerrar
+### 8. Comprobar
+Después lanza `/do-comprobar-peticion-usuario` una sola vez, con la ficha confirmada, literal, como petición.
+
+### 9. Cerrar
 1. Di lo primero si algo ha quedado sin hacer o ha fallado.
-2. Resume qué se ha hecho en cada fase, qué documentos han cambiado, qué se ha hecho distinto de la ficha y por qué, y qué tests han quedado fuera por no existir su infraestructura.
+2. Resume qué contrato se aprobó, qué se ha hecho en cada fase, qué encontró la revisión del contrato, qué documentos han cambiado, qué se ha hecho distinto de la ficha y por qué, y qué tests han quedado fuera por no existir su infraestructura.
 3. Recuerda que el commit se hace con `/do-git-flow commit`.
 4. Solo si hay excepciones, ofrece `/do-revisar-wiki` con la petición y la lista de excepciones.
 5. Si en la entrevista salió algo que se repetirá en otros CRUDs y la wiki no lo recoge, dilo: es candidato a regla de la wiki.

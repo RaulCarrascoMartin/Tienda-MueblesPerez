@@ -13,6 +13,8 @@ Diseñas con el usuario cómo se ve una pantalla. Las fotos dicen **qué** tiene
 |---|---|
 | `examples/panel.html` | En el paso 3, si la pantalla es del panel: la estética aprobada |
 | `examples/tienda.html` | En el paso 3, si la pantalla es de la tienda: la estética aprobada |
+| `examples/codigo-descuento-nuevo/` | En el paso 3, si la pantalla es del panel: una pantalla ya diseñada (html, fotos y md) |
+| `examples/catalogo-categoria/` | En el paso 3, si la pantalla es de la tienda: una pantalla ya diseñada (html, fotos y md) |
 | `references/formato_md.md` | En el paso 6: el formato del md que se entrega |
 | `scripts/capture.mjs` | En los pasos 4 a 6, para sacar las fotos |
 
@@ -61,7 +63,7 @@ Lee:
 - `tema.md`, `diseno.md` y `styles.md`, de `agents_wiki/frontend/arquitectura/estructura/`.
 - `frontend/src/styles/s01_utilities/_variables.scss` (los valores) y `frontend/src/styles/s03_base/_system-tokens.scss` (cómo se numeran los tokens: unas escalas empiezan en 0 y otras en 1).
 - El ejemplo de `examples/` que toque.
-- Los md de `docs/output/` de la misma parte (tienda o panel), para que las pantallas se parezcan entre sí.
+- La pantalla ya diseñada de la misma parte (`examples/codigo-descuento-nuevo/` para el panel, `examples/catalogo-categoria/` para la tienda): su md, su html y sus fotos, para que las pantallas se parezcan entre sí. No mires `docs/output/`: ahí solo está lo que se acaba de entregar y se borra al pasarlo a Angular.
 
 La tienda y el panel comparten colores, fuentes y medidas, pero no distribución: la tienda da el protagonismo a las fotos de los muebles y el panel, a los datos.
 
