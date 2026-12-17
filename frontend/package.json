@@ -10,7 +10,7 @@
     "watch": "ng build --watch --configuration development",
     "pretest": "npm run generate:api",
     "test": "ng test",
-    "generate:api": "openapi-generator-cli generate -i ../backend/src/main/resources/openapi.yaml -g typescript-angular -o src/app/api/generated --global-property models,supportingFiles=models.ts --additional-properties=fileNaming=kebab-case"
+    "generate:api": "node -e \"require('fs').rmSync('src/app/api/generated',{recursive:true,force:true})\" && openapi-generator-cli generate -i ../backend/src/main/resources/openapi.yaml -g typescript-angular -o src/app/api/generated --global-property models,supportingFiles=models.ts --additional-properties=fileNaming=kebab-case && node -e \"require('fs').rmSync('src/app/api/generated/.openapi-generator',{recursive:true,force:true})\""
   },
   "private": true,
   "packageManager": "npm@11.20.0",

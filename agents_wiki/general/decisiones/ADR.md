@@ -144,3 +144,9 @@
 **Decisión:** el aspecto se decide antes de programar, con `/do-mockup`. El diseño aprobado va en `docs/output/<pantalla>/`, y su md manda sobre el HTML y las fotos. Los colores con rol se nombran por él (`primary-8`), nunca por su gama (`sage-8`).
 **Alternativas descartadas:** pasar el HTML del mockup tal cual a Angular, porque no usa los componentes del proyecto; nombrar los colores por su gama, porque cambiar el color principal obligaría a tocar los componentes.
 **Consecuencias:** un paso más antes de programar cada pantalla; `docs/references/` y `docs/output/inProcess/` son de trabajo y su contenido no se sube.
+
+## [2026-12-17] Los modelos de Angular se generan al compilar y no se suben
+**Contexto:** la wiki decía que los tipos de Angular se generan desde `openapi.yaml`, pero no había generador y los tipos se escribían a mano.
+**Decisión:** `openapi-generator` 7.28.0 (el mismo que el backend), con el generador `typescript-angular`, genera solo los modelos en `frontend/src/app/api/generated/` con `npm run generate:api`. `prebuild`, `prestart` y `pretest` lo lanzan solo. La carpeta está en `.gitignore`.
+**Alternativas descartadas:** `openapi-typescript`, porque no es la herramienta que fija la wiki y saca todos los tipos en un fichero; subir lo generado a git, porque se puede desincronizar con el contrato; generar solo a mano, porque es fácil olvidarse.
+**Consecuencias:** compilar o probar el frontend necesita Java. Los tipos nunca se editan a mano.

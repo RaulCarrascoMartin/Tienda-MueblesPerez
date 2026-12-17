@@ -3,9 +3,9 @@
 Tienda de muebles online con una tienda pública y un panel para trabajadores; proyecto final de DAW.
 
 ## Órdenes
-- Frontend, desde `frontend/`: `npm ci` (instala las dependencias), `npm run build` (compila) y `npm test -- --watch=false` (pruebas unitarias, una sola vez).
+- Frontend, desde `frontend/`: `npm ci` (instala las dependencias), `npm run build` (compila) y `npm test -- --watch=false` (pruebas unitarias, una sola vez). `npm run generate:api` genera los modelos de la API; `build`, `start` y `test` lo lanzan solos.
 - Backend, desde `backend/`: `./mvnw compile` (compila y genera el código de la API), `./mvnw package` (compila y pasa los tests `unit` y `arch`, sin Docker) y `./mvnw test` (solo los tests). Requiere Java 25.
-- El código generado de la API no se edita: cambia `openapi.yaml` y ejecuta `mvn compile`.
+- El código generado de la API no se edita: cambia `openapi.yaml` y ejecuta `mvn compile`; en el frontend se regenera con `npm run generate:api`.
 
 ## Convenciones
 - Los ficheros markdown y las skills se escriben en español.

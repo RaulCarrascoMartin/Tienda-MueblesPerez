@@ -17,6 +17,9 @@ api/
 
 - `api.ts` tiene la URL base `API_BASE_URL`, la función `apiUrl()` que monta las URL y `errorMessages()`, que extrae los mensajes de una respuesta de error.
 - **Se genera** desde `openapi.yaml` solo `generated/`: los modelos, es decir, los tipos de los DTO, en kebab-case (`province-update.ts`), con un índice `generated/model/models.ts` que los reexporta todos; se importa desde ahí (`./generated/model/models`). No se edita a mano; si cambia la API, se cambia `openapi.yaml` y se vuelve a generar.
+  - Lo genera `npm run generate:api` con `openapi-generator` 7.28.0 (generador `typescript-angular`), con los nombres del contrato (`Province`, `ProvinceUpdate`). Antes vacía la carpeta, para que no queden modelos que ya no están en el contrato, y después borra `.openapi-generator/`.
+  - `build`, `start` y `test` lo regeneran solos antes de empezar (`prebuild`, `prestart` y `pretest`).
+  - `generated/` está en `.gitignore`: no se sube a git.
 - **Se escriben a mano** los servicios `<controller>-api.ts`, uno por carpeta de controller con su `.spec.ts`. Importan los modelos de `generated/`.
 - Los servicios son `@Injectable({ providedIn: 'root' })`:
   - Las lecturas devuelven `httpResource`: `getProducts()`, `getProduct(id: Signal<number>)`.
