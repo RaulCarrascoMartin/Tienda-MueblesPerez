@@ -17,3 +17,18 @@
     outlined-container-shape: var(--mp-sys-border-radius-4),
   )
 );
+
+// Solo el buscador de los listados (shared/ui/components/search-field), limitado a
+// su clase para no cambiar los demás campos. La altura mínima queda por debajo de
+// lo que ocupan el texto y su relleno: la altura la da el relleno. El relleno
+// derecho (padding-4) es el que Material trae por defecto.
+.c-search-field {
+  @include mat.form-field-overrides(
+    (
+      outlined-outline-color: var(--search-field-border-color),
+      leading-icon-color: var(--search-field-icon-color),
+      container-height: var(--search-field-container-height),
+      container-vertical-padding: var(--search-field-container-vertical-padding),
+    )
+  );
+}

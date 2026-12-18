@@ -5,6 +5,7 @@
   // Tokens de diseño
   --header-padding-inline: var(--mp-sys-padding-7);
   --header-border-color: var(--mp-sys-color-gray-7);
+  --header-shadow: var(--mp-sys-shadow-2);
   --header-brand-gap: var(--mp-sys-padding-4);
   --header-separator-color: var(--mp-sys-color-gray-7);
   --header-separator-height: var(--mp-sys-width-7);
@@ -32,6 +33,7 @@
   backdrop-filter: blur(var(--header-backdrop-blur));
   padding-inline: var(--header-padding-inline);
   border-bottom: var(--mp-sys-border-width-1) solid var(--header-border-color);
+  box-shadow: var(--header-shadow);
 
   &__brand {
     display: flex;

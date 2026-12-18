@@ -2,42 +2,116 @@
 @use "../../../../../styles/s01_utilities" as utilities;
 
 .c-button {
-  // Tokens de diseño
-  --button-primary-background-color: var(--mp-sys-color-primary-3);
-  --button-primary-background-color-hover: var(--mp-sys-color-primary-2);
-  --button-primary-color: var(--mp-sys-color-white-9);
-  --button-secondary-background-color: var(--mp-sys-color-alternative-8);
-  --button-secondary-background-color-hover: var(--mp-sys-color-alternative-7);
-  --button-secondary-color: var(--mp-sys-color-gray-1);
+  // Tokens de diseño: decisiones del diseñador, un único valor cada uno.
+  // Color de relleno de cada función (importancia primaria) y su hover.
+  --button-color-normal: var(--mp-sys-color-primary-3);
+  --button-color-normal-hover: var(--mp-sys-color-primary-2);
+  --button-color-alternative: var(--mp-sys-color-alternative-8);
+  --button-color-alternative-hover: var(--mp-sys-color-alternative-7);
+  --button-color-danger: var(--mp-sys-color-danger-3);
+  --button-color-danger-hover: var(--mp-sys-color-danger-2);
+
+  // Texto sobre el relleno (importancia primaria).
+  --button-fill-text-color-normal: var(--mp-sys-color-white-9);
+  --button-fill-text-color-alternative: var(--mp-sys-color-gray-1);
+  --button-fill-text-color-danger: var(--mp-sys-color-white-9);
+
+  // Borde y texto de las importancias secundaria y terciaria.
+  --button-outline-color-normal: var(--mp-sys-color-primary-3);
+  --button-outline-color-alternative: var(--mp-sys-color-alternative-6);
+  --button-outline-color-danger: var(--mp-sys-color-danger-3);
+  --button-outline-text-color-normal: var(--mp-sys-color-primary-3);
+  --button-outline-text-color-alternative: var(--mp-sys-color-gray-1);
+  --button-outline-text-color-danger: var(--mp-sys-color-danger-3);
+
+  // Fondo con el ratón encima en las importancias secundaria y terciaria.
+  --button-tint-color-normal: var(--mp-sys-color-primary-9);
+  --button-tint-color-alternative: var(--mp-sys-color-alternative-9);
+  --button-tint-color-danger: var(--mp-sys-color-danger-9);
+
+  // Deshabilitado: no cambia al pasar el ratón.
   --button-disabled-background-color: var(--mp-sys-color-gray-8);
   --button-disabled-color: var(--mp-sys-color-gray-6);
 
+  --button-font-family: var(--mp-sys-font-sans-serif);
+  --button-font-size: var(--mp-sys-font-size-3);
+  // No hay token de sistema para el peso ni para la altura de línea.
+  --button-font-weight: 600;
+  --button-line-height: 1.5;
+  --button-gap: var(--mp-sys-padding-2);
+  --button-padding: var(--mp-sys-padding-3) var(--mp-sys-padding-5);
+  --button-border-width: var(--mp-sys-border-width-1);
+  --button-border-radius: var(--mp-sys-border-radius-4);
+
+  --button-privateState-cursor: pointer;
+
+  // Propiedades CSS: solo leen tokens del botón y estado privado.
   display: inline-flex;
   width: var(--button-privateState-width, auto);
   align-items: center;
   justify-content: center;
-  gap: var(--mp-sys-padding-2);
-  padding: var(--mp-sys-padding-3) var(--mp-sys-padding-5);
-  border: none;
-  border-radius: var(--mp-sys-border-radius-4);
+  gap: var(--button-gap);
+  padding: var(--button-padding);
+  border: var(--button-border-width) solid var(--button-privateState-border-color);
+  border-radius: var(--button-border-radius);
   background-color: var(--button-privateState-background-color);
-  color: var(--button-privateState-color);
-  font-family: var(--mp-sys-font-sans-serif);
-  font-size: var(--mp-sys-font-size-3);
-  font-weight: 600;
-  line-height: 1.5;
-  cursor: pointer;
+  color: var(--button-privateState-text-color);
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: var(--button-line-height);
+  cursor: var(--button-privateState-cursor);
 
-  &--variant-primary {
-    --button-privateState-background-color: var(--button-primary-background-color);
-    --button-privateState-background-color-hover: var(--button-primary-background-color-hover);
-    --button-privateState-color: var(--button-primary-color);
+  // Estado privado: la función elige el color y deja preparado el de hover. El componente
+  // siempre lleva una clase de cada eje, así que no hacen falta valores por defecto.
+  &--variant-normal {
+    --button-privateState-color: var(--button-color-normal);
+    --button-privateState-color-hover: var(--button-color-normal-hover);
+    --button-privateState-fill-text-color: var(--button-fill-text-color-normal);
+    --button-privateState-outline-color: var(--button-outline-color-normal);
+    --button-privateState-outline-text-color: var(--button-outline-text-color-normal);
+    --button-privateState-tint-color: var(--button-tint-color-normal);
   }
 
-  &--variant-secondary {
-    --button-privateState-background-color: var(--button-secondary-background-color);
-    --button-privateState-background-color-hover: var(--button-secondary-background-color-hover);
-    --button-privateState-color: var(--button-secondary-color);
+  &--variant-alternative {
+    --button-privateState-color: var(--button-color-alternative);
+    --button-privateState-color-hover: var(--button-color-alternative-hover);
+    --button-privateState-fill-text-color: var(--button-fill-text-color-alternative);
+    --button-privateState-outline-color: var(--button-outline-color-alternative);
+    --button-privateState-outline-text-color: var(--button-outline-text-color-alternative);
+    --button-privateState-tint-color: var(--button-tint-color-alternative);
+  }
+
+  &--variant-danger {
+    --button-privateState-color: var(--button-color-danger);
+    --button-privateState-color-hover: var(--button-color-danger-hover);
+    --button-privateState-fill-text-color: var(--button-fill-text-color-danger);
+    --button-privateState-outline-color: var(--button-outline-color-danger);
+    --button-privateState-outline-text-color: var(--button-outline-text-color-danger);
+    --button-privateState-tint-color: var(--button-tint-color-danger);
+  }
+
+  // La importancia decide dónde va ese color: fondo y borde, borde y texto, o solo texto.
+  &--importance-primary {
+    --button-privateState-background-color: var(--button-privateState-color);
+    --button-privateState-background-color-hover: var(--button-privateState-color-hover);
+    --button-privateState-border-color: var(--button-privateState-background-color);
+    --button-privateState-text-color: var(--button-privateState-fill-text-color);
+  }
+
+  &--importance-secondary {
+    --button-privateState-background-color: transparent;
+    --button-privateState-background-color-hover: var(--button-privateState-tint-color);
+    --button-privateState-border-color: var(--button-privateState-outline-color);
+    --button-privateState-text-color: var(--button-privateState-outline-text-color);
+  }
+
+  &--importance-tertiary {
+    --button-privateState-background-color: transparent;
+    --button-privateState-background-color-hover: var(--button-privateState-tint-color);
+    // Borde transparente: solo evita que el botón cambie de tamaño.
+    --button-privateState-border-color: transparent;
+    --button-privateState-text-color: var(--button-privateState-outline-text-color);
   }
 
   &--stretch-mobile {
@@ -48,15 +122,17 @@
     }
   }
 
+  // :hover es un modificador más: solo cambia el estado.
   &:hover {
-    background-color: var(--button-privateState-background-color-hover);
+    --button-privateState-background-color: var(--button-privateState-background-color-hover);
   }
 
   // Después del hover, para que deshabilitado no cambie al pasar el ratón. Sin
   // pointer-events: none, que impediría ver su title.
   &:disabled {
-    background-color: var(--button-disabled-background-color);
-    color: var(--button-disabled-color);
-    cursor: not-allowed;
+    --button-privateState-background-color: var(--button-disabled-background-color);
+    --button-privateState-border-color: var(--button-disabled-background-color);
+    --button-privateState-text-color: var(--button-disabled-color);
+    --button-privateState-cursor: not-allowed;
   }
 }

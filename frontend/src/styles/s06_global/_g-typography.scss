@@ -1,11 +1,20 @@
 // Modificadores globales de tipografía, generados con SASS. Van con !important
-// y se usan desde el HTML.
+// y se usan desde el HTML. Primero las clases base y después las responsivas
+// (@tablet, @desktop, @fulldesktop), generadas con $breakpoints.
 
 @use "sass:list";
 @use "../s01_utilities" as utilities;
 
-@for $i from 1 through list.length(utilities.$font-sizes) {
-  .g--font-size-#{$i} {
-    font-size: var(--mp-sys-font-size-#{$i}) !important;
+// $suffix es "" en las base y "\@<breakpoint>" en las responsivas.
+@mixin typography($suffix) {
+  @for $i from 1 through list.length(utilities.$font-sizes) {
+    .g--font-size-#{$i}#{$suffix} {
+      font-size: var(--mp-sys-font-size-#{$i}) !important;
+    }
   }
+}
+
+@include typography("");
+@include utilities.for-each-breakpoint(utilities.$breakpoints) using ($name) {
+  @include typography("\\@#{$name}");
 }

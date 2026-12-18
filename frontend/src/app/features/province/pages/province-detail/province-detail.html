@@ -3,7 +3,7 @@
     <button
       button
       type="button"
-      variant="secondary"
+      importance="secondary"
       [stretchOnMobile]="true"
       data-testid="delete-province-button"
       (click)="askDelete()"
@@ -20,7 +20,7 @@
       <button
         button
         type="button"
-        variant="secondary"
+        importance="secondary"
         [stretchOnMobile]="true"
         (click)="goToList()"
       >
@@ -106,7 +106,7 @@
           <mp-state-message variant="empty" icon="search_off" testId="state-no-results">
             No hay municipios que coincidan con «<strong>{{ search().trim() }}</strong
             >».
-            <button button type="button" variant="secondary" (click)="clearSearch()">
+            <button button type="button" importance="secondary" (click)="clearSearch()">
               Borrar búsqueda
             </button>
           </mp-state-message>

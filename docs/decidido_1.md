@@ -24,12 +24,12 @@ Fuentes leídas:
 | Lenguaje | Java 25 (última LTS; la siguiente prevista es Java 29, en septiembre de 2027) | Q3 |
 | Framework | Spring Boot 4.2.0 | Q3, Q9 |
 | Base de datos | MariaDB con migraciones Flyway (incluye la carga de las tablas del INE). Versión 12.3.4 LTS, imagen `mariadb:12.3.4` (Q59) | Q4 |
-| Frontend | Angular 22 con Angular Material (exige TypeScript 6 y Node 22.12 o superior) | Q5, Q10 |
+| Frontend | Angular 22 con Angular Material (exige TypeScript 6 y Node 22.22.3 o superior) | Q5, Q10 |
 | Build del backend | Maven con Maven Wrapper (`mvnw`) | Q29 |
 
 Versiones fijadas en el repo para que los tres uséis lo mismo:
 - Java 25 en `pom.xml`.
-- Node en `.nvmrc` (22.12 o superior).
+- Node en `.nvmrc` (22.22.3 o superior).
 - `packageManager` y `engines` en `package.json`.
 
 ## Requisitos no funcionales del curso (Q31)

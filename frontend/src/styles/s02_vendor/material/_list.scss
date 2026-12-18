@@ -14,3 +14,24 @@
     active-indicator-shape: var(--mp-sys-border-radius-4),
   )
 );
+
+// Solo el enlace del menú lateral (c-side-menu__item): lee su estado privado,
+// que declara side-menu.scss.
+.c-side-menu__item {
+  @include mat.list-overrides(
+    (
+      list-item-label-text-color: var(--side-menu-item-privateState-text-color),
+      list-item-hover-label-text-color: var(--side-menu-item-privateState-hover-color),
+      list-item-label-text-weight: var(--side-menu-item-privateState-weight),
+      active-indicator-color: var(--side-menu-item-privateState-active-indicator-color),
+      list-item-one-line-container-height: var(--side-menu-item-height),
+
+      // Opción deshabilitada: texto a opacidad plena (la de Material por
+      // defecto es 0.3) y sin capa de estado al pasar el ratón: sin cambio
+      // en el hover (tema.md).
+      list-item-disabled-label-text-color: var(--side-menu-item-privateState-text-color),
+      list-item-disabled-label-text-opacity: 1,
+      list-item-disabled-state-layer-opacity: 0,
+    )
+  );
+}

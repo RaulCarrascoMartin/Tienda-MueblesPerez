@@ -8,9 +8,9 @@ styles/
 ├─ s02_vendor/
 │   └─ material/
 │       ├─ _sistema.scss    System Tokens --mat-sys-* con nuestros tokens
-│       ├─ _card.scss       mat.card-overrides
-│       ├─ _table.scss      mat.table-overrides
-│       └─ ...              uno por componente de Material que se use
+│       ├─ _button.scss, _card.scss, _form-field.scss, _list.scss, _menu.scss,
+│       │  _progress-spinner.scss, _sidenav.scss, _table.scss, _toolbar.scss
+│       └─ ...              uno por componente de Material que se use (mat.<componente>-overrides)
 ├─ s03_base/        _system-tokens.scss (--mp-sys-*, con bucles desde _variables), _reset.scss, _typography.scss
 ├─ s04_components/  un _c-<nombre>.scss por componente solo-CSS (casi vacía)
 ├─ s05_layouts/     _l-centered.scss, _l-flex.scss, _l-grid.scss
@@ -32,3 +32,8 @@ Cada carpeta tiene un `_index.scss` con `@forward` de sus ficheros.
 - Un componente es solo CSS (`s04_components/_c-button.scss`, `class="c-button"`) o un componente Angular (`shared/ui/components/button/`), nunca los dos. Igual con los layouts.
 - Las fuentes de texto e iconos las pone `ng add @angular/material` en `index.html`.
 - Bootstrap, si se usa, se añade en `angular.json`, no en `s02_vendor`.
+- `s03_base/_reset.scss` contiene lo mínimo: `box-sizing: border-box` en todos los elementos, `height: 100%` en `html` y `body`, y `margin: 0` en el `body`. Material ya normaliza lo suyo.
+- Los ficheros SASS parciales empiezan por `_`. `@use 'carpeta'` carga el `_index.scss` de esa carpeta.
+- Los bucles se escriben con `@for $i from 1 through N` y la interpolación `#{}` (`.g--margin-#{$i}`).
+- `mat.theme` solo va en `src/styles.scss`, nunca en el `.scss` de un componente: rompe los budgets de `ng build`.
+- Material tiene dos tipos de tokens: Design Tokens `--mat-<componente>-*` (se cambian con `mat.<componente>-overrides`) y System Tokens `--mat-sys-*` (los fija el tema). La paleta de `mat.theme` no se ve en pantalla porque `mat.theme-overrides` reescribe los colores con `_sistema.scss`.

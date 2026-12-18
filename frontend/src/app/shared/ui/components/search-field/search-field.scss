@@ -1,23 +1,11 @@
-@use '@angular/material' as mat;
-
 .c-search-field {
   // Tokens de diseño
   --search-field-border-color: var(--mp-sys-color-gray-5);
   --search-field-icon-color: var(--mp-sys-color-gray-5);
+  --search-field-container-height: var(--mp-sys-width-11);
+  --search-field-container-vertical-padding: var(--mp-sys-padding-3);
   --search-field-max-width: var(--mp-sys-layout-width-2);
 
   width: 100%;
   max-width: var(--search-field-max-width);
-
-  // Aquí y no en s02_vendor, para no cambiar los demás campos. La altura mínima queda
-  // por debajo de lo que ocupan el texto y su relleno: la altura la da el relleno.
-  // El relleno derecho (padding-4) es el que Material trae por defecto.
-  @include mat.form-field-overrides(
-    (
-      outlined-outline-color: var(--search-field-border-color),
-      leading-icon-color: var(--search-field-icon-color),
-      container-height: var(--mp-sys-width-11),
-      container-vertical-padding: var(--mp-sys-padding-3),
-    )
-  );
 }

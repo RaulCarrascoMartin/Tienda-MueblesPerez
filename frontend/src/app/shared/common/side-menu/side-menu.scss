@@ -1,5 +1,3 @@
-@use "@angular/material" as mat;
-
 .c-side-menu {
   // Tokens de diseño
   --side-menu-padding-block: var(--mp-sys-padding-7);
@@ -52,9 +50,9 @@
   }
 
   // El enlace ([activated] enganchado al routerLinkActive de la plantilla):
-  // mat.list-overrides limitado a su clase, sin tocar .mdc-*/.mat-mdc-*. La
-  // propiedad se fija una sola vez aquí, leyendo el estado privado; el
-  // modificador --active solo cambia ese estado.
+  // mat.list-overrides limitado a su clase (en s02_vendor/material/_list.scss),
+  // sin tocar .mdc-*/.mat-mdc-*. Lee el estado privado de aquí; el modificador
+  // --active solo cambia ese estado.
   &__item {
     // Tokens de diseño
     --side-menu-item-text-color: var(--mp-sys-color-gray-3);
@@ -74,32 +72,19 @@
     --side-menu-item-privateState-weight: var(--side-menu-item-weight);
     --side-menu-item-privateState-active-indicator-color: var(--side-menu-item-active-indicator-color);
     --side-menu-item-privateState-hover-background: var(--side-menu-item-hover-background);
-
-    @include mat.list-overrides(
-      (
-        list-item-label-text-color: var(--side-menu-item-privateState-text-color),
-        list-item-hover-label-text-color: var(--side-menu-item-privateState-hover-color),
-        list-item-label-text-weight: var(--side-menu-item-privateState-weight),
-        active-indicator-color: var(--side-menu-item-privateState-active-indicator-color),
-        list-item-one-line-container-height: var(--side-menu-item-height),
-
-        // Opción deshabilitada: texto a opacidad plena (la de Material por
-        // defecto es 0.3) y sin capa de estado al pasar el ratón: sin cambio
-        // en el hover (tema.md).
-        list-item-disabled-label-text-color: var(--side-menu-item-privateState-text-color),
-        list-item-disabled-label-text-opacity: 1,
-        list-item-disabled-state-layer-opacity: 0,
-      )
-    );
+    --side-menu-item-privateState-background: transparent;
+    --side-menu-item-privateState-border-radius: var(--side-menu-item-hover-radius);
 
     // Fondo del propio enlace, no la capa de hover de Material (ver
     // _list.scss): así el texto queda delante. El indicador activo de
     // Material pinta por encima, así que el elemento activo sigue en
-    // primary-8 al pasar el ratón por encima. El estado privado manda, para
-    // que el modificador --disabled pueda quitar el fondo de hover.
+    // sage-8 al pasar el ratón por encima. El estado privado manda, para que
+    // el modificador --disabled pueda quitar el fondo de hover.
+    background: var(--side-menu-item-privateState-background);
+    border-radius: var(--side-menu-item-privateState-border-radius);
+
     &:hover {
-      background: var(--side-menu-item-privateState-hover-background);
-      border-radius: var(--side-menu-item-hover-radius);
+      --side-menu-item-privateState-background: var(--side-menu-item-privateState-hover-background);
     }
 
     // La opción sin pantalla: texto gris (el mismo tono que el texto de los
@@ -120,7 +105,7 @@
 
       // Un tono más oscuro de primary al pasar el ratón, como el resto de
       // hovers (tema.md): solo cambia el estado privado del indicador
-      // activo, que ya lee el mat.list-overrides base de arriba.
+      // activo, que ya lee el mat.list-overrides de _list.scss.
       &:hover {
         --side-menu-item-privateState-active-indicator-color: var(
           --side-menu-item-active-hover-indicator-color

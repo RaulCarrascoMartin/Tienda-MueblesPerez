@@ -6,8 +6,13 @@
   --panel-background-color: var(--mp-sys-color-white-8);
   --panel-border-color: var(--mp-sys-color-gray-7);
   --panel-border: var(--mp-sys-border-width-1) solid var(--panel-border-color);
-  --panel-footer-color: var(--mp-sys-color-gray-4);
+  --panel-border-radius: var(--mp-sys-border-radius-4);
+  --panel-shadow: var(--mp-sys-shadow-2);
   --panel-padding-inline: var(--mp-sys-padding-4);
+  --panel-top-padding: var(--mp-sys-padding-4) var(--panel-padding-inline);
+  --panel-footer-padding: var(--mp-sys-padding-3) var(--panel-padding-inline);
+  --panel-footer-font-size: var(--mp-sys-font-size-2);
+  --panel-footer-color: var(--mp-sys-color-gray-4);
 
   @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
     --panel-padding-inline: var(--mp-sys-padding-6);
@@ -15,11 +20,12 @@
 
   overflow: hidden;
   border: var(--panel-border);
-  border-radius: var(--mp-sys-border-radius-4);
+  border-radius: var(--panel-border-radius);
   background-color: var(--panel-background-color);
+  box-shadow: var(--panel-shadow);
 
   &__top {
-    padding: var(--mp-sys-padding-4) var(--panel-padding-inline);
+    padding: var(--panel-top-padding);
     border-bottom: var(--panel-border);
   }
 
@@ -28,9 +34,9 @@
   }
 
   &__footer {
-    padding: var(--mp-sys-padding-3) var(--panel-padding-inline);
+    padding: var(--panel-footer-padding);
     border-top: var(--panel-border);
-    font-size: var(--mp-sys-font-size-2);
+    font-size: var(--panel-footer-font-size);
     color: var(--panel-footer-color);
   }
 }
