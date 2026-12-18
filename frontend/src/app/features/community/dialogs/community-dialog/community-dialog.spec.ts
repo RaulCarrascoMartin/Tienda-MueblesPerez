@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Observable, of } from 'rxjs';
 import { ERROR_MESSAGES } from '../../../../shared/ui/components/resource/error-messages';
 import { AutonomousCommunity } from '../../../../api/generated/model/models';
 import { CommunityDialog, CommunityDialogData } from './community-dialog';
@@ -12,10 +13,13 @@ describe('CommunityDialog', () => {
   let fixture: ComponentFixture<CommunityDialog>;
   let host: HTMLElement;
   let httpTesting: HttpTestingController;
-  let reference: { close: ReturnType<typeof vi.fn> };
+  let reference: {
+    close: ReturnType<typeof vi.fn>;
+    afterOpened: () => Observable<undefined>;
+  };
 
   beforeEach(() => {
-    reference = { close: vi.fn() };
+    reference = { close: vi.fn(), afterOpened: () => of(undefined) };
   });
 
   async function render(data: CommunityDialogData): Promise<void> {
@@ -141,6 +145,10 @@ describe('CommunityDialog', () => {
     expect(host.textContent).toContain('10');
     expect(host.textContent).toContain('Comunitat Valenciana');
     expect(host.textContent).toContain('Solo se puede borrar si no tiene provincias.');
+    // La confirmación: «Cancelar» terciario y «Aceptar» primario en rojo (destructiva).
+    expect(find('cancel-delete-button')?.classList).toContain('c-button--importance-tertiary');
+    expect(find('confirm-delete-button')?.classList).toContain('c-button--importance-primary');
+    expect(find('confirm-delete-button')?.classList).toContain('c-button--variant-danger');
     expect(document.activeElement).toBe(find('cancel-delete-button'));
 
     find('cancel-delete-button')!.click();

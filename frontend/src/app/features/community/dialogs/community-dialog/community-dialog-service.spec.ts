@@ -4,11 +4,16 @@ import { of } from 'rxjs';
 import { CommunityDialogService, CommunityDialogOptions } from './community-dialog-service';
 
 describe('CommunityDialogService', () => {
-  let openedWith: { width?: string; maxWidth?: string } | undefined;
+  let openedWith:
+    | { width?: string; maxWidth?: string; autoFocus?: string }
+    | undefined;
 
   function open(options: CommunityDialogOptions, result: unknown): Promise<unknown> {
     const dialog = {
-      open: (_component: unknown, config: { width?: string; maxWidth?: string }) => {
+      open: (
+        _component: unknown,
+        config: { width?: string; maxWidth?: string; autoFocus?: string },
+      ) => {
         openedWith = config;
         return { afterClosed: () => of(result) };
       },
@@ -27,10 +32,11 @@ describe('CommunityDialogService', () => {
     ).toBeUndefined();
   });
 
-  it('opens at most 560px wide and 92vw', async () => {
+  it('opens at most 560px wide and 92vw, with the focus starting in the dialog frame', async () => {
     await open({ mode: 'create' }, undefined);
 
     expect(openedWith?.width).toBe('var(--mp-sys-layout-width-5)');
     expect(openedWith?.maxWidth).toBe('92vw');
+    expect(openedWith?.autoFocus).toBe('dialog');
   });
 });

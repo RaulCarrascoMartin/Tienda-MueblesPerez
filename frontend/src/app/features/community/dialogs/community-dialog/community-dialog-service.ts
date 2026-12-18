@@ -22,6 +22,7 @@ export class CommunityDialogService {
       width: 'var(--mp-sys-layout-width-5)',
       maxWidth: '92vw',
       ariaLabel: options.mode === 'edit' ? 'Editar comunidad' : 'Nueva comunidad',
+      autoFocus: 'dialog',
       // El botón atrás abre el diálogo al salir: no debe cerrarlo el cambio de URL.
       closeOnNavigation: false,
     });

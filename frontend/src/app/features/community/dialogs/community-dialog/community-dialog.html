@@ -1,4 +1,4 @@
-<mp-dialog [heading]="heading()">
+<mp-dialog [heading]="heading()" [closable]="editing">
   @if (confirming()) {
     <dl class="c-community-dialog__readonly">
       <dt class="c-community-dialog__readonly-label">Código</dt>
@@ -21,7 +21,7 @@
       <button
         button
         type="button"
-        variant="secondary"
+        importance="tertiary"
         data-testid="cancel-delete-button"
         (click)="cancelDelete()"
       >
@@ -30,6 +30,7 @@
       <button
         button
         type="button"
+        variant="danger"
         [disabled]="saving()"
         data-testid="confirm-delete-button"
         (click)="acceptDelete()"
@@ -90,7 +91,7 @@
           <button
             button
             type="button"
-            variant="secondary"
+            importance="secondary"
             data-testid="ask-delete-button"
             (click)="askDelete()"
           >
@@ -101,9 +102,9 @@
           <button
             button
             type="button"
-            variant="secondary"
-            mat-dialog-close
+            importance="secondary"
             data-testid="cancel-button"
+            (click)="close()"
           >
             Cancelar
           </button>

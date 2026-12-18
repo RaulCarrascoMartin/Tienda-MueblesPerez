@@ -10,8 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogClose, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { errorMessages } from '../../../../api/api';
 import { AutonomousCommunitiesApi } from '../../../../api/autonomous-communities/autonomous-communities-api';
@@ -37,16 +36,7 @@ const NO_ERRORS = { code: '', name: '' };
 // se enseña dentro y «Cancelar» vuelve a la edición. La confirmación vive en el
 // propio diálogo y devuelve Promise<boolean>, como pide diseno.md.
 @Component({
-  imports: [
-    FormsModule,
-    MatButtonModule,
-    MatDialogClose,
-    MatIconModule,
-    Button,
-    Dialog,
-    EditField,
-    StateMessage,
-  ],
+  imports: [FormsModule, MatIconModule, Button, Dialog, EditField, StateMessage],
   templateUrl: './community-dialog.html',
   host: { class: 'c-community-dialog' },
 })
@@ -88,7 +78,8 @@ export class CommunityDialog {
 
     // El foco va al primer campo al abrir; en el borrado, a «Cancelar» (dialogos-ine.md).
     // El botón de «Cancelar» se busca en el DOM: su rama se crea al cambiar de estado y
-    // el viewChild se queda con un ElementRef sin nodo.
+    // el viewChild se queda con un ElementRef sin nodo. Tras abrir, el autoFocus «dialog»
+    // del servicio deja el foco en el marco: se vuelve a poner en el primer campo.
     afterRenderEffect({
       write: () => {
         if (this.confirming()) {
@@ -96,10 +87,19 @@ export class CommunityDialog {
             .querySelector<HTMLButtonElement>('.c-community-dialog__actions--variant-confirm button')
             ?.focus();
         } else {
-          (this.codeField() ?? this.nameField())?.focus();
+          this.focusFirstField();
         }
       },
     });
+    this.reference.afterOpened().subscribe(() => {
+      if (!this.confirming()) {
+        this.focusFirstField();
+      }
+    });
+  }
+
+  private focusFirstField(): void {
+    (this.codeField() ?? this.nameField())?.focus();
   }
 
   protected save(): void {
@@ -162,6 +162,11 @@ export class CommunityDialog {
 
   protected acceptDelete(): void {
     this.confirmResolve?.(true);
+  }
+
+  // «Cancelar» del alta: cierra sin guardar, sin resultado.
+  protected close(): void {
+    this.reference.close();
   }
 
   protected delete(): void {
