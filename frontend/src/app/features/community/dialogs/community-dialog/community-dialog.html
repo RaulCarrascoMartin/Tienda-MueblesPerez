@@ -1,0 +1,114 @@
+<mp-dialog [heading]="heading()">
+  @if (confirming()) {
+    <dl class="c-community-dialog__readonly">
+      <dt class="c-community-dialog__readonly-label">Código</dt>
+      <dd class="c-community-dialog__readonly-value">{{ community.code }}</dd>
+      <dt class="c-community-dialog__readonly-label">Nombre</dt>
+      <dd class="c-community-dialog__readonly-value">{{ community.name }}</dd>
+    </dl>
+    <p class="c-community-dialog__note">Solo se puede borrar si no tiene provincias.</p>
+
+    @if (deleteErrors().length > 0) {
+      <mp-state-message
+        variant="error"
+        heading="No se puede borrar la comunidad"
+        testId="delete-error"
+        [messages]="deleteErrors()"
+      />
+    }
+
+    <div class="c-community-dialog__actions c-community-dialog__actions--variant-confirm">
+      <button
+        button
+        type="button"
+        variant="secondary"
+        data-testid="cancel-delete-button"
+        (click)="cancelDelete()"
+      >
+        Cancelar
+      </button>
+      <button
+        button
+        type="button"
+        [disabled]="saving()"
+        data-testid="confirm-delete-button"
+        (click)="acceptDelete()"
+      >
+        Aceptar
+      </button>
+    </div>
+  } @else {
+    <form (ngSubmit)="save()">
+      @if (editing) {
+        <dl class="c-community-dialog__readonly">
+          <dt class="c-community-dialog__readonly-label">Código</dt>
+          <dd class="c-community-dialog__readonly-value" data-testid="community-code">
+            {{ code() }}
+          </dd>
+        </dl>
+        <mp-edit-field
+          #nameField
+          label="Nombre"
+          [maxlength]="100"
+          [error]="errors().name"
+          [(value)]="name"
+        />
+      } @else {
+        <div class="c-community-dialog__fields">
+          <mp-edit-field
+            #codeField
+            label="Código"
+            inputmode="numeric"
+            [maxlength]="2"
+            [error]="errors().code"
+            [(value)]="code"
+          />
+          <mp-edit-field
+            #nameField
+            label="Nombre"
+            [maxlength]="100"
+            [error]="errors().name"
+            [(value)]="name"
+          />
+        </div>
+      }
+
+      @if (saveErrors().length > 0) {
+        <mp-state-message
+          variant="error"
+          heading="No se han podido guardar los cambios"
+          testId="save-error"
+          [messages]="saveErrors()"
+        />
+      }
+
+      <div class="c-community-dialog__actions">
+        <button button type="submit" [disabled]="saving()" data-testid="save-button">
+          {{ editing ? 'Guardar' : 'Dar de alta la comunidad' }}
+        </button>
+        @if (editing) {
+          <button
+            button
+            type="button"
+            variant="secondary"
+            data-testid="ask-delete-button"
+            (click)="askDelete()"
+          >
+            <mat-icon aria-hidden="true">delete</mat-icon>
+            Borrar la comunidad
+          </button>
+        } @else {
+          <button
+            button
+            type="button"
+            variant="secondary"
+            mat-dialog-close
+            data-testid="cancel-button"
+          >
+            Cancelar
+          </button>
+        }
+      </div>
+    </form>
+  }
+</mp-dialog>
