@@ -1,0 +1,11 @@
+// mat-snack-bar: el aviso breve tras guardar, dar de alta o borrar.
+
+@use "@angular/material" as mat;
+
+@include mat.snack-bar-overrides(
+  (
+    container-color: var(--mp-sys-color-gray-1),
+    supporting-text-color: var(--mp-sys-color-white-9),
+    container-shape: var(--mp-sys-border-radius-4),
+  )
+);

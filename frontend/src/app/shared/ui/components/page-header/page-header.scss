@@ -1,9 +1,21 @@
+@use "sass:map";
+@use "../../../../../styles/s01_utilities" as utilities;
+
 .c-page-header {
   // Tokens de diseño
   --page-header-margin-bottom: var(--mp-sys-margin-5);
   --page-header-title-font-size: var(--mp-sys-font-size-8);
 
   margin-bottom: var(--page-header-margin-bottom);
+
+  // En móvil las acciones van en su propia fila, para que un botón pueda ocuparla.
+  &__actions {
+    width: 100%;
+
+    @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
+      width: auto;
+    }
+  }
 
   &__title {
     // Sin el margen por defecto del navegador, para que el margen inferior

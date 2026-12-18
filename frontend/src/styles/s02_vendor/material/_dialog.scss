@@ -1,0 +1,10 @@
+// mat-dialog: solo el contenedor; lo de dentro lo pone mp-dialog (clase c-dialog).
+
+@use "@angular/material" as mat;
+
+@include mat.dialog-overrides(
+  (
+    container-color: var(--mp-sys-color-white-8),
+    container-shape: var(--mp-sys-border-radius-4),
+  )
+);

@@ -109,4 +109,26 @@ describe('Table', () => {
     expect(cells[1].classList).toContain('c-table__cell--variant-name');
     expect(host.querySelector('caption')?.textContent?.trim()).toBe('Provincias por comunidad');
   });
+
+  it('emits the row on click and on Enter only when clickable', async () => {
+    const fixture = TestBed.createComponent(Table<Row>);
+    fixture.componentRef.setInput('data', [{ code: '46', name: 'Valencia' }]);
+    const opened: Row[] = [];
+    fixture.componentInstance.rowClick.subscribe((row) => opened.push(row));
+    await fixture.whenStable();
+    const host = fixture.nativeElement as HTMLElement;
+    const row = () => host.querySelector<HTMLElement>('[data-testid="table-row"]')!;
+
+    row().click();
+    expect(opened).toEqual([]);
+    expect(row().getAttribute('tabindex')).toBeNull();
+
+    fixture.componentRef.setInput('clickable', true);
+    await fixture.whenStable();
+    row().click();
+    row().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+
+    expect(opened.length).toBe(2);
+    expect(row().getAttribute('tabindex')).toBe('0');
+  });
 });

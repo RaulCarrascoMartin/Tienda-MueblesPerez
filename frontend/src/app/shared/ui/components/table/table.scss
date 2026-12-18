@@ -8,6 +8,8 @@
   --table-cell-color-code: var(--mp-sys-color-gray-4);
   --table-group-name-color: var(--mp-sys-color-gray-1);
   --table-group-count-color: var(--mp-sys-color-gray-4);
+  --table-row-hover-background-color: var(--mp-sys-color-alternative-9);
+  --table-chevron-color: var(--mp-sys-color-gray-5);
 
   width: 100%;
 
@@ -26,7 +28,8 @@
   }
 
   // Oculto a la vista, pero lo leen los lectores de pantalla.
-  &__caption {
+  &__caption,
+  &__hidden {
     position: absolute;
     width: var(--mp-sys-width-1);
     height: var(--mp-sys-width-1);
@@ -44,9 +47,25 @@
   &__row {
     --table-row-privateState-border-color: var(--table-row-border-color);
 
+    cursor: var(--table-row-privateState-cursor, auto);
+
     // La última fila de un grupo, justo antes del siguiente.
     &:has(+ .c-table__group) {
       --table-row-privateState-border-color: var(--table-section-border-color);
+    }
+
+    &--variant-clickable {
+      --table-row-privateState-hover-background-color: var(--table-row-hover-background-color);
+      --table-row-privateState-cursor: pointer;
+    }
+
+    &:hover {
+      background-color: var(--table-row-privateState-hover-background-color, transparent);
+    }
+
+    &:focus-visible {
+      outline: var(--mp-sys-border-width-3) solid var(--mp-sys-color-primary-3);
+      outline-offset: calc(-1 * var(--mp-sys-border-width-3));
     }
   }
 
@@ -69,6 +88,11 @@
 
     &--variant-name {
       --table-cell-privateState-font-weight: 600;
+    }
+
+    &--variant-chevron {
+      --table-cell-privateState-color: var(--table-chevron-color);
+      --table-cell-privateState-width: var(--mp-sys-width-1);
     }
   }
 

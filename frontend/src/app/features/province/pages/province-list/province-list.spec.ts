@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { AutonomousCommunity, Province } from '../../../../api/generated/model/models';
 import { ERROR_MESSAGES } from '../../../../shared/ui/components/resource/error-messages';
 import { ProvinceList } from './province-list';
@@ -32,6 +33,7 @@ describe('ProvinceList', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideRouter([]),
         { provide: ERROR_MESSAGES, useValue: () => ['Sin conexión'] },
       ],
     });
@@ -63,7 +65,9 @@ describe('ProvinceList', () => {
   // Cada fila, con el texto de sus celdas: [comunidad, recuento] o [código, provincia].
   function rows(): string[][] {
     return [...host.querySelectorAll('tbody tr')].map((row) =>
-      [...row.querySelectorAll('span, td')].map((cell) => cell.textContent!.trim()),
+      [...row.querySelectorAll('span, td:not(.c-table__cell--variant-chevron)')].map((cell) =>
+        cell.textContent!.trim(),
+      ),
     );
   }
 
@@ -177,14 +181,20 @@ describe('ProvinceList', () => {
     expect(count()).toBe('6 provincias en 4 comunidades autónomas');
   });
 
-  it('keeps both header buttons disabled and explains why', async () => {
+  it('opens the new province screen and the detail of a row', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     await respond(PROVINCES, COMMUNITIES);
 
-    const newProvince = find<HTMLButtonElement>('new-province-button')!;
-    expect(newProvince.disabled).toBe(true);
-    expect(newProvince.title).toBe(
-      'Se activará cuando exista la pantalla para crear una provincia.',
-    );
+    find('new-province-button')!.click();
+    expect(navigate).toHaveBeenLastCalledWith(['/provincias', 'nueva']);
+
+    find('table-row')!.click();
+    expect(navigate).toHaveBeenLastCalledWith(['/provincias', '90']);
+  });
+
+  it('keeps the communities button disabled and explains why', async () => {
+    await respond(PROVINCES, COMMUNITIES);
+
     const communities = find<HTMLButtonElement>('autonomous-communities-button')!;
     expect(communities.disabled).toBe(true);
     expect(communities.title).toBe(

@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { Router } from '@angular/router';
 import { AutonomousCommunitiesApi } from '../../../../api/autonomous-communities/autonomous-communities-api';
 import { Province } from '../../../../api/generated/model/models';
 import { ProvincesApi } from '../../../../api/provinces/provinces-api';
@@ -8,6 +9,7 @@ import { PageHeader } from '../../../../shared/ui/components/page-header/page-he
 import { Panel } from '../../../../shared/ui/components/panel/panel';
 import { PanelFooter, PanelTop } from '../../../../shared/ui/components/panel/panel-areas';
 import { Resource } from '../../../../shared/ui/components/resource/resource';
+import { normalizeText } from '../../../../shared/ui/components/search-field/normalize-text';
 import { SearchField } from '../../../../shared/ui/components/search-field/search-field';
 import { StateMessage } from '../../../../shared/ui/components/state-message/state-message';
 import { Column } from '../../../../shared/ui/components/table/column';
@@ -33,6 +35,8 @@ export class ProvinceList {
   protected readonly provinces = inject(ProvincesApi).getProvinces();
   protected readonly communities = inject(AutonomousCommunitiesApi).getAutonomousCommunities();
 
+  private readonly router = inject(Router);
+
   protected readonly search = signal('');
   private readonly searchField = viewChild.required(SearchField);
 
@@ -55,12 +59,12 @@ export class ProvinceList {
   });
 
   protected readonly groups = computed<TableGroup<Province>[]>(() => {
-    const text = normalize(this.search().trim());
+    const text = normalizeText(this.search().trim());
     return this.communityGroups()
       .map(({ name, provinces }) => ({
         name,
         rows: provinces.filter((province) =>
-          [province.code, province.name, name].some((value) => normalize(value).includes(text)),
+          [province.code, province.name, name].some((value) => normalizeText(value).includes(text)),
         ),
       }))
       .filter((group) => group.rows.length > 0)
@@ -77,6 +81,14 @@ export class ProvinceList {
     return `${provinceCount(provinces)} en ${communities}`;
   });
 
+  protected create(): void {
+    this.router.navigate(['/provincias', 'nueva']);
+  }
+
+  protected open(province: Province): void {
+    this.router.navigate(['/provincias', province.code]);
+  }
+
   protected clearSearch(): void {
     this.search.set('');
     this.searchField().focus();
@@ -85,9 +97,4 @@ export class ProvinceList {
 
 function provinceCount(count: number): string {
   return count === 1 ? '1 provincia' : `${count} provincias`;
-}
-
-// Sin tildes ni mayúsculas: NFD separa cada letra de su tilde, y \p{M} son las tildes.
-function normalize(text: string): string {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }

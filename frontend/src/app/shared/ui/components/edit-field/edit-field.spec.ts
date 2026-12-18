@@ -18,4 +18,17 @@ describe('EditField', () => {
 
     expect(component['inputType']()).toBe('text');
   });
+
+  it('shows its error and takes the focus', async () => {
+    const fixture = TestBed.createComponent(EditField);
+    fixture.componentRef.setInput('label', 'Nombre');
+    fixture.componentRef.setInput('error', 'Escribe el nombre.');
+    await fixture.whenStable();
+
+    fixture.componentInstance.focus();
+
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('mat-error')?.textContent).toBe('Escribe el nombre.');
+    expect(document.activeElement).toBe(host.querySelector('input'));
+  });
 });

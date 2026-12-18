@@ -1,0 +1,20 @@
+<mp-page-header heading="Nueva provincia" />
+
+<mp-resource
+  [resource]="communities"
+  loadingMessage="Cargando comunidades autónomas…"
+  errorHeading="No se han podido cargar las comunidades autónomas"
+>
+  <ng-template>
+    <mp-province-form
+      mode="create"
+      [initial]="empty"
+      [communities]="communities.value()!"
+      [saving]="saving()"
+      errorHeading="No se ha podido dar de alta la provincia"
+      [errorMessages]="errors()"
+      (save)="create($event)"
+      (cancel)="back()"
+    />
+  </ng-template>
+</mp-resource>

@@ -1,0 +1,9 @@
+<mp-dialog [heading]="data.title">
+  <p class="c-confirm-dialog__message">{{ data.message }}</p>
+  <div class="c-confirm-dialog__actions">
+    <button button type="button" variant="secondary" cdkFocusInitial [mat-dialog-close]="false">
+      Cancelar
+    </button>
+    <button button type="button" [mat-dialog-close]="true">Aceptar</button>
+  </div>
+</mp-dialog>

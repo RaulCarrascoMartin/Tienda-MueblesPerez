@@ -7,7 +7,7 @@
     </caption>
   }
   <!-- El th de cada grupo (scope="colgroup") necesita un grupo de columnas al que referirse. -->
-  <colgroup [attr.span]="columns().length"></colgroup>
+  <colgroup [attr.span]="displayedColumns().length"></colgroup>
 
   @for (column of columns(); track column.field()) {
     <ng-container [matColumnDef]="column.field()">
@@ -26,12 +26,21 @@
     </ng-container>
   }
 
+  <ng-container [matColumnDef]="chevronColumn">
+    <th mat-header-cell *matHeaderCellDef class="c-table__header-cell">
+      <span class="c-table__hidden">Abrir</span>
+    </th>
+    <td mat-cell *matCellDef class="c-table__cell c-table__cell--variant-chevron">
+      <mat-icon aria-hidden="true">chevron_right</mat-icon>
+    </td>
+  </ng-container>
+
   <ng-container [matColumnDef]="groupColumns[0]">
     <th
       *matCellDef="let entry"
       class="c-table__group-cell"
       scope="colgroup"
-      [attr.colspan]="columns().length"
+      [attr.colspan]="displayedColumns().length"
     >
       <div class="c-table__group-content">
         <span class="c-table__group-name">{{ entry.group.name }}</span>
@@ -51,6 +60,11 @@
     mat-row
     *matRowDef="let entry; columns: displayedColumns()"
     class="c-table__row"
+    [class.c-table__row--variant-clickable]="clickable()"
+    [attr.tabindex]="clickable() ? 0 : null"
+    (click)="open(entry.row)"
+    (keydown.enter)="open(entry.row, $event)"
+    (keydown.space)="open(entry.row, $event)"
     data-testid="table-row"
   ></tr>
 </table>

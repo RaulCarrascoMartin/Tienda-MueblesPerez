@@ -11,8 +11,11 @@ import { Component, input, ViewEncapsulation } from '@angular/core';
     class: 'c-button',
     '[class.c-button--variant-primary]': "variant() === 'primary'",
     '[class.c-button--variant-secondary]': "variant() === 'secondary'",
+    '[class.c-button--stretch-mobile]': 'stretchOnMobile()',
   },
 })
 export class Button {
   readonly variant = input<'primary' | 'secondary'>('primary');
+  // Por debajo de tablet ocupa todo el ancho.
+  readonly stretchOnMobile = input(false);
 }

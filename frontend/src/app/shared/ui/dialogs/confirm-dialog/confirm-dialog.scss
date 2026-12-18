@@ -1,0 +1,12 @@
+.c-confirm-dialog {
+  &__message {
+    margin: var(--mp-sys-margin-0);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--mp-sys-padding-3);
+  }
+}

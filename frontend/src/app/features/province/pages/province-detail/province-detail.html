@@ -1,0 +1,124 @@
+<mp-page-header [heading]="heading()">
+  @if (!confirmingDelete && current()) {
+    <button
+      button
+      type="button"
+      variant="secondary"
+      [stretchOnMobile]="true"
+      data-testid="delete-province-button"
+      (click)="askDelete()"
+    >
+      <mat-icon aria-hidden="true">delete</mat-icon>
+      Borrar la provincia
+    </button>
+  }
+</mp-page-header>
+
+@if (notFound()) {
+  <mp-panel>
+    <mp-state-message variant="error" heading="No existe esa provincia" testId="state-not-found">
+      <button
+        button
+        type="button"
+        variant="secondary"
+        [stretchOnMobile]="true"
+        (click)="goToList()"
+      >
+        Volver al listado
+      </button>
+    </mp-state-message>
+  </mp-panel>
+} @else {
+  <mp-resource
+    class="g--margin-bottom-6"
+    [resource]="[province, communities]"
+    loadingMessage="Cargando la provincia…"
+    errorHeading="No se ha podido cargar la provincia"
+  >
+    <ng-template>
+      @if (current(); as value) {
+        @if (confirmingDelete) {
+          <mp-province-delete
+            [province]="value"
+            [communityName]="communityName()"
+            [deleting]="saving()"
+            [errorMessages]="errors()"
+            (confirm)="delete()"
+            (back)="goToDetail()"
+          />
+        } @else {
+          <mp-province-form
+            mode="edit"
+            [initial]="value"
+            [communities]="communities.value()!"
+            [saving]="saving()"
+            errorHeading="No se han podido guardar los cambios"
+            [errorMessages]="errors()"
+            (save)="save($event)"
+          />
+        }
+      }
+    </ng-template>
+  </mp-resource>
+
+  <mp-panel>
+    <mp-panel-top>
+      <div
+        class="l-flex l-flex--wrap l-flex--align-items-center l-flex--justify-content-space-between g--margin-bottom-3"
+      >
+        <h2 class="g--margin-0 g--font-size-6">Municipios</h2>
+        <button
+          button
+          type="button"
+          disabled
+          [stretchOnMobile]="true"
+          title="Se activará cuando exista la pantalla para crear un municipio."
+          data-testid="new-municipality-button"
+        >
+          <mat-icon aria-hidden="true">add</mat-icon>
+          Nuevo municipio
+        </button>
+      </div>
+      <mp-search-field
+        ariaLabel="Buscar municipio o código"
+        placeholder="Buscar municipio o código…"
+        [(value)]="search"
+      />
+    </mp-panel-top>
+
+    <mp-resource
+      [resource]="municipalities"
+      loadingMessage="Cargando municipios…"
+      errorHeading="No se han podido cargar los municipios"
+    >
+      <ng-template>
+        @if (filtered().length > 0) {
+          <mp-table [data]="filtered()" caption="Municipios de la provincia">
+            <mp-column header="Código" field="code" variant="code" />
+            <mp-column header="Municipio" field="name" variant="name" />
+          </mp-table>
+        } @else if (search().trim()) {
+          <mp-state-message variant="empty" icon="search_off" testId="state-no-results">
+            No hay municipios que coincidan con «<strong>{{ search().trim() }}</strong
+            >».
+            <button button type="button" variant="secondary" (click)="clearSearch()">
+              Borrar búsqueda
+            </button>
+          </mp-state-message>
+        } @else {
+          <mp-state-message
+            variant="empty"
+            icon="location_off"
+            [messages]="['Esta provincia todavía no tiene municipios.']"
+          />
+        }
+      </ng-template>
+    </mp-resource>
+
+    @if (filtered().length > 0) {
+      <mp-panel-footer>
+        <span aria-live="polite" data-testid="municipality-count">{{ count() }}</span>
+      </mp-panel-footer>
+    }
+  </mp-panel>
+}

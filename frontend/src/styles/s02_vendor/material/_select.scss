@@ -1,0 +1,9 @@
+// mat-select: el desplegable, como el de mat-menu.
+
+@use "@angular/material" as mat;
+
+@include mat.select-overrides(
+  (
+    panel-background-color: var(--mp-sys-color-white-8),
+  )
+);

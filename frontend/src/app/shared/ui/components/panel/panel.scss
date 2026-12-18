@@ -1,9 +1,17 @@
+@use "sass:map";
+@use "../../../../../styles/s01_utilities" as utilities;
+
 .c-panel {
   // Tokens de diseño
   --panel-background-color: var(--mp-sys-color-white-8);
   --panel-border-color: var(--mp-sys-color-gray-7);
   --panel-border: var(--mp-sys-border-width-1) solid var(--panel-border-color);
   --panel-footer-color: var(--mp-sys-color-gray-4);
+  --panel-padding-inline: var(--mp-sys-padding-4);
+
+  @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
+    --panel-padding-inline: var(--mp-sys-padding-6);
+  }
 
   overflow: hidden;
   border: var(--panel-border);
@@ -11,7 +19,7 @@
   background-color: var(--panel-background-color);
 
   &__top {
-    padding: var(--mp-sys-padding-4) var(--mp-sys-padding-6);
+    padding: var(--mp-sys-padding-4) var(--panel-padding-inline);
     border-bottom: var(--panel-border);
   }
 
@@ -20,7 +28,7 @@
   }
 
   &__footer {
-    padding: var(--mp-sys-padding-3) var(--mp-sys-padding-6);
+    padding: var(--mp-sys-padding-3) var(--panel-padding-inline);
     border-top: var(--panel-border);
     font-size: var(--mp-sys-font-size-2);
     color: var(--panel-footer-color);

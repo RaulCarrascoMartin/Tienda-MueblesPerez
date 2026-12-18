@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "../../../../../styles/s01_utilities" as utilities;
+
 .c-button {
   // Tokens de diseño
   --button-primary-background-color: var(--mp-sys-color-primary-3);
@@ -10,6 +13,7 @@
   --button-disabled-color: var(--mp-sys-color-gray-6);
 
   display: inline-flex;
+  width: var(--button-privateState-width, auto);
   align-items: center;
   justify-content: center;
   gap: var(--mp-sys-padding-2);
@@ -34,6 +38,14 @@
     --button-privateState-background-color: var(--button-secondary-background-color);
     --button-privateState-background-color-hover: var(--button-secondary-background-color-hover);
     --button-privateState-color: var(--button-secondary-color);
+  }
+
+  &--stretch-mobile {
+    --button-privateState-width: 100%;
+
+    @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
+      --button-privateState-width: auto;
+    }
   }
 
   &:hover {

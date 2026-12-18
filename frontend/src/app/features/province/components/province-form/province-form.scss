@@ -1,0 +1,87 @@
+@use "sass:map";
+@use "../../../../../styles/s01_utilities" as utilities;
+
+.c-province-form {
+  // Tokens de diseño
+  --province-form-padding: var(--mp-sys-padding-4);
+  --province-form-code-width-create: var(--mp-sys-layout-width-4);
+  --province-form-code-width-edit: var(--mp-sys-layout-width-3);
+  --province-form-code-label-color: var(--mp-sys-color-gray-4);
+  --province-form-max-width: var(--mp-sys-layout-width-5);
+
+  @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
+    --province-form-padding: var(--mp-sys-padding-6);
+  }
+
+  // Estado privado
+  --province-form-privateState-columns: minmax(0, 1fr);
+  --province-form-privateState-wide-column: auto;
+  --province-form-privateState-max-width: none;
+
+  display: block;
+  max-width: var(--province-form-privateState-max-width);
+
+  &--variant-create {
+    --province-form-privateState-code-width: var(--province-form-code-width-create);
+    --province-form-privateState-max-width: var(--province-form-max-width);
+  }
+
+  &--variant-edit {
+    --province-form-privateState-code-width: var(--province-form-code-width-edit);
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: var(--province-form-privateState-columns);
+    column-gap: var(--mp-sys-padding-4);
+    row-gap: var(--mp-sys-padding-2);
+    align-items: start;
+    padding: var(--province-form-padding);
+  }
+
+  &__code {
+    margin: var(--mp-sys-margin-0);
+  }
+
+  &__code-label {
+    font-size: var(--mp-sys-font-size-1);
+    color: var(--province-form-code-label-color);
+  }
+
+  &__code-value {
+    margin: var(--mp-sys-margin-0);
+    font-size: var(--mp-sys-font-size-5);
+    font-weight: 700;
+  }
+
+  &__community,
+  &__actions {
+    grid-column: var(--province-form-privateState-wide-column);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mp-sys-padding-3);
+  }
+
+  @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
+    &__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (min-width: map.get(utilities.$breakpoints, "desktop")) {
+    &--variant-create {
+      --province-form-privateState-columns: var(--province-form-privateState-code-width)
+        minmax(0, 1fr);
+      --province-form-privateState-wide-column: 1 / -1;
+    }
+
+    &--variant-edit {
+      --province-form-privateState-columns: var(--province-form-privateState-code-width)
+        minmax(0, 1fr) minmax(0, 1fr) auto;
+    }
+  }
+}

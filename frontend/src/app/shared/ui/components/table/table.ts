@@ -1,4 +1,5 @@
-import { Component, computed, contentChildren, input } from '@angular/core';
+import { Component, computed, contentChildren, input, output } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { Column } from './column';
 
@@ -17,7 +18,7 @@ type TableEntry<T> = { group: TableGroup<T> } | { row: T };
 // Recibe `data` (lista normal) o `groups` (filas agrupadas), uno de los dos.
 @Component({
   selector: 'mp-table',
-  imports: [MatTableModule],
+  imports: [MatTableModule, MatIconModule],
   templateUrl: './table.html',
   styleUrl: './table.scss',
 })
@@ -27,10 +28,16 @@ export class Table<T> {
   // Título de la tabla para lectores de pantalla.
   readonly caption = input<string>();
 
+  // Con filas pulsables salen la flecha y el hover, y cada fila emite `rowClick`.
+  readonly clickable = input(false);
+  readonly rowClick = output<T>();
+
   protected readonly columns = contentChildren(Column);
-  protected readonly displayedColumns = computed(() =>
-    this.columns().map((column) => column.field()),
-  );
+  protected readonly chevronColumn = 'mp-table-chevron';
+  protected readonly displayedColumns = computed(() => {
+    const fields = this.columns().map((column) => column.field());
+    return this.clickable() ? [...fields, this.chevronColumn] : fields;
+  });
   protected readonly groupColumns = ['mp-table-group'];
 
   protected readonly entries = computed<TableEntry<T>[]>(() => {
@@ -41,6 +48,13 @@ export class Table<T> {
   });
 
   protected readonly isGroup = (_index: number, entry: TableEntry<T>): boolean => 'group' in entry;
+
+  protected open(row: T, event?: Event): void {
+    if (this.clickable()) {
+      event?.preventDefault();
+      this.rowClick.emit(row);
+    }
+  }
 
   protected cellValue(row: T, field: string): unknown {
     return (row as unknown as Record<string, unknown>)[field];

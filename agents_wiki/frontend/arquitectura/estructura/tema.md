@@ -107,9 +107,11 @@ el código. El texto va en el tono 2 de su gama.
   la posición 4 (6px) en botones, campos, tarjetas, el menú desplegable y los elementos del
   menú lateral. La posición 3 (4px) está en `corner-extra-small` de Material, sin ningún
   componente que la use todavía.
-- `$layout-widths`, de la posición 1 a la 2: `256px, 380px`. La posición 1 (256px) es el ancho
-  del menú lateral del panel; la 2 (380px), el ancho máximo del buscador de los listados. Es
-  una ampliación propia (ver ADR).
+- `$layout-widths`, de la posición 1 a la 5: `256px, 380px, 96px, 128px, 560px`. La posición 1
+  (256px) es el ancho del menú lateral del panel; la 2 (380px), el ancho máximo del buscador de
+  los listados; la 3 (96px), el campo del código en una fila; la 4 (128px), el código en un
+  alta; la 5 (560px), el ancho máximo de un formulario de alta y de un diálogo. Es una
+  ampliación propia (ver ADR).
 - `$border-widths`, de la posición 1 a la 3: `1px, 2px, 3px`. La posición 1 (1px) en los
   bordes de tarjetas, campos y tabla; la 2 (2px) en el anillo y el hueco del foco de
   teclado; la 3 (3px) en su contorno. Es una ampliación propia (ver ADR).
@@ -145,6 +147,5 @@ Reglas ya decididas, sin aplicar todavía porque no existe el componente que las
 No se crean clases por adelantado para ellas: se documentan aquí y se aplican cuando el
 componente exista.
 
-- Diálogos: radio en la posición 4 (6px), para el marco `c-dialog` que describe `diseno.md`.
 - Cursiva de Cormorant en peso 500, solo en una palabra destacada por título.
 - `font-feature-settings: 'lnum'` en las cifras que son números de pasos.

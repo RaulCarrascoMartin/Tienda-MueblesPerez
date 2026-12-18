@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ApplicationRef } from '@angular/core';
+import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Province } from '../generated/model/models';
 import { ProvincesApi } from './provinces-api';
@@ -45,5 +45,29 @@ describe('ProvincesApi', () => {
 
     expect(provinces.status()).toBe('error');
     expect(provinces.error()).toMatchObject({ status: 500 });
+  });
+
+  it('gets one province by its code', () => {
+    const api = TestBed.inject(ProvincesApi);
+    TestBed.runInInjectionContext(() => api.getProvince(signal('46')));
+    TestBed.tick();
+
+    httpTesting.expectOne({ method: 'GET', url: '/api/provinces/46' });
+  });
+
+  it('creates, updates and deletes a province', () => {
+    const api = TestBed.inject(ProvincesApi);
+    const province: Province = { code: '99', name: 'Prueba', communityCode: '10' };
+
+    api.createProvince(province).subscribe();
+    const create = httpTesting.expectOne({ method: 'POST', url: '/api/provinces' });
+    expect(create.request.body).toEqual(province);
+
+    api.updateProvince('99', { name: 'Otra', communityCode: '10' }).subscribe();
+    const update = httpTesting.expectOne({ method: 'PUT', url: '/api/provinces/99' });
+    expect(update.request.body).toEqual({ name: 'Otra', communityCode: '10' });
+
+    api.deleteProvince('99').subscribe();
+    httpTesting.expectOne({ method: 'DELETE', url: '/api/provinces/99' });
   });
 });

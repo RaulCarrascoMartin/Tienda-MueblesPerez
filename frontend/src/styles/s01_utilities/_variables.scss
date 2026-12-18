@@ -47,8 +47,9 @@ $border-radius: (0px, 2px, 4px, 6px, 8px, 12px, 16px);
 $widths: (0px, 1px, 4px, 8px, 12px, 16px, 20px, 24px, 28px, 32px, 36px, 40px);
 
 // Anchos de la estructura del panel: 1 para el ancho del menú lateral; 2 para el
-// ancho máximo del buscador de los listados.
-$layout-widths: (256px, 380px);
+// ancho máximo del buscador de los listados; 3 para el campo del código en una fila;
+// 4 para el código en un alta; 5 para el ancho máximo de un formulario de alta y de un diálogo.
+$layout-widths: (256px, 380px, 96px, 128px, 560px);
 
 // Anchos de borde: contornos, separadores y el foco de teclado.
 $border-widths: (1px, 2px, 3px);

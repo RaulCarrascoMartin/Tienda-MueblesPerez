@@ -1,6 +1,14 @@
 <mat-form-field class="c-edit-field" appearance="outline">
   <mat-label>{{ label() }}</mat-label>
-  <input matInput [type]="inputType()" [(ngModel)]="value" />
+  <input
+    #field
+    matInput
+    [type]="inputType()"
+    [attr.maxlength]="maxlength() ?? null"
+    [attr.inputmode]="inputmode()"
+    [errorStateMatcher]="errorStateMatcher"
+    [(ngModel)]="value"
+  />
   @if (type() === 'password') {
     <button
       type="button"
@@ -12,4 +20,5 @@
       <mat-icon>{{ passwordVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
     </button>
   }
+  <mat-error>{{ error() }}</mat-error>
 </mat-form-field>

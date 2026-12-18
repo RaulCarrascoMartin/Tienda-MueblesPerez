@@ -1,12 +1,6 @@
 <mp-page-header heading="Provincias">
   <div class="l-flex l-flex--wrap">
-    <button
-      button
-      type="button"
-      disabled
-      title="Se activará cuando exista la pantalla para crear una provincia."
-      data-testid="new-province-button"
-    >
+    <button button type="button" data-testid="new-province-button" (click)="create()">
       <mat-icon aria-hidden="true">add</mat-icon>
       Nueva provincia
     </button>
@@ -40,7 +34,12 @@
   >
     <ng-template>
       @if (groups().length > 0) {
-        <mp-table [groups]="groups()" caption="Provincias agrupadas por comunidad autónoma">
+        <mp-table
+          [groups]="groups()"
+          caption="Provincias agrupadas por comunidad autónoma"
+          [clickable]="true"
+          (rowClick)="open($event)"
+        >
           <mp-column header="Código" field="code" variant="code" />
           <mp-column header="Provincia" field="name" variant="name" />
         </mp-table>

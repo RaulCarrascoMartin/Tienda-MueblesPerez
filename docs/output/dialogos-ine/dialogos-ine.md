@@ -4,12 +4,11 @@
 - **Para qué sirve:** dar de alta, editar y borrar sin salir del listado · **Quién la usa:** un trabajador
 - **Ficheros:** `dialogos-ine.html`, `dialogos-ine.png`, `dialogos-ine-movil.png`, `dialogos-ine-creacion.png` y `dialogos-ine-borrar.png`. Si no coinciden con este documento, manda este documento.
 - **Antes de programar, lee:** `tema.md`, `diseno.md` y `styles.md`, en `agents_wiki/frontend/arquitectura/estructura/`.
-- **Sustituye** las pantallas propias de alta y edición que describen `detalle-comunidad.md` y `detalle-municipio.md`, sus confirmaciones de borrado y el alta de `detalle-provincia.md`.
+- **Sustituye** las pantallas propias de alta y edición que describen `detalle-comunidad.md` y `detalle-municipio.md` y sus confirmaciones de borrado.
 
 ## Funcionalidad
 | Diálogo | Se abre desde | Contenido | Botones |
 |---|---|---|---|
-| Nueva provincia | «Nueva provincia», en el listado de provincias | código, nombre, comunidad autónoma («Elige una») | «Dar de alta la provincia», «Cancelar» |
 | Nueva comunidad | «Nueva comunidad», en su listado | código, nombre | «Dar de alta la comunidad», «Cancelar» |
 | Editar comunidad | una fila de su listado | código (solo lectura), nombre | «Guardar», «Borrar la comunidad», ✕ |
 | Nuevo municipio | «Nuevo municipio», en el detalle de provincia | provincia (solo lectura), código, nombre | «Dar de alta el municipio», «Cancelar» |
@@ -17,7 +16,7 @@
 | Borrar comunidad o municipio | «Borrar…» en la edición | código, provincia (municipio), nombre y nota | «Cancelar», «Aceptar» |
 
 - Todos los campos son obligatorios.
-- La edición y el borrado de provincia siguen como en `detalle-provincia.md`.
+- El alta, la edición y el borrado de provincia son pantallas, no diálogos: ver `detalle-provincia.md`.
 
 ## Distribución
 - Diálogo centrado de 560 px como máximo y 92vw, sobre la pantalla de fondo oscurecida entera. Si no cabe de alto, hace scroll dentro.
@@ -64,7 +63,7 @@
 |---|---|---|
 | Diálogo modal | Las pantallas propias quedaban casi vacías | Pantalla aparte |
 | Versión compacta | La eligió el usuario; mantiene la tarjeta ya aprobada | Cabecera y pie separados; dos columnas |
-| Edición y borrado de provincia sin diálogo | Con sus municipios la pantalla no queda vacía | Pasarlos también a diálogo |
+| Alta, edición y borrado de provincia sin diálogo | Con sus municipios la pantalla no queda vacía | Pasarlos también a diálogo |
 | «Cancelar» y «Aceptar» al borrar | Lo pide `diseno.md` | «Borrar…» y «Volver» |
 
 ## Pendiente
