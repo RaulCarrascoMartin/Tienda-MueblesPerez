@@ -29,37 +29,55 @@ propia sobre lo que pide el profesor (ver ADR).
 ## Usos
 
 - Fondo de página: `white-3`.
-- Tarjetas, cabecera y tabla: fondo `white-8` (no blanco puro), con borde de 1px en
-  `gray-7` y sin sombra. En la cabecera, el fondo va al 80 % y con desenfoque detrás.
+- Tarjetas y cabecera: fondo `white-8` (no blanco puro), con borde de 1px en
+  `gray-7` y sombra en la posición 2. En la cabecera, el fondo va al 80 % y con desenfoque detrás.
+  La tabla (`mp-table`) no lleva fondo, borde ni sombra propios: va pegada al panel que la
+  contiene y hereda los suyos.
 - Paneles (`mp-panel`): mismo tratamiento que las tarjetas (fondo `white-8`, borde de 1px en
-  `gray-7`, sin sombra, radio en la posición 4, 6px). El texto del pie, en `gray-4` y 14px
-  (posición 2).
+  `gray-7`, sombra en la posición 2, radio en la posición 4, 6px). El texto del pie, en `gray-4` y 14px
+  (posición 2). El contenido del panel va sin relleno, para que la tabla quede pegada a él.
 - Pie de página de la tienda: banda con fondo `primary-1` y texto `alternative-9`.
 - Campos de formulario: fondo transparente, borde de 1px en `gray-5` (no `gray-7`: el
   borde de un campo es más oscuro que el de una tarjeta).
-- Menú desplegable (`mat-menu`): fondo `white-8`, con borde de 1px en `gray-7`.
+- Menú desplegable (`mat-menu`): fondo `white-8`, con borde de 1px en `gray-7` y sombra en la posición 3.
 - Cabecera de la tabla: fondo `alternative-9`, texto en mayúsculas, 12px (posición 1), negrita y
   `gray-4`, con separación entre letras en la posición 1 (0.12em).
+- Filas de grupo de la tabla (`mp-table` con `groups`, como la comunidad autónoma): fondo
+  `primary-9` (token `--table-group-background-color`), para separarlas de sus filas. La línea
+  inferior de las filas es `gray-8`; solo la de la última fila de un grupo, justo antes del
+  siguiente, es `gray-7`.
 - Texto principal: `gray-1`. Texto secundario: `gray-4`. Placeholder: `gray-5`.
-- Botón primario: fondo `primary-3` (no `primary-5`, demasiado claro para texto blanco),
-  texto blanco, hover `primary-2`.
-- Botón secundario: fondo `alternative-8`, sin borde, texto `gray-1`, hover `alternative-7`.
+- Botones, dos ejes. La importancia decide la forma: primaria (rellena), secundaria (fondo
+  transparente y borde de 1px) y terciaria (sin borde ni fondo). La función decide el color:
+  normal, alternativa y peligrosa.
+- Importancia primaria: función normal, fondo `primary-3` (no `primary-5`, demasiado claro para
+  texto blanco), texto blanco, hover `primary-2`; función alternativa, fondo `alternative-8`, sin
+  borde, texto `gray-1`, hover `alternative-7`; función peligrosa, fondo `danger-3`, texto blanco,
+  hover `danger-2`.
+- Importancia secundaria y terciaria: el texto y el borde (solo en la secundaria) llevan el color
+  de la función (normal `primary-3`, alternativa `gray-1` con borde `alternative-6`, peligrosa
+  `danger-3`), y el hover rellena el fondo con el tono 9 de la gama de la función (`primary-9`,
+  `alternative-9`, `danger-9`).
 - Botones deshabilitados: fondo `gray-8` y texto `gray-6`, sin cambio al pasar el ratón.
 - Enlaces: `primary-3`, hover `primary-2`.
 - Menú lateral, elemento activo: fondo `primary-8`, texto `primary-1` en negrita, hover `primary-7`.
-- Hover del menú lateral y de las filas de tabla que se pueden pulsar: `alternative-9`. Las
-  filas que no se pueden pulsar no cambian al pasar el ratón.
+- Menú lateral, opción deshabilitada: texto `gray-6`, sin fondo ni cambio al pasar el ratón.
+- Menú lateral, opciones que se pueden pulsar: hover `alternative-8`, un tono más oscuro que el
+  fondo `white-3` del menú.
+- Hover de las filas de tabla que se pueden pulsar: `alternative-9`. Las filas que no se pueden
+  pulsar no cambian al pasar el ratón.
 - Regla general: el hover es un tono más oscuro de la misma gama; si el componente no
-  tiene gama propia, usa `alternative-9`. Excepción: las categorías de la cabecera de la
-  tienda marcan el hover con una línea inferior `alternative-6`, y la activa con una
-  `primary-3`.
+  tiene gama propia, usa `alternative-9`. Excepciones: las opciones del menú lateral usan
+  `alternative-8` (un tono más oscuro que el fondo `white-3` del menú), y las categorías de
+  la cabecera de la tienda marcan el hover con una línea inferior `alternative-6`, y la
+  activa con una `primary-3`.
 - Cabecera, avatar del usuario: fondo `alternative-8`, borde de 1px en `alternative-6`, radio en la
   posición 4 (6px), texto en negrita y `gray-2`. Botón de usuario: hover `alternative-9` y
   radio en la posición 4 (6px).
 - Zona de contenido del panel (`main-layout`): relleno de 28px (posición 7 de
   `$paddings`) arriba y 40px (posición 10, la más alta de la escala) a los lados y abajo.
 - El menú lateral (`mat-sidenav`) va sin esquinas redondeadas.
-- Hover de los enlaces del menú lateral: fondo del propio enlace (`alternative-9`, radio en la
+- Hover de los enlaces del menú lateral: fondo del propio enlace (`alternative-8`, radio en la
   posición 4), no la capa de hover de Material (a opacidad 0): así el texto queda delante.
   Los enlaces miden 40px de alto (posición 11 de `$widths`), no los 48px por defecto de
   `mat-list-item`.
@@ -113,7 +131,7 @@ el código. El texto va en el tono 2 de su gama.
   alta; la 5 (560px), el ancho máximo de un formulario de alta y de un diálogo. Es una
   ampliación propia (ver ADR).
 - `$border-widths`, de la posición 1 a la 3: `1px, 2px, 3px`. La posición 1 (1px) en los
-  bordes de tarjetas, campos y tabla; la 2 (2px) en el anillo y el hueco del foco de
+  bordes de tarjetas, paneles, campos y filas de la tabla; la 2 (2px) en el anillo y el hueco del foco de
   teclado; la 3 (3px) en su contorno. Es una ampliación propia (ver ADR).
 - `$letter-spacings`, de la posición 1 a la 2: `0.12em, 0.16em`. La posición 1 (0.12em) en
   la cabecera de la tabla, en mayúsculas; la 2 (0.16em) en el logo y en la etiqueta pequeña
@@ -141,6 +159,10 @@ negrita (700), mayúsculas, separación entre letras en la posición 2 (0.16em) 
 Nunca se aplica al elemento `small`: cambiaría todas las notas y avisos de la app, que no
 deben salir en mayúsculas.
 
+## Sombras
+
+`$shadows` (en `s01_utilities/_variables.scss`), de la posición 0 a la 3: ninguna, `0 1px 2px`, `0 2px 6px` y `0 8px 16px`. Las tarjetas, la cabecera y los paneles usan la 2 (la tabla hereda la del panel); el menú desplegable y los diálogos, la 3. Los bordes se mantienen.
+
 ## Pendiente de aplicar
 
 Reglas ya decididas, sin aplicar todavía porque no existe el componente que las necesita.
@@ -149,3 +171,5 @@ componente exista.
 
 - Cursiva de Cormorant en peso 500, solo en una palabra destacada por título.
 - `font-feature-settings: 'lnum'` en las cifras que son números de pasos.
+- Movimiento: `transition` solo en `color`, `background-color` y `border-color`, de 150 ms; sin animaciones que no comuniquen un cambio de estado.
+- Arrastrar y soltar: `@angular/cdk/drag-drop`, cuando exista una pantalla que lo necesite.

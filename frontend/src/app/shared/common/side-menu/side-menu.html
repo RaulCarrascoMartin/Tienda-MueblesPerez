@@ -1,19 +1,62 @@
 <div class="c-side-menu">
-  <div class="c-side-menu__section">
-    <div class="c-side-menu__title" id="side-menu-title-administracion">
-      <span class="c-overline c-overline--variant-secondary"> Administración </span>
+  @for (section of sections; track section.id) {
+    <div class="c-side-menu__section">
+      <div class="c-side-menu__title" [id]="section.titleId">
+        <span class="c-overline c-overline--variant-secondary">{{ section.title }}</span>
+      </div>
+      <mat-nav-list class="c-side-menu__list" [attr.aria-labelledby]="section.titleId">
+        @for (option of section.options; track option.testId) {
+          @if (option.path) {
+            <a
+              mat-list-item
+              class="c-side-menu__item"
+              [attr.data-testid]="option.testId"
+              [routerLink]="option.path"
+              routerLinkActive="c-side-menu__item--active"
+              #rla="routerLinkActive"
+              [activated]="rla.isActive"
+            >
+              <span matListItemTitle>{{ option.label }}</span>
+            </a>
+          } @else {
+            <a
+              mat-list-item
+              class="c-side-menu__item c-side-menu__item--disabled"
+              [attr.data-testid]="option.testId"
+              disabled
+              title="Próximamente"
+            >
+              <span matListItemTitle>{{ option.label }}</span>
+            </a>
+          }
+        }
+      </mat-nav-list>
     </div>
-    <mat-nav-list class="c-side-menu__list" aria-labelledby="side-menu-title-administracion">
-      <a
-        mat-list-item
-        class="c-side-menu__item"
-        routerLink="/provincias"
-        routerLinkActive="c-side-menu__item--active"
-        #rla="routerLinkActive"
-        [activated]="rla.isActive"
-      >
-        <span matListItemTitle>Provincias</span>
-      </a>
-    </mat-nav-list>
-  </div>
+  }
+  <mat-action-list class="c-side-menu__list c-side-menu__list--end" aria-label="Cuenta">
+    @for (option of endOptions; track option.testId) {
+      @if (option.action === 'logOut') {
+        <button
+          type="button"
+          mat-list-item
+          class="c-side-menu__item"
+          [attr.data-testid]="option.testId"
+          (click)="session.logOut()"
+        >
+          <span matListItemTitle>{{ option.label }}</span>
+        </button>
+      } @else {
+        <button
+          type="button"
+          mat-list-item
+          class="c-side-menu__item c-side-menu__item--disabled"
+          [attr.data-testid]="option.testId"
+          disabled
+          title="Próximamente"
+        >
+          <span matListItemTitle>{{ option.label }}</span>
+        </button>
+      }
+    }
+  </mat-action-list>
 </div>

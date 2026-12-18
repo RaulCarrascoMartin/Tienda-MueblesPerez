@@ -1,5 +1,7 @@
 // Modificadores globales de color de texto, fondo y borde, generados con SASS
 // desde los colores y los semánticos de s01_utilities/_variables.scss.
+// Sin versión responsiva (@tablet, @desktop, @fulldesktop): serían miles de
+// reglas más y harían pasar el presupuesto del bundle inicial.
 
 @use "sass:list";
 @use "sass:map";

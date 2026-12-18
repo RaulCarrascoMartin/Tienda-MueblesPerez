@@ -1,45 +1,55 @@
 // Modificadores globales de margin y padding, generados con SASS desde
 // s01_utilities/_variables.scss. Van con !important y se usan desde el HTML.
+// Primero las clases base y después las responsivas (@tablet, @desktop,
+// @fulldesktop), generadas con $breakpoints.
 
 @use "sass:list";
 @use "../s01_utilities" as utilities;
 
-@for $i from 0 through list.length(utilities.$margins) - 1 {
-  .g--margin-#{$i} {
-    margin: var(--mp-sys-margin-#{$i}) !important;
-  }
-  .g--margin-horizontal-#{$i} {
-    margin-left: var(--mp-sys-margin-#{$i}) !important;
-    margin-right: var(--mp-sys-margin-#{$i}) !important;
-  }
-  .g--margin-vertical-#{$i} {
-    margin-top: var(--mp-sys-margin-#{$i}) !important;
-    margin-bottom: var(--mp-sys-margin-#{$i}) !important;
+// $suffix es "" en las base y "\\@<breakpoint>" en las responsivas.
+@mixin spacing($suffix) {
+  @for $i from 0 through list.length(utilities.$margins) - 1 {
+    .g--margin-#{$i}#{$suffix} {
+      margin: var(--mp-sys-margin-#{$i}) !important;
+    }
+    .g--margin-horizontal-#{$i}#{$suffix} {
+      margin-left: var(--mp-sys-margin-#{$i}) !important;
+      margin-right: var(--mp-sys-margin-#{$i}) !important;
+    }
+    .g--margin-vertical-#{$i}#{$suffix} {
+      margin-top: var(--mp-sys-margin-#{$i}) !important;
+      margin-bottom: var(--mp-sys-margin-#{$i}) !important;
+    }
+
+    @each $side in (top, bottom, left, right) {
+      .g--margin-#{$side}-#{$i}#{$suffix} {
+        margin-#{$side}: var(--mp-sys-margin-#{$i}) !important;
+      }
+    }
   }
 
-  @each $side in (top, bottom, left, right) {
-    .g--margin-#{$side}-#{$i} {
-      margin-#{$side}: var(--mp-sys-margin-#{$i}) !important;
+  @for $i from 0 through list.length(utilities.$paddings) - 1 {
+    .g--padding-#{$i}#{$suffix} {
+      padding: var(--mp-sys-padding-#{$i}) !important;
+    }
+    .g--padding-horizontal-#{$i}#{$suffix} {
+      padding-left: var(--mp-sys-padding-#{$i}) !important;
+      padding-right: var(--mp-sys-padding-#{$i}) !important;
+    }
+    .g--padding-vertical-#{$i}#{$suffix} {
+      padding-top: var(--mp-sys-padding-#{$i}) !important;
+      padding-bottom: var(--mp-sys-padding-#{$i}) !important;
+    }
+
+    @each $side in (top, bottom, left, right) {
+      .g--padding-#{$side}-#{$i}#{$suffix} {
+        padding-#{$side}: var(--mp-sys-padding-#{$i}) !important;
+      }
     }
   }
 }
 
-@for $i from 0 through list.length(utilities.$paddings) - 1 {
-  .g--padding-#{$i} {
-    padding: var(--mp-sys-padding-#{$i}) !important;
-  }
-  .g--padding-horizontal-#{$i} {
-    padding-left: var(--mp-sys-padding-#{$i}) !important;
-    padding-right: var(--mp-sys-padding-#{$i}) !important;
-  }
-  .g--padding-vertical-#{$i} {
-    padding-top: var(--mp-sys-padding-#{$i}) !important;
-    padding-bottom: var(--mp-sys-padding-#{$i}) !important;
-  }
-
-  @each $side in (top, bottom, left, right) {
-    .g--padding-#{$side}-#{$i} {
-      padding-#{$side}: var(--mp-sys-padding-#{$i}) !important;
-    }
-  }
+@include spacing("");
+@include utilities.for-each-breakpoint(utilities.$breakpoints) using ($name) {
+  @include spacing("\\@#{$name}");
 }

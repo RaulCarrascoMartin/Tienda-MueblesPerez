@@ -7,14 +7,14 @@ shared/
 ├─ ui/                          genéricos: no conocen la app
 │  ├─ components/<name>/        componente reutilizable (table, dialog-frame...)
 │  ├─ dialogs/<name>/           diálogo reutilizable con su -service.ts (confirm-dialog)
-│  └─ layout/<name>/            contenedor que coloca otros componentes (page, form-layout)
+│  └─ layouts/<name>/           contenedor que coloca otros componentes (page, form-layout)
 └─ common/<name>/               pieza propia de la app que no es funcionalidad
                                 (main-layout, header, side-menu, footer, login)
 ```
 
 - `ui/` es lo genérico y podría llevarse a otra app. `common/` es lo propio de la app que no es funcionalidad: el marco y el login.
 - Un componente de `ui/` que importa un modelo de `api/` ya conoce la tienda: debe ir a `features/<funcionalidad>/components/`.
-- Cada componente va en su carpeta con `.ts`, `.html`, `.scss` y `.spec.ts`.
+- Cada componente de `shared/` va en su carpeta con `.ts`, `.html`, `.scss` y `.spec.ts`. En `features/`, solo los `components/` llevan `.scss`.
 
 ## Componentes propios y de Material
 
@@ -28,16 +28,16 @@ shared/
 | `mp-search-field` | `mat-form-field` y `matInput` | Buscador con icono, `ariaLabel` obligatorio y `focus()` |
 | `mp-state-message` | `mat-progress-spinner` al cargar; `mat-icon` en los demás | Estado de una pantalla o listado: cargando, error o vacío, con hueco para un botón |
 | `mp-resource` | `mp-state-message` | Recibe uno o varios `httpResource` de `api/`: cargando, error con «Reintentar» o el contenido |
-| `mp-dialog` | HTML propio; solo el botón × usa `mat-dialog-close` | Marco de los diálogos: título y botón de cerrar |
+| `mp-dialog` | HTML propio; solo el botón × usa `mat-dialog-close` | Marco de los diálogos: título y botón de cerrar (sin él con `closable` a `false`) |
 | `mp-confirm-dialog` (en `ui/dialogs/`) | `mp-dialog` | «Cancelar» y «Aceptar»; se abre con `ConfirmDialogService.open()`, que devuelve `Promise<boolean>` |
 | `mp-title`, `mp-text`, `mp-messages`, `mp-read-field` | HTML propio | Material no tiene equivalente |
 
-- Excepción: el botón `<button button>` no usa `matButton`; tiene su CSS con BEM y tokens, copiando medidas y estados de Material 3 pero no sus clases.
+- Excepción: el botón `<button button>` no usa `matButton`; tiene su CSS con BEM y tokens, copiando medidas y estados de Material 3 pero no sus clases. Tiene dos entradas: `importance` (`primary`, `secondary`, `tertiary`) y `variant` (`normal`, `alternative`, `danger`).
 - El contenido de `mp-resource` va en un `<ng-template>`: no se crea hasta que todos los recursos tienen valor.
 - `mp-resource` saca los mensajes de error con el token `ERROR_MESSAGES` (`resource/error-messages.ts`), porque `ui/` no puede importar de `api/`. `app.config.ts` lo provee con `errorMessages()` de `api/api.ts`, y los tests que pintan un `mp-resource` dan una función falsa.
 
 ## `common/`
-- `main-layout`: `mat-sidenav-container` con el menú a la izquierda y `<router-outlet>` a la derecha (`mode="over"` en móvil, `mode="side"` en escritorio).
+- `main-layout`: `mat-sidenav-container` con el menú a la izquierda y `<router-outlet>` a la derecha (`mode="over"` en móvil y `mode="side"` en escritorio, según `BreakpointObserver` con `Breakpoints.Handset`).
 - `header`: `mat-toolbar` con un `mat-menu` de usuario.
-- `side-menu`: `mat-nav-list` con un `<a mat-list-item routerLink>` por opción.
+- `side-menu`: las opciones del panel en cuatro secciones con título (`mat-nav-list` con un `<a mat-list-item>` por opción; las sin pantalla, deshabilitadas) y, tras un separador, un `mat-action-list` final con «Mis datos» y «Salir».
 - `login`: `mp-card` con dos `mp-edit-field` y un botón.

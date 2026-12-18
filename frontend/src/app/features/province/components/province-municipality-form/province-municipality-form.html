@@ -1,0 +1,87 @@
+<div
+  class="c-province-municipality-form"
+  [class.c-province-municipality-form--variant-create]="mode() === 'create'"
+  [class.c-province-municipality-form--variant-edit]="mode() === 'edit'"
+>
+  <dl class="c-province-municipality-form__data">
+    @if (mode() === 'edit') {
+      <div class="c-province-municipality-form__row">
+        <dt class="c-province-municipality-form__label">Código</dt>
+        <dd class="c-province-municipality-form__value" data-testid="municipality-code">
+          {{ code() }}
+        </dd>
+      </div>
+    }
+    <div class="c-province-municipality-form__row">
+      <dt class="c-province-municipality-form__label">Provincia</dt>
+      <dd class="c-province-municipality-form__value" data-testid="municipality-province">
+        {{ provinceLabel() }}
+      </dd>
+    </div>
+  </dl>
+
+  <form class="c-province-municipality-form__fields" (ngSubmit)="submit()">
+    @if (mode() === 'create') {
+      <div class="c-province-municipality-form__code">
+        <mp-edit-field
+          #codeField
+          label="Código"
+          inputmode="numeric"
+          [maxlength]="5"
+          [error]="errors().code"
+          [(value)]="code"
+        />
+      </div>
+    }
+    <div class="c-province-municipality-form__name">
+      <mp-edit-field
+        #nameField
+        label="Nombre"
+        [maxlength]="150"
+        [error]="errors().name"
+        [(value)]="name"
+      />
+    </div>
+
+    <div class="c-province-municipality-form__actions">
+      <button
+        button
+        type="submit"
+        [stretchOnMobile]="true"
+        [disabled]="saving()"
+        data-testid="save-municipality-button"
+      >
+        {{ mode() === 'create' ? 'Dar de alta el municipio' : 'Guardar' }}
+      </button>
+      @if (mode() === 'create') {
+        <button
+          button
+          type="button"
+          importance="secondary"
+          [stretchOnMobile]="true"
+          data-testid="cancel-municipality-button"
+          (click)="cancel.emit()"
+        >
+          Cancelar
+        </button>
+      } @else {
+        <button
+          button
+          type="button"
+          importance="secondary"
+          [stretchOnMobile]="true"
+          [disabled]="saving()"
+          data-testid="delete-municipality-button"
+          (click)="remove.emit()"
+        >
+          <mat-icon aria-hidden="true">delete</mat-icon>
+          Borrar el municipio
+        </button>
+      }
+    </div>
+  </form>
+
+  @if (errorMessages().length > 0) {
+    <mp-state-message variant="error" [heading]="errorHeading()" [messages]="errorMessages()" />
+  }
+</div>

@@ -1,21 +1,30 @@
 // Modificadores globales de caja: ancho y overflow. Van con !important
-// y se usan desde el HTML.
+// y se usan desde el HTML. Primero las clases base y después las responsivas
+// (@tablet, @desktop, @fulldesktop), generadas con $breakpoints.
 
 @use "sass:list";
 @use "../s01_utilities" as utilities;
 
-@for $i from 1 through list.length(utilities.$widths) - 1 {
-  .g--width-#{$i} {
-    width: var(--mp-sys-width-#{$i}) !important;
+// $suffix es "" en las base y "\@<breakpoint>" en las responsivas.
+@mixin box($suffix) {
+  @for $i from 1 through list.length(utilities.$widths) - 1 {
+    .g--width-#{$i}#{$suffix} {
+      width: var(--mp-sys-width-#{$i}) !important;
+    }
+    .g--min-width-#{$i}#{$suffix} {
+      min-width: var(--mp-sys-width-#{$i}) !important;
+    }
+    .g--max-width-#{$i}#{$suffix} {
+      max-width: var(--mp-sys-width-#{$i}) !important;
+    }
   }
-  .g--min-width-#{$i} {
-    min-width: var(--mp-sys-width-#{$i}) !important;
-  }
-  .g--max-width-#{$i} {
-    max-width: var(--mp-sys-width-#{$i}) !important;
+
+  .g--overflow-auto#{$suffix} {
+    overflow: auto !important;
   }
 }
 
-.g--overflow-auto {
-  overflow: auto !important;
+@include box("");
+@include utilities.for-each-breakpoint(utilities.$breakpoints) using ($name) {
+  @include box("\\@#{$name}");
 }

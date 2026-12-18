@@ -168,3 +168,33 @@
 **Decisión:** `shared/ui` declara el `InjectionToken` `ERROR_MESSAGES` con el tipo de la función, y `app.config.ts` lo provee una vez con `errorMessages`.
 **Alternativas descartadas:** copiar la función dentro de `mp-resource`, porque habría que cambiar las dos a la vez; que la pase cada página, porque se repite en todas; llevar `mp-resource` a `shared/common`, porque es genérico.
 **Consecuencias:** un componente de `ui/` que necesite algo de la app lo pide con un token; sus tests dan uno falso.
+
+## [2026-12-18] Sombras por niveles
+**Contexto:** `styles.md` mencionaba una escala de sombras y el código tiene `$shadows`, pero `tema.md` mandaba «sin sombra»; el curso usa sombras por niveles.
+**Decisión:** `tema.md` define las sombras con `$shadows`: posición 2 para tarjetas, cabecera, tabla y paneles, y posición 3 para el menú desplegable y los diálogos. Se mantienen los bordes.
+**Alternativas descartadas:** mantener «sin sombra» y quitar `$shadows`; quitar los bordes, como pide el curso con «menos bordes».
+**Consecuencias:** hay que añadir las sombras a los componentes que hoy no las tienen (tarjetas, cabecera, tabla, paneles y menú).
+
+## [2026-12-18] Los diálogos se nombran con sufijo
+**Contexto:** el curso (pág. 14) pone el tipo por delante en los diálogos (`dialogo-carrito-cantidad`).
+**Decisión:** los diálogos llevan `dialog` como sufijo (`cart-quantity-dialog`, `confirm-dialog`), con la funcionalidad por delante.
+**Alternativas descartadas:** el prefijo del curso (`dialog-cart-quantity`).
+**Consecuencias:** el nombre queda ordenado por funcionalidad y coincide con `shared.md:9`; difiere del curso a propósito.
+
+## [2026-12-18] Botones por importancia y función
+**Contexto:** la wiki tenía un solo eje `--variant-*` y llamaba «secundario» a un botón de relleno `alternative-8`, mezclando importancia y función; el curso (pág. 2) los separa.
+**Decisión:** el botón tiene dos ejes: `importance` (primaria, secundaria y terciaria) y `variant` (normal, alternativa y peligrosa), cada uno con su modificador (`--importance-*`, `--variant-*`).
+**Alternativas descartadas:** mantener un solo eje; añadir solo el botón terciario sin separar importancia y función.
+**Consecuencias:** `button.ts` y `button.scss` tienen que pasar de `variant: 'primary' | 'secondary'` a los dos ejes; los botones existentes cambian de `variant="secondary"` a `variant="alternative"`.
+
+## [2026-12-18] La tabla hereda del panel
+**Contexto:** en la pantalla de provincias, la tabla puesta como caja con su propia sombra dentro del panel se veía como algo separado de él.
+**Decisión:** `mp-table` no lleva fondo, borde ni sombra propios: los hereda del `mp-panel` que la contiene, y el contenido del panel va sin relleno.
+**Alternativas descartadas:** la tabla con su propia tarjeta dentro del panel, porque se ve separada.
+**Consecuencias:** una tabla se usa dentro de un `mp-panel`; suelta no tendría fondo ni borde. Sustituye en lo de la tabla a la entrada «Sombras por niveles».
+
+## [2026-12-18] El menú lateral muestra todas las opciones del panel
+**Contexto:** el menú lateral del panel (issue #19) solo mostraba las opciones con pantalla hecha, y con una sola («Provincias») el panel parecía sin construir. Al completarlo (issue #30) hizo falta decidir qué hacer con las opciones sin pantalla y con «Mis datos» y «Salir», que la maqueta del panel (`docs/panel-provincias.html`) pone al final del menú.
+**Decisión:** el menú lateral muestra todas las opciones del enunciado agrupadas en cuatro secciones (Ventas, Catálogo, Operaciones, Administración), en ese orden. Las opciones sin pantalla se pintan deshabilitadas con el input `disabled` público de `mat-list-item`, que les da `aria-disabled`: sin `routerLink` ni `href`, sin foco, con `title="Próximamente"` y texto `gray-6`, sin cambio al pasar el ratón; se activan una a una añadiendo el `path` de su opción en `side-menu.ts`. «Mis datos» (deshabilitada hasta que exista su pantalla) y «Salir» (cierra la sesión con `Session.logOut`) van en un grupo final tras un separador, y siguen también en el menú de usuario de la cabecera: están en los dos sitios. El menú puede hacer scroll en ventanas bajas; las filas mantienen los 40px de `tema.md`.
+**Alternativas descartadas:** mostrar solo las opciones con pantalla (el menú no representaba el panel completo); dejar las sin pantalla como enlaces a rutas inexistentes (enlaces rotos); poner «Mis datos» y «Salir» solo en la cabecera, como decía la primera versión de la tarea (la maqueta aprobada los pone también en el menú).
+**Consecuencias:** cada pantalla nueva solo añade el `path` a su opción; el aspecto de las deshabilitadas vive en `tema.md` («Usos») y en el modificador `c-side-menu__item--disabled`; el cierre de sesión se ofrece desde el menú lateral y desde la cabecera con el mismo `Session`.

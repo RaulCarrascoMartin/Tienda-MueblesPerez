@@ -1,27 +1,35 @@
-@use '@angular/material' as mat;
-
 .c-table {
+  // Tokens de diseño
   --table-header-background-color: var(--mp-sys-color-alternative-9);
   --table-row-border-color: var(--mp-sys-color-gray-8);
   --table-section-border-color: var(--mp-sys-color-gray-7);
   --table-cell-color: var(--mp-sys-color-gray-1);
   --table-cell-color-code: var(--mp-sys-color-gray-4);
+  --table-cell-font-size: var(--mp-sys-font-size-3);
+  --table-cell-line-height: 1.5;
+  --table-cell-font-weight: 400;
+  --table-cell-font-weight-name: 600;
+  --table-cell-width: auto;
+  --table-cell-width-code: var(--mp-sys-width-1);
+  --table-cell-padding: var(--mp-sys-padding-2) var(--mp-sys-padding-6);
+  --table-caption-size: var(--mp-sys-width-1);
+  --table-group-cell-padding: var(--mp-sys-padding-4) var(--mp-sys-padding-6)
+    var(--mp-sys-padding-2);
+  --table-group-border: var(--mp-sys-border-width-1) solid var(--table-row-border-color);
+  --table-group-background-color: var(--mp-sys-color-primary-9);
+  --table-group-gap: var(--mp-sys-padding-4);
   --table-group-name-color: var(--mp-sys-color-gray-1);
+  --table-group-name-font-family: var(--mp-sys-font-serif);
+  --table-group-name-font-size: var(--mp-sys-font-size-6);
+  --table-group-name-font-weight: 500;
+  --table-group-name-line-height: 1.15;
   --table-group-count-color: var(--mp-sys-color-gray-4);
+  --table-group-count-font-size: var(--mp-sys-font-size-2);
+  --table-group-count-font-weight: 600;
   --table-row-hover-background-color: var(--mp-sys-color-alternative-9);
   --table-chevron-color: var(--mp-sys-color-gray-5);
 
   width: 100%;
-
-  // Sin altura fija: la da el relleno de las celdas.
-  @include mat.table-overrides(
-    (
-      header-container-height: auto,
-      row-item-container-height: auto,
-      row-item-label-text-size: var(--mp-sys-font-size-3),
-      row-item-label-text-line-height: 1.5,
-    )
-  );
 
   tr[mat-header-row] {
     background-color: var(--table-header-background-color);
@@ -31,15 +39,15 @@
   &__caption,
   &__hidden {
     position: absolute;
-    width: var(--mp-sys-width-1);
-    height: var(--mp-sys-width-1);
+    width: var(--table-caption-size);
+    height: var(--table-caption-size);
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
   }
 
   &__header-cell {
-    padding: var(--mp-sys-padding-2) var(--mp-sys-padding-6);
+    padding: var(--table-cell-padding);
     border-bottom-color: var(--table-section-border-color);
     text-transform: uppercase;
   }
@@ -71,11 +79,11 @@
 
   &__cell {
     --table-cell-privateState-color: var(--table-cell-color);
-    --table-cell-privateState-font-weight: 400;
-    --table-cell-privateState-width: auto;
+    --table-cell-privateState-font-weight: var(--table-cell-font-weight);
+    --table-cell-privateState-width: var(--table-cell-width);
 
     width: var(--table-cell-privateState-width);
-    padding: var(--mp-sys-padding-2) var(--mp-sys-padding-6);
+    padding: var(--table-cell-padding);
     border-bottom-color: var(--table-row-privateState-border-color);
     font-weight: var(--table-cell-privateState-font-weight);
     color: var(--table-cell-privateState-color);
@@ -83,11 +91,11 @@
     // El ancho mínimo posible: la columna se queda en lo que ocupa su cabecera.
     &--variant-code {
       --table-cell-privateState-color: var(--table-cell-color-code);
-      --table-cell-privateState-width: var(--mp-sys-width-1);
+      --table-cell-privateState-width: var(--table-cell-width-code);
     }
 
     &--variant-name {
-      --table-cell-privateState-font-weight: 600;
+      --table-cell-privateState-font-weight: var(--table-cell-font-weight-name);
     }
 
     &--variant-chevron {
@@ -97,8 +105,9 @@
   }
 
   &__group-cell {
-    padding: var(--mp-sys-padding-4) var(--mp-sys-padding-6) var(--mp-sys-padding-2);
-    border-bottom: var(--mp-sys-border-width-1) solid var(--table-row-border-color);
+    padding: var(--table-group-cell-padding);
+    border-bottom: var(--table-group-border);
+    background-color: var(--table-group-background-color);
     text-align: start;
   }
 
@@ -106,20 +115,20 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: var(--mp-sys-padding-4);
+    gap: var(--table-group-gap);
   }
 
   &__group-name {
-    font-family: var(--mp-sys-font-serif);
-    font-size: var(--mp-sys-font-size-6);
-    font-weight: 500;
-    line-height: 1.15;
+    font-family: var(--table-group-name-font-family);
+    font-size: var(--table-group-name-font-size);
+    font-weight: var(--table-group-name-font-weight);
+    line-height: var(--table-group-name-line-height);
     color: var(--table-group-name-color);
   }
 
   &__group-count {
-    font-size: var(--mp-sys-font-size-2);
-    font-weight: 600;
+    font-size: var(--table-group-count-font-size);
+    font-weight: var(--table-group-count-font-weight);
     white-space: nowrap;
     color: var(--table-group-count-color);
   }

@@ -12,3 +12,16 @@
     row-item-outline-color: var(--mp-sys-color-gray-8),
   )
 );
+
+// Solo el componente mp-table (c-table). Sin altura fija: la da el relleno de
+// las celdas, con los tokens de diseño de table.scss.
+.c-table {
+  @include mat.table-overrides(
+    (
+      header-container-height: auto,
+      row-item-container-height: auto,
+      row-item-label-text-size: var(--table-cell-font-size),
+      row-item-label-text-line-height: var(--table-cell-line-height),
+    )
+  );
+}

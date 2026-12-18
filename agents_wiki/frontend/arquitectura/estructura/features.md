@@ -5,7 +5,7 @@ Una carpeta por funcionalidad (una opción del menú), en singular. Dentro van h
 | Carpeta | Qué va | Selector |
 |---|---|---|
 | `pages/` | Páginas que crea el router, más `<feature>.routes.ts`. Sin `.scss` | No |
-| `dialogs/` | Diálogos abiertos con `MatDialog.open`, cada uno con su `-service.ts` | No |
+| `dialogs/` | Diálogos abiertos con su `-service.ts` (que es el único que usa `MatDialog`) | No |
 | `components/` | Componentes de negocio reutilizables, los únicos con `.scss` propio | `mp-*` |
 
 ```
@@ -32,6 +32,9 @@ features/
 - Una funcionalidad puede usar los `components/` y `dialogs/` de otra, pero nunca importar sus `pages/`: a ellas se llega navegando con el router.
 - Los nombres llevan la funcionalidad por delante (`product-list`, `order-card`, `cart-quantity-dialog`).
 - El panel de trabajadores solo es accesible para los trabajadores (guard por rol).
+- Las plantillas de `features/` solo usan `mat-icon` de Material (y `mat-progress-bar` si hace falta); el resto de Material va dentro de componentes `mp-*` de `shared/ui/`. Si hace falta otro, el código está en la carpeta equivocada.
+- El marco (cabecera y menú lateral) va en `shared/common/main-layout`, no en `app.ts`.
+- Cada `<feature>.routes.ts` exporta una constante `<FEATURE>_ROUTES` (`PROVINCE_ROUTES`), que `app.routes.ts` carga con `loadChildren`.
 
 ## Quién puede importar de quién
 

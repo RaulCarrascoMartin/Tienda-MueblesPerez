@@ -10,7 +10,6 @@
 
 html {
   color-scheme: light;
-  height: 100%;
 
   // La paleta de mat.theme no se ve en ningún sitio: mat.theme-overrides la
   // reescribe justo después con nuestros tokens --mp-sys-* (salvia y crema).
@@ -30,6 +29,4 @@ html {
 body {
   background-color: var(--mat-sys-background);
   color: var(--mat-sys-on-surface);
-  margin: 0;
-  height: 100%;
 }
