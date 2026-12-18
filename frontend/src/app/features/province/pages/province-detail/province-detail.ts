@@ -23,7 +23,15 @@ import { Table } from '../../../../shared/ui/components/table/table';
 import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog-service';
 import { ProvinceDelete } from '../../components/province-delete/province-delete';
 import { ProvinceForm } from '../../components/province-form/province-form';
+import { ProvinceMunicipalityDialogResult } from '../../dialogs/province-municipality-dialog/province-municipality-dialog';
+import { ProvinceMunicipalityDialogService } from '../../dialogs/province-municipality-dialog/province-municipality-dialog-service';
 import type { CanLeave } from '../province.routes';
+
+const MUNICIPALITY_MESSAGES: Record<ProvinceMunicipalityDialogResult, string> = {
+  created: 'Municipio dado de alta',
+  saved: 'Cambios guardados',
+  deleted: 'Municipio borrado',
+};
 
 @Component({
   imports: [
@@ -50,6 +58,7 @@ export class ProvinceDetail implements CanLeave {
   private readonly snackBar = inject(MatSnackBar);
   private readonly confirmDialog = inject(ConfirmDialogService);
   private readonly provincesApi = inject(ProvincesApi);
+  private readonly municipalityDialog = inject(ProvinceMunicipalityDialogService);
 
   private readonly code = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('code') ?? '')),
@@ -167,9 +176,31 @@ export class ProvinceDetail implements CanLeave {
     this.router.navigate(['/provincias']);
   }
 
+  protected async newMunicipality(): Promise<void> {
+    const province = this.current();
+    if (province) {
+      this.afterMunicipalityDialog(await this.municipalityDialog.open({ province }));
+    }
+  }
+
+  protected async editMunicipality(municipality: Municipality): Promise<void> {
+    const province = this.current();
+    if (province) {
+      this.afterMunicipalityDialog(await this.municipalityDialog.open({ province, municipality }));
+    }
+  }
+
   protected clearSearch(): void {
     this.search.set('');
     this.searchField().focus();
+  }
+
+  private afterMunicipalityDialog(result: ProvinceMunicipalityDialogResult | undefined): void {
+    if (!result) {
+      return;
+    }
+    this.municipalities.reload();
+    this.snackBar.open(MUNICIPALITY_MESSAGES[result], undefined, { duration: 4000 });
   }
 
   private hasChanges(): boolean {

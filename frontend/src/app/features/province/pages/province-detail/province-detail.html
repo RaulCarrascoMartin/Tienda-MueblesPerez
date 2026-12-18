@@ -70,10 +70,10 @@
         <button
           button
           type="button"
-          disabled
+          [disabled]="!current()"
           [stretchOnMobile]="true"
-          title="Se activará cuando exista la pantalla para crear un municipio."
           data-testid="new-municipality-button"
+          (click)="newMunicipality()"
         >
           <mat-icon aria-hidden="true">add</mat-icon>
           Nuevo municipio
@@ -93,7 +93,12 @@
     >
       <ng-template>
         @if (filtered().length > 0) {
-          <mp-table [data]="filtered()" caption="Municipios de la provincia">
+          <mp-table
+            [data]="filtered()"
+            caption="Municipios de la provincia"
+            [clickable]="true"
+            (rowClick)="editMunicipality($event)"
+          >
             <mp-column header="Código" field="code" variant="code" />
             <mp-column header="Municipio" field="name" variant="name" />
           </mp-table>

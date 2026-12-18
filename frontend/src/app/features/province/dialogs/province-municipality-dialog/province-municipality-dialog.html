@@ -1,0 +1,13 @@
+<mp-dialog [heading]="heading" [closable]="mode === 'edit'">
+  <mp-province-municipality-form
+    [mode]="mode"
+    [province]="data.province"
+    [municipality]="data.municipality"
+    [saving]="saving()"
+    [errorHeading]="errorHeading()"
+    [errorMessages]="errors()"
+    (save)="save($event)"
+    (cancel)="close()"
+    (remove)="remove()"
+  />
+</mp-dialog>

@@ -11,4 +11,13 @@ describe('Dialog', () => {
     expect(host.querySelector('h2')?.textContent).toBe('Título');
     expect(host.querySelector('button')?.getAttribute('aria-label')).toBe('Cerrar');
   });
+
+  it('hides the close button when it is not closable', async () => {
+    const fixture = TestBed.createComponent(Dialog);
+    fixture.componentRef.setInput('heading', 'Título');
+    fixture.componentRef.setInput('closable', false);
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('button')).toBeNull();
+  });
 });

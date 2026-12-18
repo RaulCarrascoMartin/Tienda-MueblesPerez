@@ -22,7 +22,7 @@
 - Diálogo centrado de 560 px como máximo y 92vw, sobre la pantalla de fondo oscurecida entera. Si no cabe de alto, hace scroll dentro.
 - Título arriba; datos de solo lectura; campos; botones abajo a la izquierda, el principal primero.
 - En las altas, código (128 px) y nombre en una fila.
-- El borrado sustituye el contenido del mismo diálogo, con el título «¿Borrar ‹nombre›?» y los botones a la derecha.
+- El borrado de un municipio abre encima la confirmación genérica (`ConfirmDialogService`), con el título «¿Borrar ‹nombre›?», el código, la provincia y la nota en el mensaje, y los botones a la derecha.
 - Los anchos de 128 y 560 px y el alto de 48 px de los campos no tienen token: añádelos antes a `_variables.scss`.
 
 ## Partes
@@ -65,6 +65,7 @@
 | Versión compacta | La eligió el usuario; mantiene la tarjeta ya aprobada | Cabecera y pie separados; dos columnas |
 | Alta, edición y borrado de provincia sin diálogo | Con sus municipios la pantalla no queda vacía | Pasarlos también a diálogo |
 | «Cancelar» y «Aceptar» al borrar | Lo pide `diseno.md` | «Borrar…» y «Volver» |
+| Municipio: la confirmación es el diálogo genérico y el error al borrar sale en el diálogo de edición (#34) | La confirmación devuelve `Promise<boolean>`, como pide `diseno.md`, y se reutiliza `mp-confirm-dialog` | Cambiar el contenido del mismo diálogo |
 
 ## Pendiente
-- El error al borrar se ve dentro del diálogo de confirmación: al programarlo, ver cómo encaja con la confirmación `Promise<boolean>` de `diseno.md`.
+Nada.

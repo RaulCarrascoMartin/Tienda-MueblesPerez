@@ -1,9 +1,11 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { ERROR_MESSAGES } from '../../../../shared/ui/components/resource/error-messages';
+import { ProvinceMunicipalityDialogService } from '../../dialogs/province-municipality-dialog/province-municipality-dialog-service';
 import { ProvinceDetail } from './province-detail';
 
 describe('ProvinceDetail', () => {
@@ -54,12 +56,48 @@ describe('ProvinceDetail', () => {
     return host.querySelector<T>(`[data-testid="${testId}"]`);
   }
 
-  it('shows the province, its municipalities and the disabled new button', async () => {
+  it('shows the province and its municipalities', async () => {
     await render(false);
 
     expect(host.querySelector('h1')?.textContent).toBe('Valencia');
     expect(find('municipality-count')?.textContent).toBe('2 municipios');
-    expect(find<HTMLButtonElement>('new-municipality-button')!.disabled).toBe(true);
+    expect(find<HTMLButtonElement>('new-municipality-button')!.disabled).toBe(false);
+  });
+
+  it('opens the new municipality dialog and reloads the list after creating', async () => {
+    await render(false);
+    const open = vi
+      .spyOn(TestBed.inject(ProvinceMunicipalityDialogService), 'open')
+      .mockResolvedValue('created');
+    const snackBar = vi.spyOn(TestBed.inject(MatSnackBar), 'open');
+
+    find('new-municipality-button')!.click();
+    await open.mock.results[0].value;
+    TestBed.tick();
+
+    expect(open).toHaveBeenCalledWith({
+      province: { code: '46', name: 'Valencia', communityCode: '10' },
+    });
+    httpTesting.expectOne('/api/municipalities?provinceCode=46').flush([]);
+    expect(snackBar).toHaveBeenCalledWith('Municipio dado de alta', undefined, {
+      duration: 4000,
+    });
+  });
+
+  it('opens the edit dialog from a municipality row', async () => {
+    await render(false);
+    const open = vi
+      .spyOn(TestBed.inject(ProvinceMunicipalityDialogService), 'open')
+      .mockResolvedValue(undefined);
+
+    find('table-row')!.click();
+    await fixture.whenStable();
+
+    expect(open).toHaveBeenCalledWith({
+      province: { code: '46', name: 'Valencia', communityCode: '10' },
+      municipality: { code: '46250', name: 'València', provinceCode: '46' },
+    });
+    httpTesting.expectNone('/api/municipalities?provinceCode=46');
   });
 
   it('searches the municipalities without accents', async () => {
