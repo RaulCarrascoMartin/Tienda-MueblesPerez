@@ -1,41 +1,153 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { SideMenu } from './side-menu';
+import { Session } from '../../../core/auth/session';
+
+@Component({ template: '' })
+class LoginStub {}
 
 describe('SideMenu', () => {
+  const SECTION_TITLES = ['Ventas', 'Catálogo', 'Operaciones', 'Administración'];
+  const OPTION_LABELS = [
+    'Pedidos',
+    'Clientes',
+    'Descuentos',
+    'Facturas',
+    'Muebles',
+    'Categorías',
+    'Compras',
+    'Facturas recibidas',
+    'Cuentas',
+    'Trabajadores',
+    'Provincias',
+  ];
+
+  async function renderMenu(): Promise<HTMLElement> {
+    const fixture = TestBed.createComponent(SideMenu);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  function sectionItems(host: HTMLElement): HTMLElement[] {
+    return [
+      ...host.querySelectorAll<HTMLElement>(
+        '.c-side-menu__section [data-testid^="side-menu-item-"]',
+      ),
+    ];
+  }
+
+  function endItems(host: HTMLElement): HTMLElement[] {
+    return [
+      ...host.querySelectorAll<HTMLElement>(
+        '.c-side-menu__list--end [data-testid^="side-menu-item-"]',
+      ),
+    ];
+  }
+
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.configureTestingModule({
+      providers: [provideRouter([{ path: 'login', component: LoginStub }])],
+    });
   });
 
-  it('groups the link under the "Administración" section title', async () => {
+  it('shows the four panel sections in order, each linked to its title', async () => {
+    const host = await renderMenu();
+
+    const titles = [...host.querySelectorAll<HTMLElement>('.c-side-menu__title')];
+    const lists = host.querySelectorAll('mat-nav-list');
+
+    expect(titles.length).toBe(4);
+    expect(lists.length).toBe(4);
+    expect(titles.map((title) => title.textContent?.trim())).toEqual(SECTION_TITLES);
+    titles.forEach((title, index) => {
+      expect(lists[index].getAttribute('aria-labelledby')).toBe(title.getAttribute('id'));
+    });
+  });
+
+  it('lists every panel option in order', async () => {
+    const host = await renderMenu();
+
+    expect(sectionItems(host).map((item) => item.textContent?.trim())).toEqual(OPTION_LABELS);
+  });
+
+  it('links only the provinces option to /provincias', async () => {
+    const host = await renderMenu();
+
+    const links = host.querySelectorAll<HTMLAnchorElement>('a[href]');
+    expect(links.length).toBe(1);
+    expect(links[0].getAttribute('href')).toBe('/provincias');
+    expect(links[0].getAttribute('data-testid')).toBe('side-menu-item-provincias');
+    expect(links[0].textContent?.trim()).toBe('Provincias');
+  });
+
+  it('disables the options whose screen does not exist yet', async () => {
+    const host = await renderMenu();
+
+    const items = sectionItems(host);
+    const disabled = items.filter(
+      (item) => item.getAttribute('data-testid') !== 'side-menu-item-provincias',
+    );
+
+    expect(items.length).toBe(11);
+    expect(disabled.length).toBe(10);
+    disabled.forEach((item) => {
+      expect(item.hasAttribute('href')).toBe(false);
+      expect(item.getAttribute('aria-disabled')).toBe('true');
+      expect(item.getAttribute('title')).toBe('Próximamente');
+    });
+
+    const enabled = host.querySelector<HTMLElement>('[data-testid="side-menu-item-provincias"]');
+    expect(enabled?.getAttribute('aria-disabled')).not.toBe('true');
+    expect(enabled?.getAttribute('title')).toBeNull();
+  });
+
+  it('puts the user actions at the end, after the sections', async () => {
+    const host = await renderMenu();
+
+    expect(endItems(host).map((item) => item.textContent?.trim())).toEqual(['Mis datos', 'Salir']);
+  });
+
+  it('disables mis datos until its screen exists', async () => {
+    const host = await renderMenu();
+
+    const myDetails = host.querySelector<HTMLElement>('[data-testid="side-menu-item-mis-datos"]');
+
+    expect(myDetails?.tagName).toBe('BUTTON');
+    expect(myDetails?.hasAttribute('href')).toBe(false);
+    expect(myDetails?.getAttribute('aria-disabled')).toBe('true');
+    expect(myDetails?.getAttribute('title')).toBe('Próximamente');
+  });
+
+  it('logs out through the menu option', async () => {
     const fixture = TestBed.createComponent(SideMenu);
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const host = fixture.nativeElement as HTMLElement;
-    const title = host.querySelector('.c-side-menu__title');
-    const list = host.querySelector('mat-nav-list');
-    expect(title?.textContent?.trim()).toBe('Administración');
-    expect(list?.getAttribute('aria-labelledby')).toBe(title?.id);
-  });
-
-  it('links to the provinces page', async () => {
-    const fixture = TestBed.createComponent(SideMenu);
-    await fixture.whenStable();
+    const session = TestBed.inject(Session);
+    session.logIn('Ana García');
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
-    const link = host.querySelector('a');
-    expect(link?.getAttribute('href')).toBe('/provincias');
-    expect(link?.textContent?.trim()).toBe('Provincias');
+    const logOutOption = host.querySelector<HTMLButtonElement>(
+      '[data-testid="side-menu-item-salir"]',
+    );
+
+    expect(logOutOption?.tagName).toBe('BUTTON');
+    expect(logOutOption?.getAttribute('aria-disabled')).not.toBe('true');
+
+    logOutOption?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(session.username()).toBeNull();
+    expect(TestBed.inject(Router).url).toBe('/login');
   });
 
   it('does not show icons', async () => {
-    const fixture = TestBed.createComponent(SideMenu);
-    await fixture.whenStable();
-    fixture.detectChanges();
+    const host = await renderMenu();
 
-    const host = fixture.nativeElement as HTMLElement;
     expect(host.querySelector('mat-icon')).toBeNull();
   });
 });

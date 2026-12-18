@@ -60,7 +60,7 @@ describe('Header', () => {
     expect(host.querySelector('.c-header__avatar')?.textContent).toBe('A');
   });
 
-  it('logs out through the only menu option', async () => {
+  it('shows mis datos disabled and logs out through the menu', async () => {
     const fixture = TestBed.createComponent(Header);
     fixture.detectChanges();
 
@@ -73,9 +73,17 @@ describe('Header', () => {
     fixture.detectChanges();
 
     const items = Array.from(document.querySelectorAll('[mat-menu-item]')) as HTMLElement[];
-    expect(items.map((item) => item.querySelector('span')?.textContent?.trim())).toEqual(['Salir']);
+    expect(items.map((item) => item.querySelector('span')?.textContent?.trim())).toEqual([
+      'Mis datos',
+      'Salir',
+    ]);
+    expect(items[0].hasAttribute('disabled')).toBe(true);
 
     items[0].click();
+    fixture.detectChanges();
+    expect(session.username()).toBe('Ana García');
+
+    items[1].click();
     fixture.detectChanges();
     await fixture.whenStable();
 

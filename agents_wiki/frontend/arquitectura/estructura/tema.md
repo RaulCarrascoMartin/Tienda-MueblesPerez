@@ -47,19 +47,23 @@ propia sobre lo que pide el profesor (ver ADR).
 - Botones deshabilitados: fondo `gray-8` y texto `gray-6`, sin cambio al pasar el ratón.
 - Enlaces: `primary-3`, hover `primary-2`.
 - Menú lateral, elemento activo: fondo `primary-8`, texto `primary-1` en negrita, hover `primary-7`.
-- Hover del menú lateral y de las filas de tabla que se pueden pulsar: `alternative-9`. Las
-  filas que no se pueden pulsar no cambian al pasar el ratón.
+- Menú lateral, opción deshabilitada: texto `gray-6`, sin fondo ni cambio al pasar el ratón.
+- Menú lateral, opciones que se pueden pulsar: hover `alternative-8`, un tono más oscuro que el
+  fondo `white-3` del menú.
+- Hover de las filas de tabla que se pueden pulsar: `alternative-9`. Las filas que no se pueden
+  pulsar no cambian al pasar el ratón.
 - Regla general: el hover es un tono más oscuro de la misma gama; si el componente no
-  tiene gama propia, usa `alternative-9`. Excepción: las categorías de la cabecera de la
-  tienda marcan el hover con una línea inferior `alternative-6`, y la activa con una
-  `primary-3`.
+  tiene gama propia, usa `alternative-9`. Excepciones: las opciones del menú lateral usan
+  `alternative-8` (un tono más oscuro que el fondo `white-3` del menú), y las categorías de
+  la cabecera de la tienda marcan el hover con una línea inferior `alternative-6`, y la
+  activa con una `primary-3`.
 - Cabecera, avatar del usuario: fondo `alternative-8`, borde de 1px en `alternative-6`, radio en la
   posición 4 (6px), texto en negrita y `gray-2`. Botón de usuario: hover `alternative-9` y
   radio en la posición 4 (6px).
 - Zona de contenido del panel (`main-layout`): relleno de 28px (posición 7 de
   `$paddings`) arriba y 40px (posición 10, la más alta de la escala) a los lados y abajo.
 - El menú lateral (`mat-sidenav`) va sin esquinas redondeadas.
-- Hover de los enlaces del menú lateral: fondo del propio enlace (`alternative-9`, radio en la
+- Hover de los enlaces del menú lateral: fondo del propio enlace (`alternative-8`, radio en la
   posición 4), no la capa de hover de Material (a opacidad 0): así el texto queda delante.
   Los enlaces miden 40px de alto (posición 11 de `$widths`), no los 48px por defecto de
   `mat-list-item`.

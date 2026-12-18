@@ -39,5 +39,5 @@ shared/
 ## `common/`
 - `main-layout`: `mat-sidenav-container` con el menú a la izquierda y `<router-outlet>` a la derecha (`mode="over"` en móvil, `mode="side"` en escritorio).
 - `header`: `mat-toolbar` con un `mat-menu` de usuario.
-- `side-menu`: `mat-nav-list` con un `<a mat-list-item routerLink>` por opción.
+- `side-menu`: las opciones del panel en cuatro secciones con título (`mat-nav-list` con un `<a mat-list-item>` por opción; las sin pantalla, deshabilitadas) y, tras un separador, un `mat-action-list` final con «Mis datos» y «Salir».
 - `login`: `mp-card` con dos `mp-edit-field` y un botón.
