@@ -1,0 +1,64 @@
+# Pantalla: Detalle de provincia
+
+> **Cambio (2026-12-18):** el alta ya no es una pantalla: es un diálogo, sin ruta propia. La edición y el borrado siguen como aquí, pero los municipios se crean y editan en diálogos. Manda [dialogos-ine.md](../dialogos-ine/dialogos-ine.md).
+
+- **Parte:** panel · **Rutas:** `/panel/provincias/nueva`, `/panel/provincias/:code` y `/panel/provincias/:code/borrar`
+- **Para qué sirve:** dar de alta, editar y borrar una provincia y ver sus municipios · **Quién la usa:** un trabajador
+- **Ficheros:** `detalle-provincia.html`, `detalle-provincia.png`, `detalle-provincia-movil.png`, `detalle-provincia-creacion.png` y `detalle-provincia-borrar.png`. Si no coinciden con este documento, manda este documento.
+- **Antes de programar, lee:** `tema.md`, `diseno.md` y `styles.md`, en `agents_wiki/frontend/arquitectura/estructura/`.
+
+## Funcionalidad
+- **Edición:** código (solo lectura), nombre y comunidad autónoma, con «Guardar»; «Borrar la provincia»; lista de municipios (código y nombre) con «Nuevo municipio».
+- **Creación:** código, nombre y comunidad autónoma («Elige una»), con «Dar de alta la provincia» y «Cancelar».
+- **Borrado:** código, provincia y comunidad autónoma, la nota «Solo se puede borrar si no tiene municipios.», «Borrar la provincia» y «Volver».
+- Los tres campos son obligatorios. Sin buscador ni paginación de municipios.
+
+## Distribución
+- Cabecera fija y menú lateral con «Provincias» activo, sin icono.
+- **Edición:** título con el nombre de la provincia y «Borrar la provincia» a la derecha. Debajo, a todo el ancho, un panel con los datos en una fila (código 96 px, nombre, comunidad y «Guardar») y otro con los municipios. Hueco `padding-6`.
+- **Borrado:** en la misma pantalla. Se ocultan el botón de la cabecera y el panel de datos, y en su sitio aparece el panel de confirmación; la lista de municipios sigue debajo.
+- **Creación:** título «Nueva provincia» y un panel de 560 px como máximo; código (128 px) y nombre en una fila y la comunidad debajo.
+- Los anchos de 96, 128 y 560 px y el alto de 48 px de los campos no tienen token: añádelos antes a `_variables.scss`.
+
+## Partes
+| Parte | Con qué se hace | Colores | Texto y medidas |
+|---|---|---|---|
+| Título | `mp-page-header`, `h1` | texto `gray-1` | `font-serif`, `font-size-8`, peso 500 |
+| Paneles | tarjeta | fondo `white-8`, borde `gray-7` | radio `border-radius-4`, relleno `padding-6`, sin sombra |
+| Campos | `mp-edit-field`; la comunidad, desplegable de Material | borde `gray-5`; con error `danger-3` | `font-size-3`, 48 px de alto |
+| Código en edición | etiqueta y texto | etiqueta `gray-4` | valor `font-size-5`, peso 700 |
+| «Guardar», «Dar de alta…», «Borrar la provincia» (confirmar), «Nuevo municipio» (icono `add`) | botón principal | fondo `primary-3`, hover `primary-2`, texto `white-9` | `font-size-3`, peso 600 |
+| «Borrar la provincia» (cabecera, icono `delete`), «Cancelar», «Volver» | botón secundario | fondo `alternative-8`, hover `alternative-7`, texto `gray-1` | igual |
+| Municipios | `h2` y tabla | cabecera `alternative-9`; hover de fila `alternative-9`; código `gray-4` | `h2` en `font-serif`, `font-size-6`; filas `padding-2` por `padding-6` |
+| Error al borrar | icono y texto dentro del panel | fondo neutro, línea `gray-8`, icono `danger-4`, título `danger-2`, mensaje `gray-4` | mensaje `font-size-2` |
+
+## Componentes
+- **Ya existen:** `main-layout`, `header` y `side-menu` (`shared/common/`); `page-header`, `card`, `edit-field` y `table` (`shared/ui/components/`).
+- **Hay que ampliar o crear:** el botón `<button button>` y el aviso de error del listado de provincias; errores en `mp-edit-field`; un campo desplegable.
+
+## Estados
+- **Errores de campo:** «Escribe el código.», «Escribe el nombre.» y «Elige una comunidad autónoma.».
+- **No se puede borrar:** «**No se puede borrar la provincia**. Tiene municipios. Borra antes sus municipios.»
+- **Error del servidor:** mismo aviso, con los mensajes de `errorMessages()`.
+- **Cargando y sin municipios:** como en el listado de provincias (no dibujados).
+
+## Comportamiento
+- «Guardar» valida y lleva el foco al primer campo que falla.
+- Pulsar un municipio abre su detalle; «Nuevo municipio», su alta. Si esas pantallas no existen todavía, van deshabilitados con `title`.
+- Tras dar de alta o borrar, vuelve al listado de provincias con un mensaje. «Cancelar» vuelve sin guardar; «Volver» regresa a la edición.
+- El selector «Vista previa (solo maqueta)» no se programa.
+
+## Móvil
+- **Por debajo de `desktop` (992 px):** menú lateral plegado; el código y cada campo ocupan su fila.
+- **Por debajo de `tablet` (600 px):** la cabecera enseña la marca y el usuario, sin «Panel»; relleno `padding-4`; botones a todo el ancho.
+
+## Decisiones
+| Decisión | Por qué | Descartado |
+|---|---|---|
+| Datos en una fila y municipios a todo el ancho | La lista es lo más largo y queda como protagonista | Formulario estrecho arriba (la referencia); dos columnas |
+| Confirmar el borrado en la propia pantalla | Se confirma sin perder el contexto | Vista aparte; diálogo |
+| Título con el nombre de la provincia | Dice qué se está editando | «Detalle de la provincia (edición)» |
+| Sin buscador de municipios | El usuario aprobó la pantalla tal cual | Un buscador como el del listado |
+
+## Pendiente
+- Cómo se manejan las provincias con muchos municipios (Valencia tiene 266): buscador o paginación.
