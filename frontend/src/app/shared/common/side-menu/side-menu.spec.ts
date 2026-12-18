@@ -7,6 +7,14 @@ import { Session } from '../../../core/auth/session';
 @Component({ template: '' })
 class LoginStub {}
 
+@Component({ template: '' })
+class PageStub {}
+
+const TEST_ROUTES = [
+  { path: 'provincias', component: PageStub },
+  { path: 'provincias/comunidades', component: PageStub },
+];
+
 describe('SideMenu', () => {
   const SECTION_TITLES = ['Ventas', 'Catálogo', 'Operaciones', 'Administración'];
   const OPTION_LABELS = [
@@ -21,6 +29,7 @@ describe('SideMenu', () => {
     'Cuentas',
     'Trabajadores',
     'Provincias',
+    'Comunidades autónomas',
   ];
 
   async function renderMenu(): Promise<HTMLElement> {
@@ -48,7 +57,9 @@ describe('SideMenu', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter([{ path: 'login', component: LoginStub }])],
+      providers: [
+        provideRouter([{ path: 'login', component: LoginStub }, ...TEST_ROUTES]),
+      ],
     });
   });
 
@@ -72,25 +83,28 @@ describe('SideMenu', () => {
     expect(sectionItems(host).map((item) => item.textContent?.trim())).toEqual(OPTION_LABELS);
   });
 
-  it('links only the provinces option to /provincias', async () => {
+  it('links the screens that exist to their paths', async () => {
     const host = await renderMenu();
 
     const links = host.querySelectorAll<HTMLAnchorElement>('a[href]');
-    expect(links.length).toBe(1);
-    expect(links[0].getAttribute('href')).toBe('/provincias');
+    expect([...links].map((link) => link.getAttribute('href'))).toEqual([
+      '/provincias',
+      '/provincias/comunidades',
+    ]);
     expect(links[0].getAttribute('data-testid')).toBe('side-menu-item-provincias');
     expect(links[0].textContent?.trim()).toBe('Provincias');
+    expect(links[1].getAttribute('data-testid')).toBe('side-menu-item-comunidades-autonomas');
+    expect(links[1].textContent?.trim()).toBe('Comunidades autónomas');
   });
 
   it('disables the options whose screen does not exist yet', async () => {
     const host = await renderMenu();
 
     const items = sectionItems(host);
-    const disabled = items.filter(
-      (item) => item.getAttribute('data-testid') !== 'side-menu-item-provincias',
-    );
+    const enabledIds = ['side-menu-item-provincias', 'side-menu-item-comunidades-autonomas'];
+    const disabled = items.filter((item) => !enabledIds.includes(item.getAttribute('data-testid')!));
 
-    expect(items.length).toBe(11);
+    expect(items.length).toBe(12);
     expect(disabled.length).toBe(10);
     disabled.forEach((item) => {
       expect(item.hasAttribute('href')).toBe(false);
@@ -98,9 +112,24 @@ describe('SideMenu', () => {
       expect(item.getAttribute('title')).toBe('Próximamente');
     });
 
-    const enabled = host.querySelector<HTMLElement>('[data-testid="side-menu-item-provincias"]');
-    expect(enabled?.getAttribute('aria-disabled')).not.toBe('true');
-    expect(enabled?.getAttribute('title')).toBeNull();
+    enabledIds.forEach((testId) => {
+      const enabled = host.querySelector<HTMLElement>(`[data-testid="${testId}"]`);
+      expect(enabled?.getAttribute('aria-disabled')).not.toBe('true');
+      expect(enabled?.getAttribute('title')).toBeNull();
+    });
+  });
+
+  it('keeps provinces active on the communities screen, which never marks itself active', async () => {
+    await TestBed.inject(Router).navigateByUrl('/provincias/comunidades');
+
+    const host = await renderMenu();
+
+    const provincias = host.querySelector<HTMLElement>('[data-testid="side-menu-item-provincias"]');
+    const comunidades = host.querySelector<HTMLElement>(
+      '[data-testid="side-menu-item-comunidades-autonomas"]',
+    );
+    expect(provincias?.classList.contains('c-side-menu__item--active')).toBe(true);
+    expect(comunidades?.classList.contains('c-side-menu__item--active')).toBe(false);
   });
 
   it('puts the user actions at the end, after the sections', async () => {
