@@ -1,0 +1,46 @@
+<mp-page-header heading="Comunidades autónomas">
+  <button
+    button
+    type="button"
+    [stretchOnMobile]="true"
+    data-testid="new-community-button"
+    (click)="create()"
+  >
+    <mat-icon aria-hidden="true">add</mat-icon>
+    Nueva comunidad
+  </button>
+</mp-page-header>
+
+<mp-panel>
+  <mp-resource
+    [resource]="communities"
+    loadingMessage="Cargando comunidades…"
+    errorHeading="No se han podido cargar las comunidades"
+  >
+    <ng-template>
+      @if (sorted().length > 0) {
+        <mp-table
+          [data]="sorted()"
+          caption="Comunidades autónomas"
+          [clickable]="true"
+          (rowClick)="edit($event)"
+        >
+          <mp-column header="Código" field="code" variant="code" />
+          <mp-column header="Comunidad" field="name" variant="name" />
+        </mp-table>
+      } @else {
+        <mp-state-message
+          variant="empty"
+          icon="location_off"
+          [messages]="['Todavía no hay comunidades registradas.']"
+        />
+      }
+    </ng-template>
+  </mp-resource>
+
+  @if (sorted().length > 0) {
+    <mp-panel-footer>
+      <span aria-live="polite" data-testid="community-count">{{ count() }}</span>
+    </mp-panel-footer>
+  }
+</mp-panel>
