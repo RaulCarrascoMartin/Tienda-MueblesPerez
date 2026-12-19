@@ -1,5 +1,7 @@
 # Pantalla: Listado de provincias
 
+> **Cambio (2026-12-19):** «Nueva provincia» abre su pantalla de alta (así está desde la #31) y «Comunidades autónomas» lleva al listado de comunidades, en `/provincias/comunidades` (issue #33). Manda [listado-comunidades.md](../listado-comunidades/listado-comunidades.md).
+
 - **Parte:** panel
 - **Para qué sirve:** consultar las 52 provincias agrupadas por comunidad autónoma · **Quién la usa:** un trabajador
 - **Ficheros:** `listado-provincias-agrupadas.html` y `listado-provincias-agrupadas.png`. Si no coinciden con este documento, manda este documento.

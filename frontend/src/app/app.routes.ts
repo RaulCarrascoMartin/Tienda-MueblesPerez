@@ -11,6 +11,14 @@ export const routes: Routes = [
       import('./shared/common/main-layout/main-layout').then((module) => module.MainLayout),
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'provincias' },
+      // Antes de «provincias», que si no se lo quedaría su «:code».
+      {
+        path: 'provincias/comunidades',
+        loadChildren: () =>
+          import('./features/community/pages/community.routes').then(
+            (module) => module.COMMUNITY_ROUTES,
+          ),
+      },
       {
         path: 'provincias',
         loadChildren: () =>
