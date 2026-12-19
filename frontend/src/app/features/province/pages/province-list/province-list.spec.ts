@@ -192,13 +192,11 @@ describe('ProvinceList', () => {
     expect(navigate).toHaveBeenLastCalledWith(['/provincias', '90']);
   });
 
-  it('keeps the communities button disabled and explains why', async () => {
+  it('opens the communities screen from its button', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     await respond(PROVINCES, COMMUNITIES);
 
-    const communities = find<HTMLButtonElement>('autonomous-communities-button')!;
-    expect(communities.disabled).toBe(true);
-    expect(communities.title).toBe(
-      'Se activará cuando exista la pantalla de comunidades autónomas.',
-    );
+    find('autonomous-communities-button')!.click();
+    expect(navigate).toHaveBeenLastCalledWith(['/provincias', 'comunidades']);
   });
 });

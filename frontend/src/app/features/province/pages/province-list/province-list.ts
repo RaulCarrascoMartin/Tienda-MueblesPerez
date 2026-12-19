@@ -85,6 +85,10 @@ export class ProvinceList {
     this.router.navigate(['/provincias', 'nueva']);
   }
 
+  protected openCommunities(): void {
+    this.router.navigate(['/provincias', 'comunidades']);
+  }
+
   protected open(province: Province): void {
     this.router.navigate(['/provincias', province.code]);
   }
