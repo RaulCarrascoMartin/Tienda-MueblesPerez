@@ -12,9 +12,9 @@
               class="c-side-menu__item"
               [attr.data-testid]="option.testId"
               [routerLink]="option.path"
-              [routerLinkActive]="option.neverActive ? '' : 'c-side-menu__item--active'"
+              [routerLinkActive]="'c-side-menu__item--active'"
               #rla="routerLinkActive"
-              [activated]="option.neverActive ? false : rla.isActive"
+              [activated]="rla.isActive"
             >
               <span matListItemTitle>{{ option.label }}</span>
             </a>

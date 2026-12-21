@@ -8,10 +8,6 @@ interface SideMenuOption {
   testId: string;
   // Only options with an existing screen have a path; the rest render disabled.
   path?: string;
-  // Screens inside another entry's area (the communities live inside the provinces
-  // screen): they navigate but never take the active state, so that entry keeps it
-  // (the communities mockup shows provinces active there).
-  neverActive?: boolean;
   // Options that run an action instead of navigating (only log out for now).
   action?: 'logOut';
 }
@@ -61,12 +57,6 @@ const SIDE_MENU_SECTIONS: SideMenuSection[] = [
     options: [
       { label: 'Trabajadores', testId: 'side-menu-item-trabajadores' },
       { label: 'Provincias', testId: 'side-menu-item-provincias', path: '/provincias' },
-      {
-        label: 'Comunidades autónomas',
-        testId: 'side-menu-item-comunidades-autonomas',
-        path: '/provincias/comunidades',
-        neverActive: true,
-      },
     ],
   },
 ];
