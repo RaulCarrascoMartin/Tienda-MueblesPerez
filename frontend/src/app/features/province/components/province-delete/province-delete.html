@@ -1,47 +1,50 @@
-<mp-panel>
-  <div class="c-province-delete">
-    <dl class="c-province-delete__data">
-      <div class="c-province-delete__row">
-        <dt class="c-province-delete__label">Código</dt>
-        <dd class="c-province-delete__value">{{ province().code }}</dd>
-      </div>
-      <div class="c-province-delete__row">
-        <dt class="c-province-delete__label">Provincia</dt>
-        <dd class="c-province-delete__value">{{ province().name }}</dd>
-      </div>
-      <div class="c-province-delete__row">
-        <dt class="c-province-delete__label">Comunidad autónoma</dt>
-        <dd class="c-province-delete__value">{{ communityName() }}</dd>
-      </div>
-    </dl>
-    <p class="c-province-delete__note">Solo se puede borrar si no tiene municipios.</p>
-    <div class="c-province-delete__actions">
-      <button
-        button
-        type="button"
-        [disabled]="deleting()"
-        data-testid="confirm-delete-button"
-        (click)="confirm.emit()"
-      >
-        Borrar la provincia
-      </button>
-      <button
-        button
-        type="button"
-        importance="secondary"
-        data-testid="back-button"
-        (click)="back.emit()"
-      >
-        Volver
-      </button>
+<div class="c-province-delete">
+  <dl class="c-province-delete__data">
+    <div class="c-province-delete__row">
+      <dt class="c-province-delete__label">Código</dt>
+      <dd class="c-province-delete__value">{{ province().code }}</dd>
     </div>
-  </div>
+    <div class="c-province-delete__row">
+      <dt class="c-province-delete__label">Provincia</dt>
+      <dd class="c-province-delete__value">{{ province().name }}</dd>
+    </div>
+    <div class="c-province-delete__row">
+      <dt class="c-province-delete__label">Comunidad autónoma</dt>
+      <dd class="c-province-delete__value">{{ communityName() }}</dd>
+    </div>
+  </dl>
+  <p class="c-province-delete__note">Solo se puede borrar si no tiene municipios.</p>
 
   @if (errorMessages().length > 0) {
     <mp-state-message
       variant="error"
       heading="No se puede borrar la provincia"
+      testId="delete-error"
       [messages]="errorMessages()"
     />
   }
-</mp-panel>
+
+  <div class="c-province-delete__actions">
+    <button
+      #cancelButton
+      button
+      type="button"
+      importance="tertiary"
+      [disabled]="deleting()"
+      data-testid="cancel-delete-button"
+      (click)="cancel.emit()"
+    >
+      Cancelar
+    </button>
+    <button
+      button
+      type="button"
+      variant="danger"
+      [disabled]="deleting()"
+      data-testid="confirm-delete-button"
+      (click)="confirm.emit()"
+    >
+      Aceptar
+    </button>
+  </div>
+</div>

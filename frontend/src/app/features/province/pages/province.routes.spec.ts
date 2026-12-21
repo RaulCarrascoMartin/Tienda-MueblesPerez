@@ -10,6 +10,6 @@ describe('PROVINCE_ROUTES', () => {
   it('declares «nueva» before the code', () => {
     const paths = PROVINCE_ROUTES.map((route) => route.path);
 
-    expect(paths).toEqual(['', 'nueva', ':code', ':code/borrar']);
+    expect(paths).toEqual(['', 'nueva', ':code']);
   });
 });

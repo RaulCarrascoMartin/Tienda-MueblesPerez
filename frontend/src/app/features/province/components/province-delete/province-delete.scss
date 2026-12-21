@@ -1,32 +1,28 @@
-@use "sass:map";
-@use "../../../../../styles/s01_utilities" as utilities;
+@use 'sass:map';
+@use '../../../../../styles/s01_utilities' as utilities;
 
 .c-province-delete {
   // Tokens de diseño
+  --province-delete-margin: var(--mp-sys-margin-0);
+  --province-delete-gap: var(--mp-sys-padding-4);
+  --province-delete-actions-gap: var(--mp-sys-padding-3);
   --province-delete-label-color: var(--mp-sys-color-gray-4);
-  --province-delete-max-width: var(--mp-sys-layout-width-5);
-  --province-delete-padding: var(--mp-sys-padding-4);
-
-  @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
-    --province-delete-padding: var(--mp-sys-padding-6);
-  }
+  --province-delete-value-font-weight: 600;
 
   display: flex;
   flex-direction: column;
-  gap: var(--mp-sys-padding-4);
-  max-width: var(--province-delete-max-width);
-  padding: var(--province-delete-padding);
+  gap: var(--province-delete-gap);
 
   &__data,
   &__note,
   &__value {
-    margin: var(--mp-sys-margin-0);
+    margin: var(--province-delete-margin);
   }
 
   &__row {
     display: flex;
     justify-content: space-between;
-    gap: var(--mp-sys-padding-4);
+    gap: var(--province-delete-gap);
   }
 
   &__label {
@@ -34,18 +30,20 @@
   }
 
   &__value {
-    font-weight: 600;
+    font-weight: var(--province-delete-value-font-weight);
   }
 
+  // En móvil, uno debajo de otro a todo el ancho.
   &__actions {
     display: flex;
     flex-direction: column;
-    gap: var(--mp-sys-padding-3);
+    gap: var(--province-delete-actions-gap);
   }
 
-  @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
+  @media (min-width: map.get(utilities.$breakpoints, 'tablet')) {
     &__actions {
       flex-direction: row;
+      justify-content: flex-end;
     }
   }
 }

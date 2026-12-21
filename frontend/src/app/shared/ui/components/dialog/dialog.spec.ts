@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
@@ -9,6 +9,14 @@ import { Dialog } from './dialog';
   template: `<mp-dialog heading="Título" [closable]="false" />`,
 })
 class Framed {}
+
+@Component({
+  imports: [Dialog],
+  template: `<mp-dialog heading="Título" [busy]="busy()" />`,
+})
+class Busy {
+  readonly busy = signal(true);
+}
 
 function pressEscape(init: KeyboardEventInit = {}): void {
   document.body.dispatchEvent(
@@ -82,6 +90,24 @@ describe('Dialog', () => {
       pressEscape({ shiftKey: true });
 
       expect(close).not.toHaveBeenCalled();
+    });
+
+    it('cannot be closed while it is busy', async () => {
+      const reference = TestBed.inject(MatDialog).open(Busy);
+      const close = vi.spyOn(reference, 'close');
+      reference.componentRef!.changeDetectorRef.detectChanges();
+      const button = document.querySelector<HTMLButtonElement>('[aria-label="Cerrar"]')!;
+
+      pressEscape();
+      button.click();
+      expect(button.disabled).toBe(true);
+      expect(close).not.toHaveBeenCalled();
+
+      reference.componentInstance.busy.set(false);
+      reference.componentRef!.changeDetectorRef.detectChanges();
+      pressEscape();
+      expect(button.disabled).toBe(false);
+      expect(close).toHaveBeenCalledOnce();
     });
 
     it('closes only the dialog on top on Escape', () => {

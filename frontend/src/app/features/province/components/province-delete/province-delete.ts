@@ -1,13 +1,12 @@
-import { Component, input, output } from '@angular/core';
+import { Component, ElementRef, input, output, viewChild } from '@angular/core';
 import { Province } from '../../../../api/generated/model/models';
 import { Button } from '../../../../shared/ui/components/button/button';
-import { Panel } from '../../../../shared/ui/components/panel/panel';
 import { StateMessage } from '../../../../shared/ui/components/state-message/state-message';
 
-// Confirmación del borrado, dentro de la pantalla de la provincia.
+// Datos de la provincia, aviso y botones para confirmar su borrado, dentro del diálogo.
 @Component({
   selector: 'mp-province-delete',
-  imports: [Button, Panel, StateMessage],
+  imports: [Button, StateMessage],
   templateUrl: './province-delete.html',
   styleUrl: './province-delete.scss',
 })
@@ -18,5 +17,14 @@ export class ProvinceDelete {
   readonly errorMessages = input<string[]>([]);
 
   readonly confirm = output<void>();
-  readonly back = output<void>();
+  readonly cancel = output<void>();
+
+  private readonly cancelButton = viewChild.required('cancelButton', {
+    read: ElementRef<HTMLButtonElement>,
+  });
+
+  // El foco va a «Cancelar», la opción que no borra nada.
+  focus(): void {
+    this.cancelButton().nativeElement.focus();
+  }
 }

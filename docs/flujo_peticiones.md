@@ -7,7 +7,7 @@ Cómo viaja cada petición desde la web hasta la base de datos y cómo vuelve. D
 | Parte | Estado |
 |---|---|
 | Backend de territorio (comunidades, provincias y municipios) | Hecho: 15 peticiones. Los tres códigos se pueden cambiar al editar |
-| Web (Angular) | Hecha para territorio: usa 13 de las 15 peticiones (ver el índice). Las pantallas son `/provincias`, `/provincias/nueva`, `/provincias/:code`, `/provincias/:code/borrar` y `/provincias/comunidades` |
+| Web (Angular) | Hecha para territorio: usa 13 de las 15 peticiones (ver el índice). Las pantallas son `/provincias`, `/provincias/nueva`, `/provincias/:code` y `/provincias/comunidades` |
 | `GET /api/hola` | Está en el contrato, pero no tiene controlador: responde **404** |
 | Inicio de sesión | Simulado: `Session` guarda el nombre sin llamar al backend |
 | Seguridad (permisos) | No hay. Cualquiera puede crear, cambiar y borrar, aunque el contrato diga «solo trabajadores» |
@@ -107,7 +107,7 @@ En la web, `errorMessages()` (`frontend/src/app/api/api.ts`) saca el texto: prim
 
 | Dónde | Estado | Mensaje |
 |---|---|---|
-| `ProvinceDetail`, borrar provincia | 409 | «Tiene municipios. Borra antes sus municipios.» |
+| `ProvinceDeleteDialog`, borrar provincia | 409 | «Tiene municipios. Borra antes sus municipios.» |
 | `ProvinceMunicipalityDialog`, crear o cambiar | 409 | «Ya existe un municipio con ese código.» |
 | `ProvinceMunicipalityDialog`, borrar | 409 | «Hay direcciones que lo usan.» |
 
@@ -124,7 +124,7 @@ En la web, `errorMessages()` (`frontend/src/app/api/api.ts`) saca el texto: prim
 | 7 | `GET /api/provinces/{code}` | Ver una provincia | 200, 400, 404 | `ProvinceDetail` |
 | 8 | `POST /api/provinces` | Crear provincia | 201, 400, 409, 422 | `ProvinceCreate`, «Dar de alta» |
 | 9 | `PUT /api/provinces/{code}` | Cambiar provincia (también el código) | 200, 400, 404, 409, 422 | `ProvinceDetail`, «Guardar» |
-| 10 | `DELETE /api/provinces/{code}` | Borrar provincia | 204, 400, 404, 409 | `ProvinceDetail` en `/provincias/:code/borrar` |
+| 10 | `DELETE /api/provinces/{code}` | Borrar provincia | 204, 400, 404, 409 | `ProvinceDeleteDialog`, «Aceptar» |
 | 11 | `GET /api/municipalities?provinceCode=` | Listar municipios | 200, 400 | `ProvinceDetail` |
 | 12 | `GET /api/municipalities/{code}` | Ver un municipio | 200, 400, 404 | Nadie (no hay método en `MunicipalitiesApi`) |
 | 13 | `POST /api/municipalities` | Crear municipio | 201, 400, 409, 422 | `ProvinceMunicipalityDialog` (alta) |

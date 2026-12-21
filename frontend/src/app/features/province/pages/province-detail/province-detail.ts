@@ -21,8 +21,8 @@ import { StateMessage } from '../../../../shared/ui/components/state-message/sta
 import { Column } from '../../../../shared/ui/components/table/column';
 import { Table } from '../../../../shared/ui/components/table/table';
 import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog-service';
-import { ProvinceDelete } from '../../components/province-delete/province-delete';
 import { ProvinceForm } from '../../components/province-form/province-form';
+import { ProvinceDeleteDialogService } from '../../dialogs/province-delete-dialog/province-delete-dialog-service';
 import { ProvinceMunicipalityDialogResult } from '../../dialogs/province-municipality-dialog/province-municipality-dialog';
 import { ProvinceMunicipalityDialogService } from '../../dialogs/province-municipality-dialog/province-municipality-dialog-service';
 import type { CanLeave } from '../province.routes';
@@ -46,7 +46,6 @@ const MUNICIPALITY_MESSAGES: Record<ProvinceMunicipalityDialogResult, string> = 
     StateMessage,
     Table,
     Column,
-    ProvinceDelete,
     ProvinceForm,
   ],
   templateUrl: './province-detail.html',
@@ -58,13 +57,13 @@ export class ProvinceDetail implements CanLeave {
   private readonly snackBar = inject(MatSnackBar);
   private readonly confirmDialog = inject(ConfirmDialogService);
   private readonly provincesApi = inject(ProvincesApi);
+  private readonly deleteDialog = inject(ProvinceDeleteDialogService);
   private readonly municipalityDialog = inject(ProvinceMunicipalityDialogService);
 
   private readonly code = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('code') ?? '')),
     { initialValue: '' },
   );
-  protected readonly confirmingDelete = this.route.snapshot.data['confirmDelete'] === true;
 
   protected readonly province = this.provincesApi.getProvince(this.code);
   protected readonly communities = inject(AutonomousCommunitiesApi).getAutonomousCommunities();
@@ -110,6 +109,9 @@ export class ProvinceDetail implements CanLeave {
     return count === 1 ? '1 municipio' : `${count} municipios`;
   });
 
+  // Ya borrada, no hay cambios que guardar: se sale sin preguntar.
+  private readonly deleted = signal(false);
+
   private readonly form = viewChild(ProvinceForm);
   private readonly searchField = viewChild.required(SearchField);
 
@@ -150,31 +152,17 @@ export class ProvinceDetail implements CanLeave {
     });
   }
 
-  protected delete(): void {
-    this.saving.set(true);
-    this.errors.set([]);
-    this.provincesApi.deleteProvince(this.code()).subscribe({
-      next: () => {
-        this.snackBar.open('Provincia borrada', undefined, { duration: 4000 });
-        this.goToList();
-      },
-      error: (error: unknown) => {
-        this.saving.set(false);
-        this.errors.set(
-          error instanceof HttpErrorResponse && error.status === 409
-            ? ['Tiene municipios. Borra antes sus municipios.']
-            : errorMessages(error),
-        );
-      },
-    });
-  }
-
-  protected askDelete(): void {
-    this.router.navigate(['/provincias', this.code(), 'borrar']);
-  }
-
-  protected goToDetail(): void {
-    this.router.navigate(['/provincias', this.code()]);
+  protected async askDelete(): Promise<void> {
+    const province = this.current();
+    if (!province) {
+      return;
+    }
+    const communityName = this.communityName();
+    if (await this.deleteDialog.open({ province, communityName })) {
+      this.deleted.set(true);
+      this.snackBar.open('Provincia borrada', undefined, { duration: 4000 });
+      this.goToList();
+    }
   }
 
   protected goToList(): void {
@@ -209,6 +197,6 @@ export class ProvinceDetail implements CanLeave {
   }
 
   private hasChanges(): boolean {
-    return this.form()?.dirty() ?? false;
+    return !this.deleted() && (this.form()?.dirty() ?? false);
   }
 }

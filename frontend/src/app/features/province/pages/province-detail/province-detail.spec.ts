@@ -5,6 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { ERROR_MESSAGES } from '../../../../shared/ui/components/resource/error-messages';
+import { ProvinceDeleteDialogService } from '../../dialogs/province-delete-dialog/province-delete-dialog-service';
 import { ProvinceMunicipalityDialogService } from '../../dialogs/province-municipality-dialog/province-municipality-dialog-service';
 import { ProvinceDetail } from './province-detail';
 
@@ -13,7 +14,7 @@ describe('ProvinceDetail', () => {
   let host: HTMLElement;
   let httpTesting: HttpTestingController;
 
-  async function render(confirmDelete: boolean, status = 200): Promise<void> {
+  async function render(status = 200): Promise<void> {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -22,10 +23,7 @@ describe('ProvinceDetail', () => {
         { provide: ERROR_MESSAGES, useValue: () => ['Sin conexión'] },
         {
           provide: ActivatedRoute,
-          useValue: {
-            paramMap: of(convertToParamMap({ code: '46' })),
-            snapshot: { data: { confirmDelete } },
-          },
+          useValue: { paramMap: of(convertToParamMap({ code: '46' })) },
         },
       ],
     });
@@ -57,7 +55,7 @@ describe('ProvinceDetail', () => {
   }
 
   it('shows the province and its municipalities', async () => {
-    await render(false);
+    await render();
 
     expect(host.querySelector('h1')?.textContent).toBe('Valencia');
     expect(find('municipality-count')?.textContent).toBe('2 municipios');
@@ -65,7 +63,7 @@ describe('ProvinceDetail', () => {
   });
 
   it('opens the new municipality dialog and reloads the list after creating', async () => {
-    await render(false);
+    await render();
     const open = vi
       .spyOn(TestBed.inject(ProvinceMunicipalityDialogService), 'open')
       .mockResolvedValue('created');
@@ -85,7 +83,7 @@ describe('ProvinceDetail', () => {
   });
 
   it('opens the edit dialog from a municipality row', async () => {
-    await render(false);
+    await render();
     const open = vi
       .spyOn(TestBed.inject(ProvinceMunicipalityDialogService), 'open')
       .mockResolvedValue(undefined);
@@ -101,7 +99,7 @@ describe('ProvinceDetail', () => {
   });
 
   it('searches the municipalities without accents', async () => {
-    await render(false);
+    await render();
     const field = find<HTMLInputElement>('search-field')!;
     field.value = 'valencia';
     field.dispatchEvent(new Event('input'));
@@ -111,7 +109,7 @@ describe('ProvinceDetail', () => {
   });
 
   it('saves the changes and stays on the screen', async () => {
-    await render(false);
+    await render();
 
     fixture.componentInstance['save']({ code: '46', name: 'València', communityCode: '10' });
     const request = httpTesting.expectOne({ method: 'PUT', url: '/api/provinces/46' });
@@ -122,30 +120,53 @@ describe('ProvinceDetail', () => {
     expect(host.querySelector('h1')?.textContent).toBe('València');
   });
 
-  it('explains why a province with municipalities cannot be deleted', async () => {
-    await render(true);
+  function openDeleteDialog(deleted: boolean) {
+    const open = vi
+      .spyOn(TestBed.inject(ProvinceDeleteDialogService), 'open')
+      .mockResolvedValue(deleted);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    return { open, navigate };
+  }
 
-    find('confirm-delete-button')!.click();
-    httpTesting
-      .expectOne({ method: 'DELETE', url: '/api/provinces/46' })
-      .flush(null, { status: 409, statusText: 'Conflict' });
+  async function changeName(): Promise<void> {
+    const field = host.querySelectorAll<HTMLInputElement>('mp-province-form input')[1];
+    field.value = 'Otra';
+    field.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+  }
+
+  it('asks in a dialog and keeps the unsaved changes on cancel', async () => {
+    await render();
+    const { open, navigate } = openDeleteDialog(false);
+    await changeName();
+
+    find('delete-province-button')!.click();
     await fixture.whenStable();
 
-    expect(host.textContent).toContain('Tiene municipios. Borra antes sus municipios.');
+    expect(open).toHaveBeenCalledWith({
+      province: { code: '46', name: 'Valencia', communityCode: '10' },
+      communityName: 'Comunitat Valenciana',
+    });
+    expect(navigate).not.toHaveBeenCalled();
+    expect(host.querySelectorAll<HTMLInputElement>('mp-province-form input')[1].value).toBe('Otra');
   });
 
-  it('goes back to the list after deleting', async () => {
-    await render(true);
-    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+  it('goes back to the list after deleting, without asking about unsaved changes', async () => {
+    await render();
+    const { navigate } = openDeleteDialog(true);
+    const snackBar = vi.spyOn(TestBed.inject(MatSnackBar), 'open');
+    await changeName();
 
-    find('confirm-delete-button')!.click();
-    httpTesting.expectOne({ method: 'DELETE', url: '/api/provinces/46' }).flush(null);
+    find('delete-province-button')!.click();
+    await fixture.whenStable();
 
+    expect(snackBar).toHaveBeenCalledWith('Provincia borrada', undefined, { duration: 4000 });
     expect(navigate).toHaveBeenCalledWith(['/provincias']);
+    expect(fixture.componentInstance.canLeave()).toBe(true);
   });
 
   it('says so when the province does not exist', async () => {
-    await render(false, 404);
+    await render(404);
 
     expect(find('state-not-found')).not.toBeNull();
     expect(host.querySelector('mp-province-form')).toBeNull();

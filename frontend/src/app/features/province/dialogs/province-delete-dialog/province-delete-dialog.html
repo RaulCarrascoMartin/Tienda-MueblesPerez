@@ -1,0 +1,10 @@
+<mp-dialog [heading]="heading" [busy]="deleting()">
+  <mp-province-delete
+    [province]="data.province"
+    [communityName]="data.communityName"
+    [deleting]="deleting()"
+    [errorMessages]="errors()"
+    (confirm)="delete()"
+    (cancel)="close()"
+  />
+</mp-dialog>

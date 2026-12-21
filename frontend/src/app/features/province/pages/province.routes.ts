@@ -25,10 +25,4 @@ export const PROVINCE_ROUTES: Routes = [
       import('./province-detail/province-detail').then((module) => module.ProvinceDetail),
     canDeactivate: [unsavedChangesGuard],
   },
-  {
-    path: ':code/borrar',
-    loadComponent: () =>
-      import('./province-detail/province-detail').then((module) => module.ProvinceDetail),
-    data: { confirmDelete: true },
-  },
 ];

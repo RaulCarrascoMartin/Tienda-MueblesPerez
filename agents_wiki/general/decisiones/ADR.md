@@ -135,7 +135,7 @@
 
 ## [2026-12-16] Escala nueva: anchos de la estructura del panel
 **Contexto:** al construir la base del sistema de diseño para la estructura del panel (issue #19, bloque 1) hizo falta el ancho del menú lateral (256px); ninguna escala existente lo cubría, porque `$widths` está pensada para tamaños de elementos, no de áreas de layout. El buscador de los listados (issue #26) necesita también un ancho máximo propio (380px).
-**Decisión:** escala nueva en `s01_utilities/_variables.scss`: `$layout-widths` (256px, 380px), con su token `--mp-sys-layout-width-N` generado con un bucle en `_system-tokens.scss`, igual que `$border-widths` y `$letter-spacings`.
+**Decisión:** escala nueva en `s01_utilities/_variables.scss`: `$layout-widths`, que empezó con 256px y 380px y se amplió después con 96px, 128px y 560px (los valores vigentes y sus usos están en `tema.md`), con su token `--mp-sys-layout-width-N` generado con un bucle en `_system-tokens.scss`, igual que `$border-widths` y `$letter-spacings`.
 **Alternativas descartadas:** escribir 256px suelto en el layout del menú lateral o 380px en el buscador, que incumple la regla de no usar medidas sueltas fuera de `_variables.scss`.
 **Consecuencias:** el ancho del menú lateral y el ancho máximo del buscador usan estos tokens en vez de un valor suelto (ver `agents_wiki/frontend/arquitectura/estructura/tema.md`).
 

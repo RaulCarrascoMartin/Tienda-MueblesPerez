@@ -17,6 +17,8 @@ export class Dialog {
   readonly heading = input.required<string>();
   // Sin el botón ×, el diálogo se cierra con sus propios botones o con Escape.
   readonly closable = input(true);
+  // Mientras hay una operación en marcha, ni el botón × ni Escape cierran el diálogo.
+  readonly busy = input(false);
   // Rol y nombre para los lectores de pantalla cuando el marco es una confirmación
   // (alertdialog); sin ellos, el rol lo pone el contenedor de MatDialog.
   readonly role = input<'dialog' | 'alertdialog'>();
@@ -35,7 +37,7 @@ export class Dialog {
     reference
       .keydownEvents()
       .pipe(
-        filter((event) => event.key === 'Escape' && !hasModifierKey(event)),
+        filter((event) => event.key === 'Escape' && !hasModifierKey(event) && !this.busy()),
         takeUntilDestroyed(),
       )
       .subscribe((event) => {

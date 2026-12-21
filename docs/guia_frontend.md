@@ -76,7 +76,6 @@ flowchart TD
     prov --> pl["'' → ProvinceList"]
     prov --> pc["nueva → ProvinceCreate<br/>(guard de cambios sin guardar)"]
     prov --> pd[":code → ProvinceDetail<br/>(guard de cambios sin guardar)"]
-    prov --> pdb["':code/borrar' → ProvinceDetail<br/>con data.confirmDelete = true"]
 ```
 
 | URL | Pantalla | Nota |
@@ -84,8 +83,7 @@ flowchart TD
 | `/login` | `Login` | Fuera del layout: sin cabecera ni menú. |
 | `/provincias` | `ProvinceList` | Listado agrupado por comunidad. |
 | `/provincias/nueva` | `ProvinceCreate` | Va **antes** de `:code`; si no, «nueva» se tomaría como un código. |
-| `/provincias/08` | `ProvinceDetail` | Edita la provincia y lista sus municipios. |
-| `/provincias/08/borrar` | `ProvinceDetail` | La misma página, pero enseña la confirmación de borrado en vez del formulario. |
+| `/provincias/08` | `ProvinceDetail` | Edita la provincia y lista sus municipios. Borrarla se confirma en un diálogo, sin ruta propia. |
 | `/provincias/comunidades` | `CommunityList` | Va **antes** de `/provincias` en `app.routes.ts` por lo mismo. |
 
 **Rutas anidadas.** `MainLayout` tiene su propio `<router-outlet />`. Así, la cabecera y el menú se quedan quietos y solo cambia el centro de la pantalla.
@@ -205,7 +203,7 @@ Ninguna llama al backend. Reciben datos por `input`, avisan por `output` y algun
 |---|---|---|---|---|
 | `Button` | `<button button>` | Da estilo a un `<button>` normal (se escribe como atributo, así sigue siendo un botón nativo). | `importance` (primary/secondary/tertiary → forma), `variant` (normal/alternative/danger → color), `stretchOnMobile` | Casi todo |
 | `PageHeader` | `mp-page-header` | El título de la pantalla y, a la derecha, lo que le metas dentro (botones). | `heading` | Todas las páginas |
-| `Panel` | `mp-panel` | La caja blanca de un listado. Tiene tres zonas: `<mp-panel-top>` (buscador), el contenido y `<mp-panel-footer>` (contador). Las zonas solo salen si las pones. | — | Listados, `ProvinceDelete`, `ProvinceForm` |
+| `Panel` | `mp-panel` | La caja blanca de un listado. Tiene tres zonas: `<mp-panel-top>` (buscador), el contenido y `<mp-panel-footer>` (contador). Las zonas solo salen si las pones. | — | Listados, `ProvinceForm` |
 | `Resource` | `mp-resource` | **Enseña el estado de uno o varios recursos**: un spinner mientras cargan, un error con botón «Reintentar» si fallan, o el contenido cuando todos tienen valor. | `resource` (uno o una lista), `loadingMessage`, `errorHeading`; el contenido va en un `<ng-template>` | Todas las páginas |
 | `StateMessage` | `mp-state-message` | Un aviso de cargando, error o vacío, con icono, título y mensajes. | `variant`, `icon`, `heading`, `messages` | `Resource`, listados vacíos, errores de guardado |
 | `Table` | `mp-table` | Una `mat-table` en la que las columnas se declaran con `<mp-column>`. Admite lista normal (`data`) o agrupada (`groups`). Si es `clickable`, cada fila tiene flecha y emite `rowClick`. | `data` / `groups`, `caption`, `clickable`, `(rowClick)` | Listados |
@@ -215,7 +213,7 @@ Ninguna llama al backend. Reciben datos por `input`, avisan por `output` y algun
 | `EditField` | `mp-edit-field` | Un campo de texto de Material con su etiqueta y su error. Si es contraseña, tiene el ojo para verla. | `label`, `[(value)]`, `error` (texto; vacío = sin error), `type`, `maxlength`, `inputmode`; método `focus()` | Formularios, `Login` |
 | `SelectField` | `mp-select-field` | Un desplegable de Material. | `label`, `options`, `[(value)]`, `error`; método `focus()` | `ProvinceForm` |
 | `Card` | `mp-card` | Una tarjeta con título, icono y opción de plegarse. | `title`, `icon`, `collapsible` | `Login` |
-| `Dialog` | `mp-dialog` | **El marco de todos los diálogos**: título, botón ✕ y el contenido. Además hace que un clic fuera **no** cierre el diálogo, pero Escape sí. | `heading`, `closable`, `role`, `ariaLabel` | Todos los diálogos (§9) |
+| `Dialog` | `mp-dialog` | **El marco de todos los diálogos**: título, botón ✕ y el contenido. Además hace que un clic fuera **no** cierre el diálogo, pero Escape sí. Con `busy`, ni ✕ ni Escape cierran. | `heading`, `closable`, `busy`, `role`, `ariaLabel` | Todos los diálogos (§9) |
 
 **`[(value)]` (doble sentido).** `EditField`, `SelectField` y `SearchField` usan `model()`: si escribes `[(value)]="name"`, el campo lee la señal `name` y la actualiza cuando el usuario escribe.
 
@@ -247,15 +245,16 @@ flowchart LR
 
 **¿Por qué un servicio aparte?** Para que la página escriba solo `const result = await this.dialogs.open({...})` y no tenga que saber nada de `MatDialog`, anchos ni opciones. Además, todos los sitios que abren el mismo diálogo lo abren igual.
 
-**El resultado.** Cerrar con ✕, Escape o «Cancelar» devuelve `undefined`. Solo se devuelve algo (`'created'`, `'updated'`, `'deleted'`…) cuando de verdad se guardó o se borró. La página mira el resultado: si hay, recarga la lista y saca un aviso (`MatSnackBar`).
+**El resultado.** Cerrar con ✕, Escape o «Cancelar» devuelve `undefined` (`false` en los que solo confirman). Solo se devuelve algo (`'created'`, `'updated'`, `'deleted'`…) cuando de verdad se guardó o se borró. La página mira el resultado: si hay, recarga la lista y saca un aviso (`MatSnackBar`).
 
-### 9.2 Los tres diálogos que hay
+### 9.2 Los cuatro diálogos que hay
 
 | Diálogo | Servicio que lo abre | Quién llama al servicio | Qué devuelve | Llama a |
 |---|---|---|---|---|
 | `ConfirmDialog` (genérico, `shared/ui/dialogs/`) | `ConfirmDialogService.open({ title, message })` | `ProvinceCreate` y `ProvinceDetail` (al salir con cambios sin guardar) y `ProvinceMunicipalityDialog` (antes de borrar un municipio) | `Promise<boolean>`: `true` solo si se pulsa «Aceptar» | Nada: solo pregunta |
 | `CommunityDialog` | `CommunityDialogService.open({ mode, community? })` | `CommunityList` (botón «Nueva comunidad» y clic en una fila) | `'created'` / `'updated'` / `'deleted'` / `undefined` | `AutonomousCommunitiesApi` |
 | `ProvinceMunicipalityDialog` | `ProvinceMunicipalityDialogService.open({ province, municipality? })` | `ProvinceDetail` (botón «Nuevo municipio» y clic en un municipio) | `'created'` / `'saved'` / `'deleted'` / `undefined` | `MunicipalitiesApi` y `ConfirmDialogService` |
+| `ProvinceDeleteDialog` | `ProvinceDeleteDialogService.open({ province, communityName })` | `ProvinceDetail` (botón «Borrar la provincia») | `Promise<boolean>`: `true` solo si la provincia se ha borrado | `ProvincesApi` |
 
 ### 9.3 `ConfirmDialog`: el más sencillo
 
@@ -321,7 +320,13 @@ Fíjate en el reparto:
 
 Además, el formulario está escrito dentro del diálogo (no hay un `CommunityForm` aparte) y el foco se mueve a mano con `afterRenderEffect`.
 
-### 9.6 Detalles comunes de los diálogos
+### 9.6 `ProvinceDeleteDialog`: confirmar y borrar
+
+Enseña los datos de la provincia con `ProvinceDelete`, «Cancelar» y «Aceptar». No usa el `ConfirmDialog` genérico porque ese se cierra al pulsar «Aceptar»: aquí el diálogo hace el borrado y, si falla («Tiene municipios. Borra antes sus municipios.»), sigue abierto con el motivo. Mientras borra, no se puede cerrar (`[busy]="deleting()"`).
+
+Como se abre encima de `ProvinceDetail`, al cancelar el formulario sigue como estaba, con los cambios sin guardar. Si se borra, la página vuelve al listado sin preguntar por esos cambios.
+
+### 9.7 Detalles comunes de los diálogos
 
 - `closeOnNavigation: false` (confirmación y comunidad): el botón «Atrás» del navegador puede abrir la confirmación «¿Salir sin guardar?», y el cambio de URL no debe cerrarla.
 - El ancho sale del token `--mp-sys-layout-width-5`, con un máximo de `92vw` en móvil.
@@ -338,8 +343,8 @@ flowchart TD
     PL["ProvinceList<br/>/provincias"] -->|"clic en fila"| PD["ProvinceDetail<br/>/provincias/:code"]
     PL -->|"Nueva provincia"| PC["ProvinceCreate<br/>/provincias/nueva"]
     PL -->|"Comunidades autónomas"| CL["CommunityList<br/>/provincias/comunidades"]
-    PD -->|"Borrar la provincia"| PDB["ProvinceDetail<br/>/provincias/:code/borrar"]
-    PDB -->|"Volver"| PD
+    PD -->|"Borrar la provincia"| PDB["ProvinceDeleteDialog"]
+    PDB -->|"Cancelar"| PD
     PDB -->|"borrada"| PL
     PC -->|"creada o Cancelar"| PL
     PD -->|"Nuevo municipio / clic en municipio"| MD["ProvinceMunicipalityDialog"]
@@ -349,7 +354,7 @@ flowchart TD
 |---|---|---|---|---|
 | `ProvinceList` | `ProvincesApi.getProvinces()`, `AutonomousCommunitiesApi.getAutonomousCommunities()` | `PageHeader`, `Panel`, `SearchField`, `Resource`, `Table` (con `groups`), `StateMessage` | — | — |
 | `ProvinceCreate` | `getAutonomousCommunities()` (para el desplegable) | `PageHeader`, `Resource`, `ProvinceForm` | `ProvincesApi.createProvince` | `ConfirmDialog` al salir con cambios |
-| `ProvinceDetail` | `getProvince(code)`, `getAutonomousCommunities()`, `MunicipalitiesApi.getMunicipalities(code)` | `PageHeader`, `Resource`, `ProvinceForm` **o** `ProvinceDelete`, `Panel`, `SearchField`, `Table` | `updateProvince`, `deleteProvince` | `ConfirmDialog` al salir con cambios; `ProvinceMunicipalityDialog` |
+| `ProvinceDetail` | `getProvince(code)`, `getAutonomousCommunities()`, `MunicipalitiesApi.getMunicipalities(code)` | `PageHeader`, `Resource`, `ProvinceForm`, `Panel`, `SearchField`, `Table` | `updateProvince` | `ConfirmDialog` al salir con cambios; `ProvinceMunicipalityDialog`; `ProvinceDeleteDialog` (llama a `deleteProvince`) |
 
 **Cómo agrupa `ProvinceList`.** Con dos `computed`: `communityGroups` junta cada comunidad con sus provincias (ordenadas) y `groups` aplica el texto del buscador. La tabla recibe `[groups]` y pinta una fila de cabecera por comunidad.
 
@@ -358,7 +363,7 @@ flowchart TD
 | Componente | Entradas | Salidas | Lo usa |
 |---|---|---|---|
 | `ProvinceForm` | `mode`, `initial`, `communities`, `saving`, `errorHeading`, `errorMessages` | `save(Province)`, `cancel` | `ProvinceCreate`, `ProvinceDetail` |
-| `ProvinceDelete` | `province`, `communityName`, `deleting`, `errorMessages` | `confirm`, `back` | `ProvinceDetail` en `/borrar` |
+| `ProvinceDelete` | `province`, `communityName`, `deleting`, `errorMessages` | `confirm`, `cancel` | `ProvinceDeleteDialog` |
 | `ProvinceMunicipalityForm` | `mode`, `province`, `municipality?`, `saving`, `errorHeading`, `errorMessages` | `save(MunicipalityCreate)`, `cancel`, `remove` | `ProvinceMunicipalityDialog` |
 
 `ProvinceForm` expone `dirty()` (¿ha cambiado algo respecto a `initial`?). Las páginas lo leen con `viewChild(ProvinceForm)` para saber si hay cambios sin guardar.

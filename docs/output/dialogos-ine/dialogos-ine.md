@@ -16,7 +16,7 @@
 | Borrar comunidad o municipio | «Borrar…» en la edición | código, provincia (municipio), nombre y nota | «Cancelar», «Aceptar» |
 
 - Todos los campos son obligatorios.
-- El alta, la edición y el borrado de provincia son pantallas, no diálogos: ver `detalle-provincia.md`.
+- El alta y la edición de provincia son pantallas, no diálogos; su borrado es un diálogo (#42): ver `detalle-provincia.md`.
 
 ## Distribución
 - Diálogo centrado de 560 px como máximo y 92vw, sobre la pantalla de fondo oscurecida entera. Si no cabe de alto, hace scroll dentro.
@@ -63,7 +63,7 @@
 |---|---|---|
 | Diálogo modal | Las pantallas propias quedaban casi vacías | Pantalla aparte |
 | Versión compacta | La eligió el usuario; mantiene la tarjeta ya aprobada | Cabecera y pie separados; dos columnas |
-| Alta, edición y borrado de provincia sin diálogo | Con sus municipios la pantalla no queda vacía | Pasarlos también a diálogo |
+| Alta y edición de provincia sin diálogo | Con sus municipios la pantalla no queda vacía | Pasarlos también a diálogo |
 | «Cancelar» y «Aceptar» al borrar | Lo pide `diseno.md` | «Borrar…» y «Volver» |
 | Municipio: la confirmación es el diálogo genérico y el error al borrar sale en el diálogo de edición (#34) | La confirmación devuelve `Promise<boolean>`, como pide `diseno.md`, y se reutiliza `mp-confirm-dialog` | Cambiar el contenido del mismo diálogo |
 

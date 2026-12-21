@@ -1,9 +1,10 @@
 <mp-page-header [heading]="heading()">
-  @if (!confirmingDelete && current()) {
+  @if (current()) {
     <button
       button
       type="button"
       importance="secondary"
+      [disabled]="!communities.hasValue()"
       [stretchOnMobile]="true"
       data-testid="delete-province-button"
       (click)="askDelete()"
@@ -37,26 +38,15 @@
   >
     <ng-template>
       @if (current(); as value) {
-        @if (confirmingDelete) {
-          <mp-province-delete
-            [province]="value"
-            [communityName]="communityName()"
-            [deleting]="saving()"
-            [errorMessages]="errors()"
-            (confirm)="delete()"
-            (back)="goToDetail()"
-          />
-        } @else {
-          <mp-province-form
-            mode="edit"
-            [initial]="value"
-            [communities]="communities.value()!"
-            [saving]="saving()"
-            errorHeading="No se han podido guardar los cambios"
-            [errorMessages]="errors()"
-            (save)="save($event)"
-          />
-        }
+        <mp-province-form
+          mode="edit"
+          [initial]="value"
+          [communities]="communities.value()!"
+          [saving]="saving()"
+          errorHeading="No se han podido guardar los cambios"
+          [errorMessages]="errors()"
+          (save)="save($event)"
+        />
       }
     </ng-template>
   </mp-resource>
