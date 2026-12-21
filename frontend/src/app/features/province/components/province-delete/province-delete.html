@@ -29,7 +29,7 @@
       #cancelButton
       button
       type="button"
-      importance="tertiary"
+      importance="secondary"
       [disabled]="deleting()"
       data-testid="cancel-delete-button"
       (click)="cancel.emit()"
@@ -44,7 +44,7 @@
       data-testid="confirm-delete-button"
       (click)="confirm.emit()"
     >
-      Aceptar
+      Borrar
     </button>
   </div>
 </div>

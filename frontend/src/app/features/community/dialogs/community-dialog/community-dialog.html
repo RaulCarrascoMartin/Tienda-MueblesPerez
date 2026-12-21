@@ -26,7 +26,7 @@
       <button
         button
         type="button"
-        importance="tertiary"
+        importance="secondary"
         data-testid="cancel-delete-button"
         (click)="cancelDelete()"
       >
@@ -40,7 +40,7 @@
         data-testid="confirm-delete-button"
         (click)="acceptDelete()"
       >
-        Aceptar
+        Borrar
       </button>
     </div>
   } @else {
@@ -81,6 +81,7 @@
             button
             type="button"
             importance="secondary"
+            variant="danger"
             data-testid="ask-delete-button"
             (click)="askDelete()"
           >

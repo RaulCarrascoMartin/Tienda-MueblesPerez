@@ -161,6 +161,9 @@ describe('CommunityDialog', () => {
   it('replaces the content with the confirmation and goes back on cancel', async () => {
     await render({ mode: 'edit', community: COMMUNITY });
 
+    // El gatillo del borrado va en secundaria/peligrosa (botones-todos.html).
+    expect(find('ask-delete-button')?.classList).toContain('c-button--importance-secondary');
+    expect(find('ask-delete-button')?.classList).toContain('c-button--variant-danger');
     find('ask-delete-button')!.click();
     await fixture.whenStable();
 
@@ -169,8 +172,9 @@ describe('CommunityDialog', () => {
     expect(host.textContent).toContain('10');
     expect(host.textContent).toContain('Comunitat Valenciana');
     expect(host.textContent).toContain('Solo se puede borrar si no tiene provincias.');
-    // La confirmación: «Cancelar» terciario y «Aceptar» primario en rojo (destructiva).
-    expect(find('cancel-delete-button')?.classList).toContain('c-button--importance-tertiary');
+    // La confirmación: «Cancelar» secundario y «Borrar» primario en rojo (destructiva).
+    expect(find('cancel-delete-button')?.classList).toContain('c-button--importance-secondary');
+    expect(find('confirm-delete-button')?.textContent!.trim()).toBe('Borrar');
     expect(find('confirm-delete-button')?.classList).toContain('c-button--importance-primary');
     expect(find('confirm-delete-button')?.classList).toContain('c-button--variant-danger');
     expect(document.activeElement).toBe(find('cancel-delete-button'));

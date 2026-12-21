@@ -37,6 +37,8 @@ export class ProvinceCreate implements CanLeave {
     return this.confirmDialog.open({
       title: '¿Salir sin guardar?',
       message: 'Perderás los cambios.',
+      destructive: true,
+      action: 'Salir sin guardar',
     });
   }
 

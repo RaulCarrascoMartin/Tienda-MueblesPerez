@@ -1,15 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Session } from '../../../core/auth/session';
+import { Button } from '../../ui/components/button/button';
 import { Card } from '../../ui/components/card/card';
 import { EditField } from '../../ui/components/edit-field/edit-field';
 
 // Login simulado (ver AGENTS.md del issue): cualquier dato entra, sin llamadas HTTP ni guards.
 @Component({
   selector: 'mp-login',
-  imports: [Card, EditField, MatButtonModule, FormsModule],
+  imports: [Button, Card, EditField, FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })

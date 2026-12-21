@@ -60,6 +60,9 @@ describe('ProvinceDetail', () => {
     expect(host.querySelector('h1')?.textContent).toBe('Valencia');
     expect(find('municipality-count')?.textContent).toBe('2 municipios');
     expect(find<HTMLButtonElement>('new-municipality-button')!.disabled).toBe(false);
+    // El gatillo del borrado va en secundaria/peligrosa (botones-todos.html).
+    expect(find('delete-province-button')?.classList).toContain('c-button--importance-secondary');
+    expect(find('delete-province-button')?.classList).toContain('c-button--variant-danger');
   });
 
   it('opens the new municipality dialog and reloads the list after creating', async () => {
@@ -106,6 +109,26 @@ describe('ProvinceDetail', () => {
     await fixture.whenStable();
 
     expect(find('municipality-count')?.textContent).toBe('1 municipio');
+  });
+
+  it('offers clearing the search when nothing matches, in the same style as the list', async () => {
+    await render();
+    const field = find<HTMLInputElement>('search-field')!;
+    field.value = 'xyz';
+    field.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+
+    expect(find('state-no-results')?.textContent).toContain('xyz');
+    // Igual que el «Borrar búsqueda» del listado: primaria/alternativa.
+    expect(find('clear-search-button')?.classList).toContain('c-button--importance-primary');
+    expect(find('clear-search-button')?.classList).toContain('c-button--variant-alternative');
+
+    find('clear-search-button')!.click();
+    await fixture.whenStable();
+
+    expect(field.value).toBe('');
+    expect(document.activeElement).toBe(field);
+    expect(find('municipality-count')?.textContent).toBe('2 municipios');
   });
 
   it('saves the changes and stays on the screen', async () => {

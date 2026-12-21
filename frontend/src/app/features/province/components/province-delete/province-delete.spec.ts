@@ -24,8 +24,15 @@ describe('ProvinceDelete', () => {
     const values = [...host.querySelectorAll('dd')].map((value) => value.textContent);
     expect(values).toEqual(['46', 'Valencia', 'Comunitat Valenciana']);
     expect(host.textContent).toContain('Solo se puede borrar si no tiene municipios.');
-    host.querySelector<HTMLButtonElement>('[data-testid="confirm-delete-button"]')!.click();
-    host.querySelector<HTMLButtonElement>('[data-testid="cancel-delete-button"]')!.click();
+    // La confirmación: «Cancelar» secundario y «Borrar» primario en rojo (destructiva).
+    const cancelButton = host.querySelector<HTMLButtonElement>('[data-testid="cancel-delete-button"]')!;
+    expect(cancelButton.classList).toContain('c-button--importance-secondary');
+    const confirmButton = host.querySelector<HTMLButtonElement>('[data-testid="confirm-delete-button"]')!;
+    expect(confirmButton.textContent!.trim()).toBe('Borrar');
+    expect(confirmButton.classList).toContain('c-button--importance-primary');
+    expect(confirmButton.classList).toContain('c-button--variant-danger');
+    confirmButton.click();
+    cancelButton.click();
     expect(events).toEqual(['confirm', 'cancel']);
   });
 

@@ -59,7 +59,7 @@ export class ProvinceMunicipalityDialog {
     }
   }
 
-  // La confirmación es el diálogo genérico (`Promise<boolean>`): solo «Aceptar» borra.
+  // La confirmación es el diálogo genérico (`Promise<boolean>`): solo «Borrar» borra.
   // Si el borrado falla, el error sale aquí, en el diálogo del municipio.
   protected async remove(): Promise<void> {
     const municipality = this.data.municipality!;
@@ -69,6 +69,7 @@ export class ProvinceMunicipalityDialog {
       message:
         `Código ${municipality.code} · Provincia ${code} · ${name}. ` +
         'Solo se puede borrar si ninguna dirección lo usa.',
+      destructive: true,
     });
     if (!confirmed) {
       return;

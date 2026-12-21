@@ -100,6 +100,11 @@ describe('ProvinceMunicipalityForm', () => {
     const remove = vi.fn();
     fixture.componentInstance.remove.subscribe(remove);
 
+    // El gatillo del borrado va en secundaria/peligrosa (botones-todos.html).
+    expect(find('delete-municipality-button').classList).toContain(
+      'c-button--importance-secondary',
+    );
+    expect(find('delete-municipality-button').classList).toContain('c-button--variant-danger');
     find('delete-municipality-button').click();
 
     expect(remove).toHaveBeenCalled();

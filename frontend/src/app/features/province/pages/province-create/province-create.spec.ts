@@ -50,6 +50,8 @@ describe('ProvinceCreate', () => {
     expect(confirm).toHaveBeenCalledWith({
       title: '¿Salir sin guardar?',
       message: 'Perderás los cambios.',
+      destructive: true,
+      action: 'Salir sin guardar',
     });
   });
 
