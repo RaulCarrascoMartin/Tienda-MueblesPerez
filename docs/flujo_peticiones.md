@@ -1,35 +1,55 @@
 # Flujo de las peticiones
 
-Cómo viaja cada petición desde la web hasta la base de datos y cómo vuelve. Describe el código de la rama `correccion-backend-27` a 17/12/2026. El contrato es `backend/src/main/resources/openapi.yaml`; si cambia el código, hay que actualizar este documento.
+Cómo viaja cada petición desde la web hasta la base de datos y cómo vuelve. Describe el código de la rama `actualizacion-docs-40` a 21/12/2026 (contrato `openapi.yaml` versión 2.1.0). Si cambia el código, hay que actualizar este documento. Cómo se organiza la web por dentro se explica en `docs/guia_frontend.md`.
 
 ## Antes de leer: qué está hecho y qué no
 
 | Parte | Estado |
 |---|---|
-| Backend de territorio (comunidades, provincias y municipios) | Hecho: 15 peticiones |
+| Backend de territorio (comunidades, provincias y municipios) | Hecho: 15 peticiones. Los tres códigos se pueden cambiar al editar |
+| Web (Angular) | Hecha para territorio: usa 13 de las 15 peticiones (ver el índice). Las pantallas son `/provincias`, `/provincias/nueva`, `/provincias/:code`, `/provincias/:code/borrar` y `/provincias/comunidades` |
 | `GET /api/hola` | Está en el contrato, pero no tiene controlador: responde **404** |
-| Web (Angular) | **Todavía no envía ninguna petición.** La pantalla «Territorio» usa datos de ejemplo y el inicio de sesión es simulado |
-| Seguridad (inicio de sesión, permisos) | No hay. Cualquiera puede crear, cambiar y borrar, aunque el contrato diga «solo trabajadores» |
-
-En los diagramas, el tramo del backend es el real. El tramo de la web es **el previsto** por `agents_wiki/frontend/arquitectura/estructura/api_core.md`: todavía no está programado.
+| Inicio de sesión | Simulado: `Session` guarda el nombre sin llamar al backend |
+| Seguridad (permisos) | No hay. Cualquiera puede crear, cambiar y borrar, aunque el contrato diga «solo trabajadores» |
 
 ## Lo que hace hoy la web
 
+Cada pantalla pide los datos a un servicio de `frontend/src/app/api/`. Las lecturas son `httpResource` (se lanzan solas al abrir la pantalla y se repiten con `reload()`); las escrituras son `HttpClient` y salen al pulsar «Guardar» o «Borrar».
+
 ```mermaid
 flowchart LR
-    U[Persona] --> R["Rutas de Angular<br/>/territorio"]
-    R --> L["TerritoryList<br/>(pantalla)"]
-    L --> P["TerritoryProvisionalData<br/>(datos de ejemplo en memoria)"]
-    P --> L
-    U --> G["Login<br/>/login"]
-    G --> S["Session<br/>(guarda el nombre, sin llamar al backend)"]
+    subgraph PANTALLAS["Pantallas y diálogos"]
+        PL["ProvinceList<br/>/provincias"]
+        PC["ProvinceCreate<br/>/provincias/nueva"]
+        PD["ProvinceDetail<br/>/provincias/:code"]
+        MD["ProvinceMunicipalityDialog"]
+        CL["CommunityList<br/>/provincias/comunidades"]
+        CD["CommunityDialog"]
+    end
+    subgraph API["frontend/src/app/api/"]
+        A1["AutonomousCommunitiesApi"]
+        A2["ProvincesApi"]
+        A3["MunicipalitiesApi"]
+    end
+    PL --> A2
+    PL --> A1
+    PC --> A2
+    PC --> A1
+    PD --> A2
+    PD --> A1
+    PD --> A3
+    MD --> A3
+    CL --> A1
+    CD --> A1
+    A1 & A2 & A3 --> B["/api/... → backend"]
+    U[Persona] --> G["Login /login"] --> S["Session<br/>(sin backend)"]
 ```
 
 ## Camino común de todas las peticiones
 
 ```mermaid
 flowchart TD
-    subgraph WEB["Web (previsto)"]
+    subgraph WEB["Web"]
         A[Pantalla] --> B["Servicio api/&lt;controller&gt;<br/>lecturas: httpResource<br/>escrituras: HttpClient"]
         B --> C["apiUrl() monta /api/..."]
     end
@@ -48,6 +68,7 @@ flowchart TD
         K --> L[(MariaDB)]
         I -- Regla incumplida --> X["TerritoryExceptionHandler<br/>404, 409, 422"]
     end
+    X & V1 & F1 --> Z["Web: errorMessages() o un mensaje<br/>propio de la pantalla para ese estado"]
 ```
 
 La respuesta hace el camino inverso: la entidad pasa a modelo (`TerritoryPersistenceMapper`), el modelo a DTO (`TerritoryDtoMapper`) y el controlador lo devuelve como JSON.
@@ -63,9 +84,10 @@ La respuesta hace el camino inverso: la entidad pasa a modelo (`TerritoryPersist
 | Estado | Cuándo | Quién lo escribe |
 |---|---|---|
 | 400 | Formato incorrecto, falta un parámetro o el JSON está mal | `GlobalExceptionHandler` |
+| 400 | Un objeto de valor rechaza el código (`InvalidTerritoryCodeException`) | `TerritoryExceptionHandler` |
 | 404 | El código no existe | `TerritoryExceptionHandler` |
-| 409 | El código ya existe o hay elementos que dependen de él | `TerritoryExceptionHandler` |
-| 422 | La comunidad o provincia indicada como padre no existe | `TerritoryExceptionHandler` |
+| 409 | El código (o el código nuevo, al editar) ya existe, o hay elementos que dependen de él | `TerritoryExceptionHandler` |
+| 422 | La comunidad o provincia indicada como padre no existe (también la del código nuevo de un municipio) | `TerritoryExceptionHandler` |
 
 Ejemplo de respuesta de error:
 
@@ -78,30 +100,47 @@ Ejemplo de respuesta de error:
 }
 ```
 
-En la web, `errorMessages()` (`frontend/src/app/api/api.ts`) ya sabe sacar el texto: primero `errors`, después `detail`; si no se llega al servidor (estado 0, 502 o 504) dice «No se puede conectar con el servidor.».
+En la web, `errorMessages()` (`frontend/src/app/api/api.ts`) saca el texto: primero `errors`, después `detail`; si no se llega al servidor (estado 0, 502 o 504) dice «No se puede conectar con el servidor.». Dónde se ve:
+
+- **Errores al cargar** (lecturas): `mp-resource` enseña el error con un botón «Reintentar». `ProvinceDetail` trata aparte el 404 y el 400 de `GET /provinces/{code}`: enseña «No existe esa provincia».
+- **Errores al guardar o borrar** (escrituras): la pantalla o el diálogo los enseña encima de sus botones y se queda abierto. Algunos estados tienen un mensaje propio en vez del del backend:
+
+| Dónde | Estado | Mensaje |
+|---|---|---|
+| `ProvinceDetail`, borrar provincia | 409 | «Tiene municipios. Borra antes sus municipios.» |
+| `ProvinceMunicipalityDialog`, crear o cambiar | 409 | «Ya existe un municipio con ese código.» |
+| `ProvinceMunicipalityDialog`, borrar | 409 | «Hay direcciones que lo usan.» |
 
 ## Índice de peticiones
 
-| N.º | Petición | Qué hace | Respuestas |
-|---|---|---|---|
-| 1 | `GET /api/autonomous-communities` | Listar comunidades | 200 |
-| 2 | `GET /api/autonomous-communities/{code}` | Ver una comunidad | 200, 400, 404 |
-| 3 | `POST /api/autonomous-communities` | Crear comunidad | 201, 400, 409 |
-| 4 | `PUT /api/autonomous-communities/{code}` | Cambiar comunidad | 200, 400, 404 |
-| 5 | `DELETE /api/autonomous-communities/{code}` | Borrar comunidad | 204, 400, 404, 409 |
-| 6 | `GET /api/provinces` | Listar provincias | 200, 400 |
-| 7 | `GET /api/provinces/{code}` | Ver una provincia | 200, 400, 404 |
-| 8 | `POST /api/provinces` | Crear provincia | 201, 400, 409, 422 |
-| 9 | `PUT /api/provinces/{code}` | Cambiar provincia | 200, 400, 404, 422 |
-| 10 | `DELETE /api/provinces/{code}` | Borrar provincia | 204, 400, 404, 409 |
-| 11 | `GET /api/municipalities?provinceCode=` | Listar municipios | 200, 400 |
-| 12 | `GET /api/municipalities/{code}` | Ver un municipio | 200, 400, 404 |
-| 13 | `POST /api/municipalities` | Crear municipio | 201, 400, 409, 422 |
-| 14 | `PUT /api/municipalities/{code}` | Cambiar municipio | 200, 400, 404 |
-| 15 | `DELETE /api/municipalities/{code}` | Borrar municipio | 204, 400, 404 |
-| 16 | `GET /api/hola` | Comprobar que responde | 404 (sin programar) |
+| N.º | Petición | Qué hace | Respuestas | Quién la lanza en la web |
+|---|---|---|---|---|
+| 1 | `GET /api/autonomous-communities` | Listar comunidades | 200 | `CommunityList`; también `ProvinceList` (para agrupar), `ProvinceCreate` y `ProvinceDetail` (para el desplegable) |
+| 2 | `GET /api/autonomous-communities/{code}` | Ver una comunidad | 200, 400, 404 | Nadie (el servicio tiene el método, pero ninguna pantalla lo usa) |
+| 3 | `POST /api/autonomous-communities` | Crear comunidad | 201, 400, 409 | `CommunityDialog`, «Dar de alta la comunidad» |
+| 4 | `PUT /api/autonomous-communities/{code}` | Cambiar comunidad (también el código) | 200, 400, 404, 409 | `CommunityDialog`, «Guardar» |
+| 5 | `DELETE /api/autonomous-communities/{code}` | Borrar comunidad | 204, 400, 404, 409 | `CommunityDialog`, «Aceptar» en la confirmación |
+| 6 | `GET /api/provinces` | Listar provincias | 200, 400 | `ProvinceList` (sin filtro) |
+| 7 | `GET /api/provinces/{code}` | Ver una provincia | 200, 400, 404 | `ProvinceDetail` |
+| 8 | `POST /api/provinces` | Crear provincia | 201, 400, 409, 422 | `ProvinceCreate`, «Dar de alta» |
+| 9 | `PUT /api/provinces/{code}` | Cambiar provincia (también el código) | 200, 400, 404, 409, 422 | `ProvinceDetail`, «Guardar» |
+| 10 | `DELETE /api/provinces/{code}` | Borrar provincia | 204, 400, 404, 409 | `ProvinceDetail` en `/provincias/:code/borrar` |
+| 11 | `GET /api/municipalities?provinceCode=` | Listar municipios | 200, 400 | `ProvinceDetail` |
+| 12 | `GET /api/municipalities/{code}` | Ver un municipio | 200, 400, 404 | Nadie (no hay método en `MunicipalitiesApi`) |
+| 13 | `POST /api/municipalities` | Crear municipio | 201, 400, 409, 422 | `ProvinceMunicipalityDialog` (alta) |
+| 14 | `PUT /api/municipalities/{code}` | Cambiar municipio (también el código) | 200, 400, 404, 409, 422 | `ProvinceMunicipalityDialog` (edición) |
+| 15 | `DELETE /api/municipalities/{code}` | Borrar municipio | 204, 400, 404 (el contrato añade 409) | `ProvinceMunicipalityDialog`, tras el `ConfirmDialog` |
+| 16 | `GET /api/hola` | Comprobar que responde | 404 (sin programar) | Nadie |
+
+Las respuestas 401 y 403 del contrato no se listan: todavía no hay seguridad.
 
 En todos los diagramas, «Web» resume el servicio `api/<controller>` y el proxy. La comprobación de formato (400) ocurre entre la web y el controlador.
+
+**Tras una escritura que sale bien**, la web enseña un aviso abajo («Cambios guardados», «Municipio borrado»…) y pone al día lo que se ve:
+
+- Desde un diálogo (comunidades y municipios): el diálogo se cierra y la pantalla repite la lectura del listado con `reload()`.
+- Crear o borrar una provincia: vuelve a `/provincias`, que pide el listado al abrirse.
+- Cambiar una provincia: se queda en la pantalla con la provincia que devuelve el `PUT`. Si el código cambió, cambia la URL a `/provincias/<código nuevo>` (sin dejar la antigua en el historial), y eso vuelve a pedir la provincia y sus municipios.
 
 ## Comunidades autónomas
 
@@ -205,7 +244,9 @@ sequenceDiagram
 
 ### 4. Cambiar una comunidad
 
-`PUT /api/autonomous-communities/{code}` con `{"name": "Nuevo nombre"}`
+`PUT /api/autonomous-communities/{code}` con `{"code": "20", "name": "Nuevo nombre"}`
+
+`code` en el cuerpo es opcional: es el código nuevo. Si no se envía, el código no cambia. La web lo envía siempre (`CommunityDialog`).
 
 ```mermaid
 sequenceDiagram
@@ -218,18 +259,27 @@ sequenceDiagram
     participant DB as MariaDB
 
     W->>C: PUT con AutonomousCommunityUpdateDto
-    Note over W,C: code de 2 cifras y name de 1 a 100, si no, 400
+    Note over W,C: códigos de 2 cifras y name de 1 a 100, si no, 400
     C->>U: execute(code, request)
-    Note over U: Transacción
-    U->>S: updateAutonomousCommunity(code, name)
-    S->>R: findAutonomousCommunityByCode(code)
+    Note over U: Transacción. Código nuevo = el del cuerpo o, si falta, el actual
+    U->>S: updateAutonomousCommunity(currentCode, newCode, name)
+    S->>R: findAutonomousCommunityByCode(currentCode)
     R->>D: findById(code)
     D->>DB: SELECT
     alt No existe
         S-->>W: 404
     else Existe
+        opt El código cambia
+            S->>R: findAutonomousCommunityByCode(newCode)
+            alt El código nuevo ya existe
+                S-->>W: 409
+            end
+            S->>R: changeAutonomousCommunityCode(currentCode, newCode)
+            R->>D: updateCode()
+            D->>DB: UPDATE del código (ON UPDATE CASCADE lo cambia en sus provincias)
+        end
         S->>R: updateAutonomousCommunity(modelo)
-        R->>D: findById(code), rename(name) y flush()
+        R->>D: findById(newCode), cambia el nombre y flush()
         D->>DB: UPDATE
         R-->>S: modelo actualizado
         S-->>U: modelo
@@ -386,7 +436,11 @@ sequenceDiagram
 
 ### 9. Cambiar una provincia
 
-`PUT /api/provinces/{code}` con `{"name": "Nuevo nombre", "communityCode": "10"}`
+`PUT /api/provinces/{code}` con `{"code": "47", "name": "Nuevo nombre", "communityCode": "10"}`
+
+`code` en el cuerpo es opcional: es el código nuevo. La web lo envía siempre (`ProvinceDetail`).
+
+Como las dos primeras cifras de un municipio son su provincia, **cambiar el código de una provincia cambia también el código de todos sus municipios** (46250 pasa a 47250).
 
 ```mermaid
 sequenceDiagram
@@ -396,23 +450,39 @@ sequenceDiagram
     participant S as ProvinceService
     participant R as ProvinceRepository
     participant A as AutonomousCommunityRepository
+    participant M as MunicipalityRepository
     participant DB as MariaDB
 
     W->>C: PUT con ProvinceUpdateDto
     Note over W,C: formato de code, name y communityCode, si no, 400
     C->>U: execute(code, request)
-    Note over U: Transacción
-    U->>S: updateProvince(code, name, communityCode)
-    S->>R: findProvinceByCode(code)
+    Note over U: Transacción. Código nuevo = el del cuerpo o, si falta, el actual
+    U->>S: updateProvince(currentCode, newCode, name, communityCode)
+    S->>R: findProvinceByCode(currentCode)
     R->>DB: SELECT (por ProvinceDao)
     alt La provincia no existe
         S-->>W: 404
     else Existe
+        opt El código cambia
+            S->>R: findProvinceByCode(newCode)
+            alt El código nuevo ya existe
+                S-->>W: 409
+            end
+        end
         S->>A: findAutonomousCommunityByCode(communityCode)
         A->>DB: SELECT
         alt La comunidad no existe
             S-->>W: 422
         else La comunidad existe
+            opt El código cambia
+                S->>M: findMunicipalitiesByProvinceCode(currentCode)
+                S->>R: changeProvinceCode(currentCode, newCode)
+                R->>DB: UPDATE del código (ON UPDATE CASCADE lo cambia en sus municipios)
+                loop Cada municipio
+                    S->>M: changeMunicipalityCode(46xxx, 47xxx)
+                    M->>DB: UPDATE del código del municipio
+                end
+            end
             S->>R: updateProvince(modelo)
             R->>DB: UPDATE (carga las entidades, update y flush)
             R-->>S: modelo actualizado
@@ -568,7 +638,9 @@ sequenceDiagram
 
 ### 14. Cambiar un municipio
 
-`PUT /api/municipalities/{code}` con `{"name": "Nuevo nombre"}`
+`PUT /api/municipalities/{code}` con `{"code": "46999", "name": "Nuevo nombre"}`
+
+`code` en el cuerpo es opcional: es el código nuevo. La web lo envía siempre (`ProvinceMunicipalityDialog`). Si sus dos primeras cifras son otras, **el municipio se pasa a esa provincia**; por eso la web, al editar, no obliga a que el código empiece por la provincia actual (al dar de alta, sí).
 
 ```mermaid
 sequenceDiagram
@@ -577,20 +649,33 @@ sequenceDiagram
     participant U as UpdateMunicipalityUseCase
     participant S as MunicipalityService
     participant R as MunicipalityRepository
+    participant P as ProvinceRepository
     participant DB as MariaDB
 
     W->>C: PUT con MunicipalityUpdateDto
-    Note over W,C: code de 5 cifras y name de 1 a 150, si no, 400
+    Note over W,C: códigos de 5 cifras y name de 1 a 150, si no, 400
     C->>U: execute(code, request)
-    Note over U: Transacción
-    U->>S: updateMunicipality(code, name)
-    S->>R: findMunicipalityByCode(code)
+    Note over U: Transacción. Código nuevo = el del cuerpo o, si falta, el actual
+    U->>S: updateMunicipality(currentCode, newCode, name)
+    S->>R: findMunicipalityByCode(currentCode)
     R->>DB: SELECT (por MunicipalityDao)
     alt No existe
         S-->>W: 404
     else Existe
+        opt El código cambia
+            S->>R: findMunicipalityByCode(newCode)
+            alt El código nuevo ya existe
+                S-->>W: 409
+            end
+            S->>P: findProvinceByCode(newCode.provinceCode())
+            alt La provincia del código nuevo no existe
+                S-->>W: 422
+            end
+            S->>R: changeMunicipalityCode(currentCode, newCode)
+            R->>DB: UPDATE del código y de la provincia
+        end
         S->>R: updateMunicipality(modelo)
-        R->>DB: UPDATE (carga la entidad, rename y flush)
+        R->>DB: UPDATE (carga la entidad, cambia el nombre y flush)
         R-->>S: modelo actualizado
         S-->>U: modelo
         U-->>C: MunicipalityDto
@@ -650,7 +735,7 @@ sequenceDiagram
 | Qué dice el contrato | Qué hace hoy el código |
 |---|---|
 | `GET /hola` responde 200 | Responde 404 |
-| Crear, cambiar y borrar piden token y rol de trabajador (401, 403) | No se comprueba nada |
-| Borrar un municipio usado en una dirección da 409 | No se comprueba: todavía no hay direcciones |
+| Crear, cambiar y borrar piden token y rol de trabajador (401, 403) | No se comprueba nada, y la web no envía token |
+| Borrar un municipio usado en una dirección da 409 | No se comprueba: todavía no hay direcciones. La web ya tiene preparado el mensaje «Hay direcciones que lo usan.» |
 
-Además, si dos personas crean el mismo código a la vez, el contrato espera 409, pero la segunda petición puede pasar la comprobación del servicio y fallar al insertar en la base de datos sin un manejador que la traduzca.
+Además, si dos personas crean el mismo código (o cambian otro a ese código) a la vez, el contrato espera 409, pero la segunda petición puede pasar la comprobación del servicio y fallar al insertar en la base de datos sin un manejador que la traduzca.
