@@ -1,5 +1,20 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { firstValueFrom } from 'rxjs';
 import { Dialog } from './dialog';
+
+@Component({
+  imports: [Dialog],
+  template: `<mp-dialog heading="Título" [closable]="false" />`,
+})
+class Framed {}
+
+function pressEscape(init: KeyboardEventInit = {}): void {
+  document.body.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true, ...init }),
+  );
+}
 
 describe('Dialog', () => {
   it('shows the title and a close button with a name', async () => {
@@ -34,5 +49,49 @@ describe('Dialog', () => {
     await fixture.whenStable();
 
     expect((fixture.nativeElement as HTMLElement).querySelector('button')).toBeNull();
+  });
+
+  describe('opened with MatDialog', () => {
+    function open(): { reference: MatDialogRef<Framed>; close: ReturnType<typeof vi.spyOn> } {
+      const reference = TestBed.inject(MatDialog).open(Framed);
+      return { reference, close: vi.spyOn(reference, 'close') };
+    }
+
+    afterEach(() => TestBed.inject(MatDialog).closeAll());
+
+    it('stays open on an outside click', () => {
+      const { close } = open();
+
+      document.querySelector<HTMLElement>('.cdk-overlay-backdrop')!.click();
+
+      expect(close).not.toHaveBeenCalled();
+    });
+
+    it('closes without a result on Escape', async () => {
+      const { reference, close } = open();
+
+      pressEscape();
+
+      expect(close).toHaveBeenCalledOnce();
+      expect(await firstValueFrom(reference.afterClosed())).toBeUndefined();
+    });
+
+    it('ignores Escape with a modifier key', () => {
+      const { close } = open();
+
+      pressEscape({ shiftKey: true });
+
+      expect(close).not.toHaveBeenCalled();
+    });
+
+    it('closes only the dialog on top on Escape', () => {
+      const below = open();
+      const above = open();
+
+      pressEscape();
+
+      expect(above.close).toHaveBeenCalledOnce();
+      expect(below.close).not.toHaveBeenCalled();
+    });
   });
 });

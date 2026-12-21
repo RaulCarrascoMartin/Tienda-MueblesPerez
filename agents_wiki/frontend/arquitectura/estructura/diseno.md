@@ -68,6 +68,7 @@ Cómo se nombran y se escriben los estilos de los componentes. Las carpetas del 
 - Un diálogo es un componente de contenido dentro de `mp-dialog`, más un servicio con `open()`. Los componentes inyectan ese servicio, nunca `MatDialog`.
 - Las opciones van en inglés (`title`, `width?`, `maxWidth?`). `maxWidth` va en `vw`, nunca en `%`.
 - La confirmación devuelve `Promise<boolean>` y solo `true` permite la acción destructiva (borrar un producto, cancelar un pedido). Los botones dicen «Cancelar» y «Aceptar», y son el botón propio `<button button>`, no `matButton`: «Cancelar» lleva `importance="tertiary"` y «Aceptar» `importance="primary"`, con `variant="danger"` cuando la acción es destructiva.
+- Un clic fuera nunca cierra un diálogo: lo fija `mp-dialog` para todos, sin `disableClose` en los servicios ni `MAT_DIALOG_DEFAULT_OPTIONS` en `app.config.ts` (metería los diálogos de Material en el bundle inicial). Se cierran con la ×, con sus botones o con Escape.
 - El marco usa la clase `c-dialog`. De Material solo se cambia el contenedor, con `mat.dialog-overrides`.
 - El primer argumento de `open()` es la configuración (`title`, `width?`, `maxWidth?`). Por defecto, `width` es `480px` y `maxWidth` es `90vw`.
 - Todos los diálogos llevan `ariaLabel` con el título y `autoFocus: 'dialog'`. La confirmación usa además `role: 'alertdialog'`.

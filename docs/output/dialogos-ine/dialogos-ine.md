@@ -51,7 +51,7 @@
 - Al abrir, el foco va al primer campo; en el borrado, a «Cancelar».
 - «Guardar» valida y lleva el foco al primer campo que falla.
 - Al guardar o borrar, el diálogo se cierra, se actualiza la lista de fondo y sale un mensaje.
-- ✕, «Cancelar» y Escape cierran sin guardar; «Cancelar» en el borrado vuelve a la edición.
+- ✕, «Cancelar» y Escape cierran sin guardar; «Cancelar» en el borrado vuelve a la edición. Un clic fuera no cierra.
 - Los diálogos no tienen ruta propia.
 - El selector «Vista previa (solo maqueta)» no se programa.
 

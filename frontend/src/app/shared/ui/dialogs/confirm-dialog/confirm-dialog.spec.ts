@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { NEVER } from 'rxjs';
 import { ConfirmDialog } from './confirm-dialog';
 
 describe('ConfirmDialog', () => {
@@ -7,7 +8,7 @@ describe('ConfirmDialog', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: MAT_DIALOG_DATA, useValue: { title: '¿Salir?', message: 'Perderás todo.' } },
-        { provide: MatDialogRef, useValue: {} },
+        { provide: MatDialogRef, useValue: { keydownEvents: () => NEVER } },
       ],
     });
     const fixture = TestBed.createComponent(ConfirmDialog);

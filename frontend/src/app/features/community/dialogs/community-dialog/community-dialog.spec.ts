@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { Observable, of } from 'rxjs';
+import { NEVER, Observable, of } from 'rxjs';
 import { ERROR_MESSAGES } from '../../../../shared/ui/components/resource/error-messages';
 import { AutonomousCommunity } from '../../../../api/generated/model/models';
 import { CommunityDialog, CommunityDialogData } from './community-dialog';
@@ -16,10 +16,15 @@ describe('CommunityDialog', () => {
   let reference: {
     close: ReturnType<typeof vi.fn>;
     afterOpened: () => Observable<undefined>;
+    keydownEvents: () => Observable<KeyboardEvent>;
   };
 
   beforeEach(() => {
-    reference = { close: vi.fn(), afterOpened: () => of(undefined) };
+    reference = {
+      close: vi.fn(),
+      afterOpened: () => of(undefined),
+      keydownEvents: () => NEVER,
+    };
   });
 
   async function render(data: CommunityDialogData): Promise<void> {
