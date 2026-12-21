@@ -63,7 +63,7 @@
 
 ## [2026-12-03] La API se diseña primero, en OpenAPI
 **Contexto:** backend y frontend necesitan un contrato común.
-**Decisión:** se escribe primero `openapi.yaml`; de él se generan las interfaces y DTOs del backend y el cliente de Angular.
+**Decisión:** se escribe primero `openapi.yaml`; de él se generan las interfaces y DTOs del backend y los modelos de Angular.
 **Alternativas descartadas:** generar el contrato desde el código con springdoc.
 **Consecuencias:** el código generado no se edita.
 

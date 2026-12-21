@@ -19,4 +19,5 @@ Dentro de `src/`: `app/` (con `api/`, `core/`, `shared/` y `features/`) y `style
 | `estructura/features.md` | Tocar una funcionalidad (`pages/`, `dialogs/`, `components/`) o decidir quién importa de quién |
 | `estructura/styles.md` | Tocar el SASS, los tokens o el tema de Material |
 | `estructura/diseno.md` | Nombrar clases (BEM), usar tokens, globales y layouts, o crear un diálogo |
+| `estructura/tema.md` | Elegir colores, fuentes, tamaños, radios o bordes, o crear avisos de estado |
 | `estilos/estilos.md` | Consultar el material del curso sobre componentes y sistema de diseño (temas 11 a 19) |

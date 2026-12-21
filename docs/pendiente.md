@@ -2,7 +2,7 @@
 
 Decisiones abiertas de la sesión de preguntas. Cada una lleva la recomendación original. Las preguntas se hicieron en este orden, y los números no cambian. Las cerradas están en `decidido_1.md`. Las notas **Revisión (03/12)** se añadieron después, contrastando cada pregunta con el enunciado de la Tienda y los apuntes 7, 8 y 9. Q60 a Q68 son preguntas nuevas que salen de esa revisión.
 
-Orden sugerido: primero Q6, Q7 y Q8, que fijan el alcance del MVP. Q11 depende de ellas. Después, Q57 y Q58, que salen de leer DWS (Q52 a Q56 y Q59 ya están cerradas), Q60 a Q68 y las demás.
+Orden sugerido: primero Q6, Q7 y Q8, que fijan el alcance del MVP. Q11 depende de ellas. Después, Q57 y Q58, que salen de leer DWS (Q52 a Q56 y Q59 ya están cerradas), Q60 a Q66, Q68 y las demás.
 
 ---
 
@@ -37,13 +37,6 @@ VISA, banco y fábrica son aplicaciones de otros grupos, así que las integracio
 ---
 
 ## Frontend y reparto del trabajo
-
-### Q10 — Arquitectura del frontend
-Angular 22 con Angular Material (obligatorio por el requisito común). ¿Una sola aplicación con dos áreas, `/tienda` (público y cliente) y `/panel` (trabajadores), cargadas de forma diferida y protegidas por guards según el rol, con componentes standalone y señales?
-
-**Recomendación:** Sí. Se comparten servicios, modelos y el cliente HTTP generado desde OpenAPI, y se despliega una sola cosa.
-
-> **Revisión (03/12):** de acuerdo.
 
 ### Q11 — Reparto concreto entre los 3
 El reparto es por funcionalidad completa. Falta decidir quién lleva qué. Propuesta:

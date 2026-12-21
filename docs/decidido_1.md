@@ -116,6 +116,7 @@ Sale de los apuntes 7, 8 y 9:
 - **Q53:** los conceptos con reglas (`Money`, `Iban`, el número de documento…) son objetos de valor en `domain`, que validan al construirse y lanzan su propia excepción. Los DTOs usan Jakarta Validation generada desde `openapi.yaml`, y el dominio nunca la importa. `Money` es mayor o igual que cero; «mayor que cero» se exige al importe de `Payment`.
 - **Q56:** las llamadas entre módulos son síncronas, por `<Nombre>Module`. De momento no se usan eventos de aplicación entre módulos. Los mensajes de RabbitMQ de las integraciones entran por un listener que llama a un caso de uso.
 - **Q58 (parte de concurrencia):** los servicios no guardan estado entre peticiones y el dominio es bloqueante. Los hilos virtuales se activan solo si la carga lo pide. El cliente HTTP sigue abierto en `pendiente.md`.
+- **Q10 (cerrada el 21/12):** el frontend es una sola aplicación Angular con Angular Material, componentes standalone y señales, con dos áreas de carga diferida: `/tienda`, pública (visitantes y clientes), y `/panel`, solo para trabajadores y protegida por guards según el rol. Se comparten los servicios y los modelos generados desde `openapi.yaml`, y se despliega una sola cosa. Las rutas están en `agents_wiki/frontend/arquitectura/estructura/raiz.md`.
 
 ## Esquema y datos de prueba
 
@@ -133,7 +134,7 @@ Sale de los apuntes 7, 8 y 9:
   - **Endpoints:** `POST /api/users` (registro, siempre crea `CUSTOMER`), `POST /api/auth/login`, `POST /api/auth/refresh` y `POST /api/auth/logout`.
   - **Contraseñas:** BCrypt con `PasswordEncoder`, mínimo de 8 caracteres.
 - **Q37:** secretos.
-  - Las credenciales de la base de datos van en claro (`tienda`), como en el curso.
+  - Las credenciales de la base de datos se leen de las variables de entorno `DB_USER` y `DB_PASSWORD`; si no están, se usa el valor de desarrollo de `application.properties` (`tienda`), como en el curso.
   - La clave de firma del JWT se lee de una variable de entorno.
   - Tiene un valor de desarrollo en `application.properties` y el valor real solo en el servidor, nunca en el repo público.
   - Lo mismo vale para las claves de API del banco y de la fábrica.
@@ -150,7 +151,7 @@ Sale de los apuntes 7, 8 y 9:
 ## API y contrato (Q47)
 
 - **API first con OpenAPI.** Se escribe primero `openapi.yaml` en el repo.
-  - De él se generan las interfaces y DTOs del backend (con `openapi-generator`, como plugin de Maven) y el cliente TypeScript de Angular.
+  - De él se generan las interfaces y DTOs del backend (con `openapi-generator`, como plugin de Maven) y los modelos TypeScript de Angular.
   - Swagger UI se sirve desde ese mismo archivo y queda activo solo en desarrollo y en la demo, no en un entorno público.
 - Esto sustituye a Q19 y Q28, que generaban el contrato desde el código con springdoc.
 - **Según DWS:** el archivo vive en `src/main/resources/openapi.yaml`, el código generado no se edita y se regenera con `mvn compile`. Los errores usan el esquema `Problem` (RFC 9457) con `type`, `title`, `status` y `detail`. La versión del contrato (`info.version`) sube cuando cambia la API.

@@ -144,4 +144,4 @@ Los ficheros de trabajo (`revision-programacion.md`, `revision-peticion.md`, `re
 
 ## Lo que todavía está abierto
 
-Nada por ahora.
+Las preguntas sin decidir están en `docs/pendiente.md`.

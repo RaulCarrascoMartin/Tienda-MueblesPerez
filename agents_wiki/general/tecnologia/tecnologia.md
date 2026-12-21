@@ -1,6 +1,6 @@
 # Tecnología común
 
-- API: contrato OpenAPI; `openapi-generator` para el backend y el cliente de Angular.
+- API: contrato OpenAPI; `openapi-generator` para el backend y los modelos de Angular.
 - Tests: Playwright para `api` y `e2e`.
 - Las versiones se fijan en el repositorio.
 
