@@ -112,23 +112,22 @@ describe('CommunityDialog', () => {
     expect(reference.close).not.toHaveBeenCalled();
   });
 
-  it('edits the name with the code in read-only', async () => {
+  it('edits the code and the name', async () => {
     await render({ mode: 'edit', community: COMMUNITY });
 
     expect(host.querySelector('h2')?.textContent).toBe('Editar comunidad');
-    expect(find('community-code')?.textContent?.trim()).toBe('10');
-    expect(inputs()).toHaveLength(1);
-    expect(inputs()[0].value).toBe('Comunitat Valenciana');
+    expect(inputs().map((input) => input.value)).toEqual(['10', 'Comunitat Valenciana']);
 
-    await type(0, 'Valenciana');
+    await type(0, '30');
+    await type(1, 'Valenciana');
     await submit();
 
     const request = httpTesting.expectOne({
       method: 'PUT',
       url: '/api/autonomous-communities/10',
     });
-    expect(request.request.body).toEqual({ name: 'Valenciana' });
-    request.flush({ ...COMMUNITY, name: 'Valenciana' });
+    expect(request.request.body).toEqual({ code: '30', name: 'Valenciana' });
+    request.flush({ code: '30', name: 'Valenciana' });
     await fixture.whenStable();
 
     expect(reference.close).toHaveBeenCalledWith('updated');
@@ -161,7 +160,7 @@ describe('CommunityDialog', () => {
     await fixture.whenStable();
 
     expect(host.querySelector('h2')?.textContent).toBe('¿Borrar Comunitat Valenciana?');
-    expect(find('community-code')).toBeNull();
+    expect(inputs()).toHaveLength(0);
     expect(host.textContent).toContain('10');
     expect(host.textContent).toContain('Comunitat Valenciana');
     expect(host.textContent).toContain('Solo se puede borrar si no tiene provincias.');
@@ -175,7 +174,7 @@ describe('CommunityDialog', () => {
     await fixture.whenStable();
 
     expect(host.querySelector('h2')?.textContent).toBe('Editar comunidad');
-    expect(find('community-code')?.textContent?.trim()).toBe('10');
+    expect(inputs()[0].value).toBe('10');
     expect(reference.close).not.toHaveBeenCalled();
   });
 

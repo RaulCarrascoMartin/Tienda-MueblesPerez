@@ -10,9 +10,9 @@
 | Diálogo | Se abre desde | Contenido | Botones |
 |---|---|---|---|
 | Nueva comunidad | «Nueva comunidad», en su listado | código, nombre | «Dar de alta la comunidad», «Cancelar» |
-| Editar comunidad | una fila de su listado | código (solo lectura), nombre | «Guardar», «Borrar la comunidad», ✕ |
+| Editar comunidad | una fila de su listado | código, nombre | «Guardar», «Borrar la comunidad», ✕ |
 | Nuevo municipio | «Nuevo municipio», en el detalle de provincia | provincia (solo lectura), código, nombre | «Dar de alta el municipio», «Cancelar» |
-| Editar municipio | una fila de municipios | código y provincia (solo lectura), nombre | «Guardar», «Borrar el municipio», ✕ |
+| Editar municipio | una fila de municipios | provincia (solo lectura), código, nombre | «Guardar», «Borrar el municipio», ✕ |
 | Borrar comunidad o municipio | «Borrar…» en la edición | código, provincia (municipio), nombre y nota | «Cancelar», «Aceptar» |
 
 - Todos los campos son obligatorios.

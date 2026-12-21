@@ -8,7 +8,7 @@
 - **Antes de programar, lee:** `tema.md`, `diseno.md` y `styles.md`, en `agents_wiki/frontend/arquitectura/estructura/`.
 
 ## Funcionalidad
-- **Edición:** código (solo lectura), nombre y comunidad autónoma, con «Guardar»; «Borrar la provincia»; lista de municipios (código y nombre) con buscador y «Nuevo municipio».
+- **Edición:** código, nombre y comunidad autónoma, con «Guardar»; «Borrar la provincia»; lista de municipios (código y nombre) con buscador y «Nuevo municipio».
 - **Creación:** código, nombre y comunidad autónoma («Elige una»), con «Dar de alta la provincia» y «Cancelar».
 - **Borrado:** código, provincia y comunidad autónoma, la nota «Solo se puede borrar si no tiene municipios.», «Borrar la provincia» y «Volver».
 - Los tres campos son obligatorios. Los municipios tienen buscador y no tienen paginación.

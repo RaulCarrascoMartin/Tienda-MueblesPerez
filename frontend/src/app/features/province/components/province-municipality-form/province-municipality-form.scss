@@ -6,34 +6,31 @@
   --province-municipality-form-code-width: var(--mp-sys-layout-width-4);
   --province-municipality-form-label-color: var(--mp-sys-color-gray-4);
   --province-municipality-form-font-size: var(--mp-sys-font-size-3);
-
-  // Estado privado
-  --province-municipality-form-privateState-columns: minmax(0, 1fr);
+  --province-municipality-form-value-font-weight: 600;
+  --province-municipality-form-gap: var(--mp-sys-padding-4);
+  --province-municipality-form-row-gap: var(--mp-sys-padding-2);
+  --province-municipality-form-actions-gap: var(--mp-sys-padding-3);
+  --province-municipality-form-margin: var(--mp-sys-margin-0);
 
   display: flex;
   flex-direction: column;
-  gap: var(--mp-sys-padding-4);
-
-  &--variant-create {
-    --province-municipality-form-privateState-columns: var(--province-municipality-form-code-width)
-      minmax(0, 1fr);
-  }
+  gap: var(--province-municipality-form-gap);
 
   &__data,
   &__value {
-    margin: var(--mp-sys-margin-0);
+    margin: var(--province-municipality-form-margin);
   }
 
   &__data {
     display: flex;
     flex-direction: column;
-    gap: var(--mp-sys-padding-2);
+    gap: var(--province-municipality-form-row-gap);
   }
 
   &__row {
     display: flex;
     justify-content: space-between;
-    gap: var(--mp-sys-padding-4);
+    gap: var(--province-municipality-form-gap);
     font-size: var(--province-municipality-form-font-size);
   }
 
@@ -42,15 +39,15 @@
   }
 
   &__value {
-    font-weight: 600;
+    font-weight: var(--province-municipality-form-value-font-weight);
     text-align: end;
   }
 
   &__fields {
     display: grid;
-    grid-template-columns: var(--province-municipality-form-privateState-columns);
-    column-gap: var(--mp-sys-padding-4);
-    row-gap: var(--mp-sys-padding-2);
+    grid-template-columns: var(--province-municipality-form-code-width) minmax(0, 1fr);
+    column-gap: var(--province-municipality-form-gap);
+    row-gap: var(--province-municipality-form-row-gap);
     align-items: start;
   }
 
@@ -58,7 +55,7 @@
     grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
-    gap: var(--mp-sys-padding-3);
+    gap: var(--province-municipality-form-actions-gap);
   }
 
   @media (min-width: map.get(utilities.$breakpoints, "tablet")) {

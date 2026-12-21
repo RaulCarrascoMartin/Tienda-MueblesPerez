@@ -84,15 +84,15 @@ describe('ProvinceMunicipalityForm', () => {
     expect(saved).toEqual([{ code: '46001', name: 'Ademuz' }]);
   });
 
-  it('only lets the name change when editing', async () => {
+  it('lets the code change to another province when editing', async () => {
     await render('edit');
 
-    expect(find('municipality-code').textContent?.trim()).toBe('46001');
-    expect(host.querySelectorAll('input').length).toBe(1);
+    expect(host.querySelector<HTMLInputElement>('input')?.value).toBe('46001');
 
-    await type(0, 'Ademús');
+    await type(0, '12001');
+    await type(1, 'Ademús');
     await submit();
-    expect(saved).toEqual([{ code: '46001', name: 'Ademús' }]);
+    expect(saved).toEqual([{ code: '12001', name: 'Ademús' }]);
   });
 
   it('asks to delete when editing', async () => {

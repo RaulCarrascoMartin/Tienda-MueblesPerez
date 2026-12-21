@@ -69,6 +69,11 @@ public class ProvinceRepositoryImpl implements ProvinceRepository {
 		provinceDao.flush();
 	}
 
+	@Override
+	public void changeProvinceCode(ProvinceCode currentCode, ProvinceCode newCode) {
+		provinceDao.updateCode(currentCode.value(), newCode.value());
+	}
+
 	private AutonomousCommunityEntity loadCommunity(AutonomousCommunityCode code) {
 		return autonomousCommunityDao.findById(code.value())
 				.orElseThrow(() -> new IllegalStateException("Comunidad autónoma inexistente: " + code.value()));

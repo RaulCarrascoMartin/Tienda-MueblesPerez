@@ -19,4 +19,10 @@ public interface ProvinceDao {
 	void delete(ProvinceEntity entity);
 
 	void flush();
+
+	/**
+	 * Cambia la clave primaria con una actualización directa: JPA no permite cambiarla en una entidad
+	 * cargada. Guarda antes lo pendiente y después olvida las entidades cargadas.
+	 */
+	void updateCode(String currentCode, String newCode);
 }

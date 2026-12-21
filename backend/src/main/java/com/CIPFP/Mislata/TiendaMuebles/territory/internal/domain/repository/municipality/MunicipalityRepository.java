@@ -19,4 +19,7 @@ public interface MunicipalityRepository {
 	Municipality updateMunicipality(Municipality municipality);
 
 	void deleteMunicipality(MunicipalityCode code);
+
+	/** Cambia la clave: pasa a la provincia de las dos primeras cifras del código nuevo. */
+	void changeMunicipalityCode(MunicipalityCode currentCode, MunicipalityCode newCode);
 }

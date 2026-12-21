@@ -53,6 +53,11 @@ public class AutonomousCommunityRepositoryImpl implements AutonomousCommunityRep
 		autonomousCommunityDao.flush();
 	}
 
+	@Override
+	public void changeAutonomousCommunityCode(AutonomousCommunityCode currentCode, AutonomousCommunityCode newCode) {
+		autonomousCommunityDao.updateCode(currentCode.value(), newCode.value());
+	}
+
 	private AutonomousCommunityEntity loadCommunity(AutonomousCommunityCode code) {
 		return autonomousCommunityDao.findById(code.value())
 				.orElseThrow(() -> new IllegalStateException("Comunidad autónoma inexistente: " + code.value()));

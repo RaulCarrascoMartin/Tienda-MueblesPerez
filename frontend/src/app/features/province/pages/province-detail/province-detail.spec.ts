@@ -115,7 +115,7 @@ describe('ProvinceDetail', () => {
 
     fixture.componentInstance['save']({ code: '46', name: 'València', communityCode: '10' });
     const request = httpTesting.expectOne({ method: 'PUT', url: '/api/provinces/46' });
-    expect(request.request.body).toEqual({ name: 'València', communityCode: '10' });
+    expect(request.request.body).toEqual({ code: '46', name: 'València', communityCode: '10' });
     request.flush({ code: '46', name: 'València', communityCode: '10' });
     await fixture.whenStable();
 

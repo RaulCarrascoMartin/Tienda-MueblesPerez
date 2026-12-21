@@ -33,18 +33,23 @@ public class MunicipalityServiceImpl implements MunicipalityService {
 
 	@Override
 	public Municipality createMunicipality(MunicipalityCode code, String name) {
-		if (municipalityRepository.findMunicipalityByCode(code).isPresent()) {
-			throw new TerritoryCodeAlreadyExistsException("Ya existe el municipio con código " + code.value());
-		}
+		requireFreeCode(code);
 		ProvinceCode provinceCode = code.provinceCode();
 		requireProvince(provinceCode);
 		return municipalityRepository.createMunicipality(new Municipality(code, name, provinceCode));
 	}
 
 	@Override
-	public Municipality updateMunicipality(MunicipalityCode code, String name) {
-		Municipality current = getMunicipality(code);
-		return municipalityRepository.updateMunicipality(new Municipality(code, name, current.provinceCode()));
+	public Municipality updateMunicipality(MunicipalityCode currentCode, MunicipalityCode newCode, String name) {
+		Municipality current = getMunicipality(currentCode);
+		ProvinceCode provinceCode = current.provinceCode();
+		if (!newCode.equals(currentCode)) {
+			requireFreeCode(newCode);
+			provinceCode = newCode.provinceCode();
+			requireProvince(provinceCode);
+			municipalityRepository.changeMunicipalityCode(currentCode, newCode);
+		}
+		return municipalityRepository.updateMunicipality(new Municipality(newCode, name, provinceCode));
 	}
 
 	@Override
@@ -56,6 +61,12 @@ public class MunicipalityServiceImpl implements MunicipalityService {
 	@Override
 	public boolean municipalityExists(MunicipalityCode code) {
 		return municipalityRepository.findMunicipalityByCode(code).isPresent();
+	}
+
+	private void requireFreeCode(MunicipalityCode code) {
+		if (municipalityRepository.findMunicipalityByCode(code).isPresent()) {
+			throw new TerritoryCodeAlreadyExistsException("Ya existe el municipio con código " + code.value());
+		}
 	}
 
 	private void requireProvince(ProvinceCode code) {

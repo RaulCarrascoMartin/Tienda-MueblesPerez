@@ -32,17 +32,19 @@ public class AutonomousCommunityServiceImpl implements AutonomousCommunityServic
 
 	@Override
 	public AutonomousCommunity createAutonomousCommunity(AutonomousCommunityCode code, String name) {
-		if (autonomousCommunityRepository.findAutonomousCommunityByCode(code).isPresent()) {
-			throw new TerritoryCodeAlreadyExistsException(
-					"Ya existe la comunidad autónoma con código " + code.value());
-		}
+		requireFreeCode(code);
 		return autonomousCommunityRepository.createAutonomousCommunity(new AutonomousCommunity(code, name));
 	}
 
 	@Override
-	public AutonomousCommunity updateAutonomousCommunity(AutonomousCommunityCode code, String name) {
-		getAutonomousCommunity(code);
-		return autonomousCommunityRepository.updateAutonomousCommunity(new AutonomousCommunity(code, name));
+	public AutonomousCommunity updateAutonomousCommunity(AutonomousCommunityCode currentCode,
+			AutonomousCommunityCode newCode, String name) {
+		getAutonomousCommunity(currentCode);
+		if (!newCode.equals(currentCode)) {
+			requireFreeCode(newCode);
+			autonomousCommunityRepository.changeAutonomousCommunityCode(currentCode, newCode);
+		}
+		return autonomousCommunityRepository.updateAutonomousCommunity(new AutonomousCommunity(newCode, name));
 	}
 
 	@Override
@@ -53,5 +55,12 @@ public class AutonomousCommunityServiceImpl implements AutonomousCommunityServic
 					"No se puede borrar la comunidad autónoma " + code.value() + " porque tiene provincias");
 		}
 		autonomousCommunityRepository.deleteAutonomousCommunity(code);
+	}
+
+	private void requireFreeCode(AutonomousCommunityCode code) {
+		if (autonomousCommunityRepository.findAutonomousCommunityByCode(code).isPresent()) {
+			throw new TerritoryCodeAlreadyExistsException(
+					"Ya existe la comunidad autónoma con código " + code.value());
+		}
 	}
 }

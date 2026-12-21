@@ -68,11 +68,11 @@ describe('ProvinceForm', () => {
     await render('edit', { code: '46', name: 'Valencia', communityCode: '10' });
     expect(fixture.componentInstance.dirty()).toBe(false);
 
-    await type(0, '  València ');
+    await type(1, '  València ');
     expect(fixture.componentInstance.dirty()).toBe(true);
     await submit();
 
     expect(saved).toEqual([{ code: '46', name: 'València', communityCode: '10' }]);
-    expect(host.querySelector('[data-testid="province-code"]')?.textContent).toBe('46');
+    expect(host.querySelector<HTMLInputElement>('input')?.value).toBe('46');
   });
 });

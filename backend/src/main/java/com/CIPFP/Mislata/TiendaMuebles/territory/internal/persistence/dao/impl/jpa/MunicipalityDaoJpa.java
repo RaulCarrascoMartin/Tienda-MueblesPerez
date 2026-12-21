@@ -2,6 +2,7 @@ package com.CIPFP.Mislata.TiendaMuebles.territory.internal.persistence.dao.impl.
 
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.persistence.dao.MunicipalityDao;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.persistence.dao.entity.MunicipalityEntity;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.persistence.dao.entity.ProvinceEntity;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.util.List;
@@ -54,5 +55,17 @@ public class MunicipalityDaoJpa implements MunicipalityDao {
 	@Override
 	public void flush() {
 		entityManager.flush();
+	}
+
+	@Override
+	public void updateCode(String currentCode, String newCode, ProvinceEntity province) {
+		entityManager.flush();
+		entityManager
+				.createQuery("update MunicipalityEntity e set e.code = :newCode, e.province = :province where e.code = :currentCode")
+				.setParameter("newCode", newCode)
+				.setParameter("currentCode", currentCode)
+				.setParameter("province", province)
+				.executeUpdate();
+		entityManager.clear();
 	}
 }

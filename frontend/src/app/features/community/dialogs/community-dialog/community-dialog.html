@@ -45,13 +45,15 @@
     </div>
   } @else {
     <form (ngSubmit)="save()">
-      @if (editing) {
-        <dl class="c-community-dialog__readonly">
-          <dt class="c-community-dialog__readonly-label">Código</dt>
-          <dd class="c-community-dialog__readonly-value" data-testid="community-code">
-            {{ code() }}
-          </dd>
-        </dl>
+      <div class="c-community-dialog__fields">
+        <mp-edit-field
+          #codeField
+          label="Código"
+          inputmode="numeric"
+          [maxlength]="2"
+          [error]="errors().code"
+          [(value)]="code"
+        />
         <mp-edit-field
           #nameField
           label="Nombre"
@@ -59,25 +61,7 @@
           [error]="errors().name"
           [(value)]="name"
         />
-      } @else {
-        <div class="c-community-dialog__fields">
-          <mp-edit-field
-            #codeField
-            label="Código"
-            inputmode="numeric"
-            [maxlength]="2"
-            [error]="errors().code"
-            [(value)]="code"
-          />
-          <mp-edit-field
-            #nameField
-            label="Nombre"
-            [maxlength]="100"
-            [error]="errors().name"
-            [(value)]="name"
-          />
-        </div>
-      }
+      </div>
 
       @if (saveErrors().length > 0) {
         <mp-state-message

@@ -22,6 +22,8 @@ public class UpdateMunicipalityUseCase {
 
 	@Transactional
 	public MunicipalityDto execute(String code, MunicipalityUpdateDto request) {
-		return mapper.toDto(service.updateMunicipality(new MunicipalityCode(code), request.getName()));
+		MunicipalityCode currentCode = new MunicipalityCode(code);
+		MunicipalityCode newCode = request.getCode() == null ? currentCode : new MunicipalityCode(request.getCode());
+		return mapper.toDto(service.updateMunicipality(currentCode, newCode, request.getName()));
 	}
 }

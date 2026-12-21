@@ -22,6 +22,9 @@ public class UpdateAutonomousCommunityUseCase {
 
 	@Transactional
 	public AutonomousCommunityDto execute(String code, AutonomousCommunityUpdateDto request) {
-		return mapper.toDto(service.updateAutonomousCommunity(new AutonomousCommunityCode(code), request.getName()));
+		AutonomousCommunityCode currentCode = new AutonomousCommunityCode(code);
+		AutonomousCommunityCode newCode = request.getCode() == null ? currentCode
+				: new AutonomousCommunityCode(request.getCode());
+		return mapper.toDto(service.updateAutonomousCommunity(currentCode, newCode, request.getName()));
 	}
 }

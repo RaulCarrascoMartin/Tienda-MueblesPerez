@@ -8,7 +8,7 @@
 - **Antes de programar, lee:** `tema.md`, `diseno.md` y `styles.md`, en `agents_wiki/frontend/arquitectura/estructura/`.
 
 ## Funcionalidad
-- **Edición:** código (solo lectura) y nombre, con «Guardar» y «Borrar la comunidad».
+- **Edición:** código y nombre, con «Guardar» y «Borrar la comunidad».
 - **Creación:** código y nombre, con «Dar de alta la comunidad» y «Cancelar».
 - **Borrado:** código y comunidad, la nota «Solo se puede borrar si no tiene provincias.», «Borrar la comunidad» y «Volver».
 - Código y nombre son obligatorios.

@@ -23,6 +23,9 @@ public class UpdateProvinceUseCase {
 
 	@Transactional
 	public ProvinceDto execute(String code, ProvinceUpdateDto request) {
-		return mapper.toDto(service.updateProvince(new ProvinceCode(code), request.getName(), new AutonomousCommunityCode(request.getCommunityCode())));
+		ProvinceCode currentCode = new ProvinceCode(code);
+		ProvinceCode newCode = request.getCode() == null ? currentCode : new ProvinceCode(request.getCode());
+		return mapper.toDto(service.updateProvince(currentCode, newCode, request.getName(),
+				new AutonomousCommunityCode(request.getCommunityCode())));
 	}
 }

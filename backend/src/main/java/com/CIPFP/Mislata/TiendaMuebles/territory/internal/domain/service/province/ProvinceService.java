@@ -14,7 +14,9 @@ public interface ProvinceService {
 
 	Province createProvince(ProvinceCode code, String name, AutonomousCommunityCode autonomousCommunityCode);
 
-	Province updateProvince(ProvinceCode code, String name, AutonomousCommunityCode autonomousCommunityCode);
+	/** Si cambia el código, los municipios de la provincia se renumeran con él. */
+	Province updateProvince(ProvinceCode currentCode, ProvinceCode newCode, String name,
+			AutonomousCommunityCode autonomousCommunityCode);
 
 	/** No se puede borrar una provincia que aún tiene municipios. */
 	void deleteProvince(ProvinceCode code);

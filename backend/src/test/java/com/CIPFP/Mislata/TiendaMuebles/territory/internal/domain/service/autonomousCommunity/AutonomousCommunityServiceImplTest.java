@@ -3,6 +3,7 @@ package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autono
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -19,6 +20,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -61,7 +63,7 @@ class AutonomousCommunityServiceImplTest {
 	void updateAutonomousCommunityThrowsWhenMissing() {
 		when(autonomousCommunityRepository.findAutonomousCommunityByCode(new AutonomousCommunityCode("99"))).thenReturn(Optional.empty());
 
-		assertThatThrownBy(() -> service.updateAutonomousCommunity(new AutonomousCommunityCode("99"), "X"))
+		assertThatThrownBy(() -> service.updateAutonomousCommunity(new AutonomousCommunityCode("99"), new AutonomousCommunityCode("99"), "X"))
 				.isInstanceOf(AutonomousCommunityNotFoundException.class);
 	}
 
@@ -118,7 +120,7 @@ class AutonomousCommunityServiceImplTest {
 		when(autonomousCommunityRepository.findAutonomousCommunityByCode(new AutonomousCommunityCode("10"))).thenReturn(Optional.of(VALENCIA_COMMUNITY));
 		when(autonomousCommunityRepository.updateAutonomousCommunity(renamed)).thenReturn(renamed);
 
-		assertThat(service.updateAutonomousCommunity(new AutonomousCommunityCode("10"), "Valenciana")).isEqualTo(renamed);
+		assertThat(service.updateAutonomousCommunity(new AutonomousCommunityCode("10"), new AutonomousCommunityCode("10"), "Valenciana")).isEqualTo(renamed);
 	}
 
 	@Test
@@ -128,5 +130,34 @@ class AutonomousCommunityServiceImplTest {
 
 		assertThatThrownBy(() -> service.deleteAutonomousCommunity(new AutonomousCommunityCode("99")))
 				.isInstanceOf(AutonomousCommunityNotFoundException.class);
+	}
+
+	@Test
+	@DisplayName("updateAutonomousCommunity con un código nuevo libre cambia la clave y devuelve la comunidad")
+	void updateAutonomousCommunityChangesCode() {
+		AutonomousCommunityCode newCode = new AutonomousCommunityCode("30");
+		AutonomousCommunity changed = new AutonomousCommunity(newCode, "Valenciana");
+		when(autonomousCommunityRepository.findAutonomousCommunityByCode(new AutonomousCommunityCode("10"))).thenReturn(Optional.of(VALENCIA_COMMUNITY));
+		when(autonomousCommunityRepository.findAutonomousCommunityByCode(newCode)).thenReturn(Optional.empty());
+		when(autonomousCommunityRepository.updateAutonomousCommunity(changed)).thenReturn(changed);
+
+		assertThat(service.updateAutonomousCommunity(new AutonomousCommunityCode("10"), newCode, "Valenciana")).isEqualTo(changed);
+		InOrder order = inOrder(autonomousCommunityRepository);
+		order.verify(autonomousCommunityRepository).changeAutonomousCommunityCode(new AutonomousCommunityCode("10"), newCode);
+		order.verify(autonomousCommunityRepository).updateAutonomousCommunity(changed);
+	}
+
+	@Test
+	@DisplayName("updateAutonomousCommunity lanza TerritoryCodeAlreadyExistsException si el código nuevo está ocupado")
+	void updateAutonomousCommunityRejectsDuplicatedCode() {
+		AutonomousCommunityCode newCode = new AutonomousCommunityCode("01");
+		when(autonomousCommunityRepository.findAutonomousCommunityByCode(new AutonomousCommunityCode("10"))).thenReturn(Optional.of(VALENCIA_COMMUNITY));
+		when(autonomousCommunityRepository.findAutonomousCommunityByCode(newCode))
+				.thenReturn(Optional.of(new AutonomousCommunity(newCode, "Andalucía")));
+
+		assertThatThrownBy(() -> service.updateAutonomousCommunity(new AutonomousCommunityCode("10"), newCode, "X"))
+				.isInstanceOf(TerritoryCodeAlreadyExistsException.class);
+		verify(autonomousCommunityRepository, never()).changeAutonomousCommunityCode(any(), any());
+		verify(autonomousCommunityRepository, never()).updateAutonomousCommunity(any());
 	}
 }

@@ -90,10 +90,10 @@ describe('ProvinceMunicipalityDialog', () => {
     await render({ province, municipality });
     expect(host.querySelector('h2')?.textContent).toBe('Editar municipio');
 
-    await type(0, 'Ademús');
+    await type(1, 'Ademús');
     find('save-municipality-button').click();
     const request = httpTesting.expectOne({ method: 'PUT', url: '/api/municipalities/46001' });
-    expect(request.request.body).toEqual({ name: 'Ademús' });
+    expect(request.request.body).toEqual({ code: '46001', name: 'Ademús' });
     request.flush({ ...municipality, name: 'Ademús' });
 
     expect(close).toHaveBeenCalledWith('saved');

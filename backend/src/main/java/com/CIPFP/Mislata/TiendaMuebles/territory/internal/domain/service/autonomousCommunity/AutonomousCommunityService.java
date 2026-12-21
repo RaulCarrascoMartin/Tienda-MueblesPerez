@@ -12,7 +12,9 @@ public interface AutonomousCommunityService {
 
 	AutonomousCommunity createAutonomousCommunity(AutonomousCommunityCode code, String name);
 
-	AutonomousCommunity updateAutonomousCommunity(AutonomousCommunityCode code, String name);
+	/** Si cambia el código, las provincias de la comunidad pasan a usar el nuevo. */
+	AutonomousCommunity updateAutonomousCommunity(AutonomousCommunityCode currentCode, AutonomousCommunityCode newCode,
+			String name);
 
 	/** No se puede borrar una comunidad que aún tiene provincias. */
 	void deleteAutonomousCommunity(AutonomousCommunityCode code);

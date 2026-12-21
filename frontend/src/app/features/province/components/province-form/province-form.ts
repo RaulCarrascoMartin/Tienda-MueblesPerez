@@ -1,28 +1,18 @@
 import { Component, computed, input, linkedSignal, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ErrorStateMatcher } from '@angular/material/core';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatSelect, MatSelectModule } from '@angular/material/select';
 import { AutonomousCommunity, Province } from '../../../../api/generated/model/models';
 import { Button } from '../../../../shared/ui/components/button/button';
 import { EditField } from '../../../../shared/ui/components/edit-field/edit-field';
 import { Panel } from '../../../../shared/ui/components/panel/panel';
+import { SelectField } from '../../../../shared/ui/components/select-field/select-field';
 import { StateMessage } from '../../../../shared/ui/components/state-message/state-message';
 
 const NO_ERRORS = { code: '', name: '', communityCode: '' };
 
-// Formulario de una provincia: alta (`create`) o edición (`edit`, con el código fijo).
+// Formulario de una provincia: alta (`create`) o edición (`edit`).
 @Component({
   selector: 'mp-province-form',
-  imports: [
-    FormsModule,
-    MatFormFieldModule,
-    MatSelectModule,
-    Button,
-    EditField,
-    Panel,
-    StateMessage,
-  ],
+  imports: [FormsModule, Button, EditField, Panel, SelectField, StateMessage],
   templateUrl: './province-form.html',
   styleUrl: './province-form.scss',
 })
@@ -49,17 +39,15 @@ export class ProvinceForm {
       this.communityCode() !== this.initial().communityCode,
   );
 
-  protected readonly sortedCommunities = computed(() =>
-    [...this.communities()].sort((a, b) => a.name.localeCompare(b.name, 'es')),
+  protected readonly communityOptions = computed(() =>
+    [...this.communities()]
+      .sort((a, b) => a.name.localeCompare(b.name, 'es'))
+      .map(({ code, name }) => ({ value: code, label: name })),
   );
 
-  private readonly codeField = viewChild<EditField>('codeField');
+  private readonly codeField = viewChild.required<EditField>('codeField');
   private readonly nameField = viewChild.required<EditField>('nameField');
-  private readonly communityField = viewChild.required(MatSelect);
-
-  protected readonly communityErrorMatcher: ErrorStateMatcher = {
-    isErrorState: () => !!this.errors().communityCode,
-  };
+  private readonly communityField = viewChild.required<SelectField>('communityField');
 
   protected submit(): void {
     const province: Province = {
@@ -68,14 +56,14 @@ export class ProvinceForm {
       communityCode: this.communityCode(),
     };
     const errors = {
-      code: this.mode() === 'create' ? codeError(province.code) : '',
+      code: codeError(province.code),
       name: province.name ? '' : 'Escribe el nombre.',
       communityCode: province.communityCode ? '' : 'Elige una comunidad autónoma.',
     };
     this.errors.set(errors);
 
     if (errors.code) {
-      this.codeField()?.focus();
+      this.codeField().focus();
     } else if (errors.name) {
       this.nameField().focus();
     } else if (errors.communityCode) {

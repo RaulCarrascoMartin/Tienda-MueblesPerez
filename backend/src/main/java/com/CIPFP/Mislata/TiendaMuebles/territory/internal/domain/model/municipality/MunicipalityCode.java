@@ -20,4 +20,9 @@ public record MunicipalityCode(String value) {
 	public ProvinceCode provinceCode() {
 		return new ProvinceCode(value.substring(0, 2));
 	}
+
+	/** El mismo municipio renumerado en otra provincia: cambian las dos primeras cifras. */
+	public MunicipalityCode withProvinceCode(ProvinceCode provinceCode) {
+		return new MunicipalityCode(provinceCode.value() + value.substring(2));
+	}
 }

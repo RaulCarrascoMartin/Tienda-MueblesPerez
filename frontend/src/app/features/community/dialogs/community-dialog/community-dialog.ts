@@ -99,7 +99,7 @@ export class CommunityDialog {
   }
 
   private focusFirstField(): void {
-    (this.codeField() ?? this.nameField())?.focus();
+    this.codeField()?.focus();
   }
 
   protected save(): void {
@@ -108,7 +108,7 @@ export class CommunityDialog {
       name: this.name().trim(),
     };
     const errors = {
-      code: this.editing ? '' : codeError(community.code),
+      code: codeError(community.code),
       name: community.name ? '' : 'Escribe el nombre.',
     };
     this.errors.set(errors);
@@ -125,9 +125,7 @@ export class CommunityDialog {
     this.saving.set(true);
     this.saveErrors.set([]);
     const request = this.editing
-      ? this.communitiesApi.updateAutonomousCommunity(this.community.code, {
-          name: community.name,
-        })
+      ? this.communitiesApi.updateAutonomousCommunity(this.community.code, community)
       : this.communitiesApi.createAutonomousCommunity(community);
     request.subscribe({
       next: () => this.reference.close(this.editing ? 'updated' : 'created'),

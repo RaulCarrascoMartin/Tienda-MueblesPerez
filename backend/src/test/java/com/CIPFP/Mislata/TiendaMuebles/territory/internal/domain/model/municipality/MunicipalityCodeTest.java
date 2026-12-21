@@ -26,6 +26,13 @@ class MunicipalityCodeTest {
 		assertThat(new MunicipalityCode("03014").provinceCode()).isEqualTo(new ProvinceCode("03"));
 	}
 
+	@Test
+	@DisplayName("withProvinceCode cambia las dos primeras cifras y conserva las tres últimas")
+	void withProvinceCodeReplacesTheFirstTwoDigits() {
+		assertThat(new MunicipalityCode("46017").withProvinceCode(new ProvinceCode("03")))
+				.isEqualTo(new MunicipalityCode("03017"));
+	}
+
 	@ParameterizedTest
 	@NullSource
 	@ValueSource(strings = {"", " ", "1111", "111111", "1111a", "1111 ", "11111\n", "-1111"})

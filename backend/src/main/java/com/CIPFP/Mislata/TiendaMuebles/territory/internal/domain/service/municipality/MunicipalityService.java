@@ -13,7 +13,8 @@ public interface MunicipalityService {
 
 	Municipality createMunicipality(MunicipalityCode code, String name);
 
-	Municipality updateMunicipality(MunicipalityCode code, String name);
+	/** Si cambian las dos primeras cifras del código, el municipio pasa a esa provincia. */
+	Municipality updateMunicipality(MunicipalityCode currentCode, MunicipalityCode newCode, String name);
 
 	void deleteMunicipality(MunicipalityCode code);
 

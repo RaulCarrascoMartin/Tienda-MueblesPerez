@@ -16,4 +16,7 @@ public interface AutonomousCommunityRepository {
 	AutonomousCommunity updateAutonomousCommunity(AutonomousCommunity community);
 
 	void deleteAutonomousCommunity(AutonomousCommunityCode code);
+
+	/** Cambia la clave: las provincias de la comunidad le siguen. */
+	void changeAutonomousCommunityCode(AutonomousCommunityCode currentCode, AutonomousCommunityCode newCode);
 }

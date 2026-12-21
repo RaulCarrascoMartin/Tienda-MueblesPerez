@@ -3,6 +3,7 @@ package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.munici
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -22,6 +23,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -55,6 +57,15 @@ class MunicipalityServiceImplTest {
 		when(municipalityRepository.findMunicipalityByCode(new MunicipalityCode("00000"))).thenReturn(Optional.empty());
 
 		assertThatThrownBy(() -> service.getMunicipality(new MunicipalityCode("00000"))).isInstanceOf(MunicipalityNotFoundException.class);
+	}
+
+	@Test
+	@DisplayName("findMunicipalities devuelve los municipios de la provincia")
+	void findMunicipalitiesReturnsThoseOfTheProvince() {
+		List<Municipality> municipalities = List.of(new Municipality(new MunicipalityCode("46250"), "València", new ProvinceCode("46")));
+		when(municipalityRepository.findMunicipalitiesByProvinceCode(new ProvinceCode("46"))).thenReturn(municipalities);
+
+		assertThat(service.findMunicipalities(new ProvinceCode("46"))).isEqualTo(municipalities);
 	}
 
 	@Test
@@ -135,7 +146,7 @@ class MunicipalityServiceImplTest {
 				.thenReturn(Optional.of(new Municipality(new MunicipalityCode("46250"), "València", new ProvinceCode("46"))));
 		when(municipalityRepository.updateMunicipality(renamed)).thenReturn(renamed);
 
-		assertThat(service.updateMunicipality(new MunicipalityCode("46250"), "Valencia")).isEqualTo(renamed);
+		assertThat(service.updateMunicipality(new MunicipalityCode("46250"), new MunicipalityCode("46250"), "Valencia")).isEqualTo(renamed);
 	}
 
 	@Test
@@ -143,7 +154,55 @@ class MunicipalityServiceImplTest {
 	void updateMunicipalityThrowsWhenMissing() {
 		when(municipalityRepository.findMunicipalityByCode(new MunicipalityCode("00000"))).thenReturn(Optional.empty());
 
-		assertThatThrownBy(() -> service.updateMunicipality(new MunicipalityCode("00000"), "X"))
+		assertThatThrownBy(() -> service.updateMunicipality(new MunicipalityCode("00000"), new MunicipalityCode("00000"), "X"))
 				.isInstanceOf(MunicipalityNotFoundException.class);
+	}
+
+	@Test
+	@DisplayName("updateMunicipality con las dos primeras cifras de otra provincia lo pasa a ella")
+	void updateMunicipalityMovesToAnotherProvince() {
+		MunicipalityCode newCode = new MunicipalityCode("12999");
+		Municipality moved = new Municipality(newCode, "València", new ProvinceCode("12"));
+		when(municipalityRepository.findMunicipalityByCode(new MunicipalityCode("46250")))
+				.thenReturn(Optional.of(new Municipality(new MunicipalityCode("46250"), "València", new ProvinceCode("46"))));
+		when(municipalityRepository.findMunicipalityByCode(newCode)).thenReturn(Optional.empty());
+		when(provinceRepository.findProvinceByCode(new ProvinceCode("12")))
+				.thenReturn(Optional.of(new Province(new ProvinceCode("12"), "Castellón/Castelló", new AutonomousCommunityCode("10"))));
+		when(municipalityRepository.updateMunicipality(moved)).thenReturn(moved);
+
+		assertThat(service.updateMunicipality(new MunicipalityCode("46250"), newCode, "València")).isEqualTo(moved);
+		InOrder order = inOrder(municipalityRepository);
+		order.verify(municipalityRepository).changeMunicipalityCode(new MunicipalityCode("46250"), newCode);
+		order.verify(municipalityRepository).updateMunicipality(moved);
+	}
+
+	@Test
+	@DisplayName("updateMunicipality lanza TerritoryCodeAlreadyExistsException si el código nuevo está ocupado")
+	void updateMunicipalityRejectsDuplicatedCode() {
+		MunicipalityCode newCode = new MunicipalityCode("46001");
+		when(municipalityRepository.findMunicipalityByCode(new MunicipalityCode("46250")))
+				.thenReturn(Optional.of(new Municipality(new MunicipalityCode("46250"), "València", new ProvinceCode("46"))));
+		when(municipalityRepository.findMunicipalityByCode(newCode))
+				.thenReturn(Optional.of(new Municipality(newCode, "Ademuz", new ProvinceCode("46"))));
+
+		assertThatThrownBy(() -> service.updateMunicipality(new MunicipalityCode("46250"), newCode, "X"))
+				.isInstanceOf(TerritoryCodeAlreadyExistsException.class);
+		verify(municipalityRepository, never()).changeMunicipalityCode(any(), any());
+		verify(municipalityRepository, never()).updateMunicipality(any());
+	}
+
+	@Test
+	@DisplayName("updateMunicipality lanza InvalidTerritoryReferenceException si no existe la provincia del código nuevo")
+	void updateMunicipalityRejectsUnknownProvince() {
+		MunicipalityCode newCode = new MunicipalityCode("99001");
+		when(municipalityRepository.findMunicipalityByCode(new MunicipalityCode("46250")))
+				.thenReturn(Optional.of(new Municipality(new MunicipalityCode("46250"), "València", new ProvinceCode("46"))));
+		when(municipalityRepository.findMunicipalityByCode(newCode)).thenReturn(Optional.empty());
+		when(provinceRepository.findProvinceByCode(new ProvinceCode("99"))).thenReturn(Optional.empty());
+
+		assertThatThrownBy(() -> service.updateMunicipality(new MunicipalityCode("46250"), newCode, "X"))
+				.isInstanceOf(InvalidTerritoryReferenceException.class);
+		verify(municipalityRepository, never()).changeMunicipalityCode(any(), any());
+		verify(municipalityRepository, never()).updateMunicipality(any());
 	}
 }

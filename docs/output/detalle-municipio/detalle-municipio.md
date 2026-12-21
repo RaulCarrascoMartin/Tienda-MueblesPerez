@@ -8,7 +8,7 @@
 - **Antes de programar, lee:** `tema.md`, `diseno.md` y `styles.md`, en `agents_wiki/frontend/arquitectura/estructura/`.
 
 ## Funcionalidad
-- **Edición:** código y provincia (solo lectura) y nombre, con «Guardar» y «Borrar el municipio».
+- **Edición:** provincia (solo lectura), código y nombre, con «Guardar» y «Borrar el municipio».
 - **Creación:** provincia (solo lectura), código y nombre, con «Dar de alta el municipio» y «Cancelar».
 - **Borrado:** código, municipio y provincia, la nota «Solo se puede borrar si ninguna dirección lo usa.», «Borrar el municipio» y «Volver».
 - Código y nombre son obligatorios.

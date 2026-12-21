@@ -1,17 +1,5 @@
-<div
-  class="c-province-municipality-form"
-  [class.c-province-municipality-form--variant-create]="mode() === 'create'"
-  [class.c-province-municipality-form--variant-edit]="mode() === 'edit'"
->
+<div class="c-province-municipality-form">
   <dl class="c-province-municipality-form__data">
-    @if (mode() === 'edit') {
-      <div class="c-province-municipality-form__row">
-        <dt class="c-province-municipality-form__label">Código</dt>
-        <dd class="c-province-municipality-form__value" data-testid="municipality-code">
-          {{ code() }}
-        </dd>
-      </div>
-    }
     <div class="c-province-municipality-form__row">
       <dt class="c-province-municipality-form__label">Provincia</dt>
       <dd class="c-province-municipality-form__value" data-testid="municipality-province">
@@ -21,18 +9,16 @@
   </dl>
 
   <form class="c-province-municipality-form__fields" (ngSubmit)="submit()">
-    @if (mode() === 'create') {
-      <div class="c-province-municipality-form__code">
-        <mp-edit-field
-          #codeField
-          label="Código"
-          inputmode="numeric"
-          [maxlength]="5"
-          [error]="errors().code"
-          [(value)]="code"
-        />
-      </div>
-    }
+    <div class="c-province-municipality-form__code">
+      <mp-edit-field
+        #codeField
+        label="Código"
+        inputmode="numeric"
+        [maxlength]="5"
+        [error]="errors().code"
+        [(value)]="code"
+      />
+    </div>
     <div class="c-province-municipality-form__name">
       <mp-edit-field
         #nameField

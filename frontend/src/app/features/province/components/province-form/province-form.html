@@ -5,23 +5,16 @@
 >
   <mp-panel>
     <form class="c-province-form__fields" (ngSubmit)="submit()">
-      @if (mode() === 'create') {
-        <div class="c-province-form__code">
-          <mp-edit-field
-            #codeField
-            label="Código"
-            inputmode="numeric"
-            [maxlength]="2"
-            [error]="errors().code"
-            [(value)]="code"
-          />
-        </div>
-      } @else {
-        <dl class="c-province-form__code">
-          <dt class="c-province-form__code-label">Código</dt>
-          <dd class="c-province-form__code-value" data-testid="province-code">{{ code() }}</dd>
-        </dl>
-      }
+      <div class="c-province-form__code">
+        <mp-edit-field
+          #codeField
+          label="Código"
+          inputmode="numeric"
+          [maxlength]="2"
+          [error]="errors().code"
+          [(value)]="code"
+        />
+      </div>
       <div class="c-province-form__name">
         <mp-edit-field
           #nameField
@@ -31,21 +24,16 @@
           [(value)]="name"
         />
       </div>
-      <mat-form-field class="c-province-form__community" appearance="outline" floatLabel="always">
-        <mat-label>Comunidad autónoma</mat-label>
-        <mat-select
-          name="communityCode"
+      <div class="c-province-form__community">
+        <mp-select-field
+          #communityField
+          label="Comunidad autónoma"
           placeholder="Elige una"
-          [errorStateMatcher]="communityErrorMatcher"
-          [ngModel]="communityCode()"
-          (ngModelChange)="communityCode.set($event)"
-        >
-          @for (community of sortedCommunities(); track community.code) {
-            <mat-option [value]="community.code">{{ community.name }}</mat-option>
-          }
-        </mat-select>
-        <mat-error>{{ errors().communityCode }}</mat-error>
-      </mat-form-field>
+          [options]="communityOptions()"
+          [error]="errors().communityCode"
+          [(value)]="communityCode"
+        />
+      </div>
 
       <div class="c-province-form__actions">
         <button button type="submit" [disabled]="saving()" data-testid="save-button">

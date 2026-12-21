@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Muebles Pérez API
-  version: 2.0.0
+  version: 2.1.0
   description: Contrato de la API de Muebles Pérez.
 servers:
   - url: /api
@@ -101,7 +101,11 @@ paths:
       operationId: updateAutonomousCommunity
       tags:
         - AutonomousCommunities
-      summary: Cambia el nombre de una comunidad autónoma. Solo trabajadores.
+      summary: Cambia el nombre y el código de una comunidad autónoma. Solo trabajadores.
+      description: >-
+        El código de la ruta es el actual y el del cuerpo, el nuevo; si no se envía o es el mismo, no cambia.
+        Las provincias de la comunidad pasan a usar el código nuevo. El cambio se hace entero o no se hace.
+        409 si el código nuevo ya lo tiene otra comunidad.
       parameters:
         - $ref: "#/components/parameters/CommunityCodePath"
       requestBody:
@@ -125,6 +129,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
     delete:
       operationId: deleteAutonomousCommunity
       tags:
@@ -221,8 +227,12 @@ paths:
       operationId: updateProvince
       tags:
         - Provinces
-      summary: Cambia el nombre y la comunidad autónoma de una provincia. Solo trabajadores.
-      description: 422 si la comunidad no existe.
+      summary: Cambia el nombre, la comunidad autónoma y el código de una provincia. Solo trabajadores.
+      description: >-
+        El código de la ruta es el actual y el del cuerpo, el nuevo; si no se envía o es el mismo, no cambia.
+        Los municipios de la provincia se renumeran con el código nuevo como sus dos primeras cifras
+        (46250 pasa a 99250) y las direcciones que los usan los siguen. El cambio se hace entero o no se hace.
+        409 si el código nuevo ya lo tiene otra provincia. 422 si la comunidad no existe.
       parameters:
         - $ref: "#/components/parameters/ProvinceCodePath"
       requestBody:
@@ -246,6 +256,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/UnprocessableContent"
     delete:
@@ -344,7 +356,12 @@ paths:
       operationId: updateMunicipality
       tags:
         - Municipalities
-      summary: Cambia el nombre de un municipio. Solo trabajadores.
+      summary: Cambia el nombre y el código de un municipio. Solo trabajadores.
+      description: >-
+        El código de la ruta es el actual y el del cuerpo, el nuevo; si no se envía o es el mismo, no cambia.
+        Si cambian las dos primeras cifras, el municipio pasa a esa provincia. Las direcciones que lo usan
+        pasan a usar el código nuevo. El cambio se hace entero o no se hace.
+        409 si el código nuevo ya lo tiene otro municipio. 422 si no existe la provincia de sus dos primeras cifras.
       parameters:
         - $ref: "#/components/parameters/MunicipalityCodePath"
       requestBody:
@@ -368,6 +385,10 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableContent"
     delete:
       operationId: deleteMunicipality
       tags:
@@ -525,6 +546,10 @@ components:
       required:
         - name
       properties:
+        code:
+          type: string
+          pattern: ^\d{2}$
+          description: Código nuevo. Si no se envía, el código no cambia.
         name:
           type: string
           minLength: 1
@@ -536,6 +561,10 @@ components:
         - name
         - communityCode
       properties:
+        code:
+          type: string
+          pattern: ^\d{2}$
+          description: Código nuevo. Si no se envía, el código no cambia.
         name:
           type: string
           minLength: 1
@@ -549,6 +578,10 @@ components:
       required:
         - name
       properties:
+        code:
+          type: string
+          pattern: ^\d{5}$
+          description: Código nuevo. Si no se envía, el código no cambia.
         name:
           type: string
           minLength: 1

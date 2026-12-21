@@ -1,0 +1,14 @@
+<mat-form-field class="c-select-field" appearance="outline" floatLabel="always">
+  <mat-label>{{ label() }}</mat-label>
+  <mat-select
+    [placeholder]="placeholder()"
+    [errorStateMatcher]="errorStateMatcher"
+    [ngModel]="value()"
+    (ngModelChange)="value.set($event)"
+  >
+    @for (option of options(); track option.value) {
+      <mat-option [value]="option.value">{{ option.label }}</mat-option>
+    }
+  </mat-select>
+  <mat-error>{{ error() }}</mat-error>
+</mat-form-field>

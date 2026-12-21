@@ -23,6 +23,7 @@ shared/
 | `mp-table` | `mat-table` | Columnas con `<mp-column>`; lista normal (`data`) o filas agrupadas (`groups`); con `clickable`, filas pulsables con flecha que emiten `rowClick` |
 | `mp-card` | `mat-card` | Título con icono y plegable |
 | `mp-edit-field` | `mat-form-field` y `matInput` | Etiqueta, campo, error, ver contraseña y `focus()` |
+| `mp-select-field` | `mat-form-field` y `mat-select` | Etiqueta, desplegable de opciones, error y `focus()` |
 | `mp-page-header` | `h1` nativo | Título de pantalla y hueco para los botones de cada pantalla |
 | `mp-panel` | HTML propio | Panel de un listado: `<mp-panel-top>`, contenido y `<mp-panel-footer>` |
 | `mp-search-field` | `mat-form-field` y `matInput` | Buscador con icono, `ariaLabel` obligatorio y `focus()` |

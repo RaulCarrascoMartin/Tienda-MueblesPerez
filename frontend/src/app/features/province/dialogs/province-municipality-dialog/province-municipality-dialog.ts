@@ -51,9 +51,10 @@ export class ProvinceMunicipalityDialog {
       );
     } else {
       this.run(
-        this.municipalitiesApi.updateMunicipality(municipality.code, { name: municipality.name }),
+        this.municipalitiesApi.updateMunicipality(this.data.municipality!.code, municipality),
         'saved',
         'No se han podido guardar los cambios',
+        (status) => (status === 409 ? ['Ya existe un municipio con ese código.'] : undefined),
       );
     }
   }

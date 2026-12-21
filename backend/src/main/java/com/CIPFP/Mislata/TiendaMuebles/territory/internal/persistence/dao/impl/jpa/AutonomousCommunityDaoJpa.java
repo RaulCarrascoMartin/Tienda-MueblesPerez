@@ -40,4 +40,15 @@ public class AutonomousCommunityDaoJpa implements AutonomousCommunityDao {
 	public void flush() {
 		entityManager.flush();
 	}
+
+	@Override
+	public void updateCode(String currentCode, String newCode) {
+		entityManager.flush();
+		entityManager
+				.createQuery("update AutonomousCommunityEntity e set e.code = :newCode where e.code = :currentCode")
+				.setParameter("newCode", newCode)
+				.setParameter("currentCode", currentCode)
+				.executeUpdate();
+		entityManager.clear();
+	}
 }

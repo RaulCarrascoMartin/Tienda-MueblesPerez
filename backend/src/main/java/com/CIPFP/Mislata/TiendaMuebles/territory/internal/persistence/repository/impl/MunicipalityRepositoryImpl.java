@@ -63,6 +63,11 @@ public class MunicipalityRepositoryImpl implements MunicipalityRepository {
 		municipalityDao.flush();
 	}
 
+	@Override
+	public void changeMunicipalityCode(MunicipalityCode currentCode, MunicipalityCode newCode) {
+		municipalityDao.updateCode(currentCode.value(), newCode.value(), loadProvince(newCode.provinceCode()));
+	}
+
 	private ProvinceEntity loadProvince(ProvinceCode code) {
 		return provinceDao.findById(code.value()).orElseThrow(() -> new IllegalStateException("Provincia inexistente: " + code.value()));
 	}

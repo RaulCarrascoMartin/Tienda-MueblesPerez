@@ -132,11 +132,16 @@ export class ProvinceDetail implements CanLeave {
   protected save({ code, name, communityCode }: Province): void {
     this.saving.set(true);
     this.errors.set([]);
-    this.provincesApi.updateProvince(code, { name, communityCode }).subscribe({
+    const previousCode = this.code();
+    this.provincesApi.updateProvince(previousCode, { code, name, communityCode }).subscribe({
       next: (province) => {
         this.saving.set(false);
         this.current.set(province);
         this.snackBar.open('Cambios guardados', undefined, { duration: 4000 });
+        // Con código nuevo, la dirección antigua ya no existe: se sustituye en el historial.
+        if (province.code !== previousCode) {
+          this.router.navigate(['/provincias', province.code], { replaceUrl: true });
+        }
       },
       error: (error: unknown) => {
         this.saving.set(false);
