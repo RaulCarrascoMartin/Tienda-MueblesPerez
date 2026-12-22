@@ -123,7 +123,7 @@ En la web, `errorMessages()` (`frontend/src/app/api/api.ts`) saca el texto: prim
 | 6 | `GET /api/provinces` | Listar provincias | 200, 400 | `ProvinceList` (sin filtro) |
 | 7 | `GET /api/provinces/{code}` | Ver una provincia | 200, 400, 404 | `ProvinceDetail` |
 | 8 | `POST /api/provinces` | Crear provincia | 201, 400, 409, 422 | `ProvinceCreate`, «Dar de alta» |
-| 9 | `PUT /api/provinces/{code}` | Cambiar provincia (también el código) | 200, 400, 404, 409, 422 | `ProvinceDetail`, «Guardar» |
+| 9 | `PUT /api/provinces/{code}` | Cambiar provincia (también el código) | 200, 400, 404, 409, 422 | `ProvinceDetail`, «Aceptar» en la confirmación de «Guardar» |
 | 10 | `DELETE /api/provinces/{code}` | Borrar provincia | 204, 400, 404, 409 | `ProvinceDeleteDialog`, «Aceptar» |
 | 11 | `GET /api/municipalities?provinceCode=` | Listar municipios | 200, 400 | `ProvinceDetail` |
 | 12 | `GET /api/municipalities/{code}` | Ver un municipio | 200, 400, 404 | Nadie (no hay método en `MunicipalitiesApi`) |

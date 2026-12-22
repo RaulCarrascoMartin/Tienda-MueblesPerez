@@ -5,6 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { ERROR_MESSAGES } from '../../../../shared/ui/components/resource/error-messages';
+import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog-service';
 import { ProvinceDeleteDialogService } from '../../dialogs/province-delete-dialog/province-delete-dialog-service';
 import { ProvinceMunicipalityDialogService } from '../../dialogs/province-municipality-dialog/province-municipality-dialog-service';
 import { ProvinceDetail } from './province-detail';
@@ -131,16 +132,72 @@ describe('ProvinceDetail', () => {
     expect(find('municipality-count')?.textContent).toBe('2 municipios');
   });
 
-  it('saves the changes and stays on the screen', async () => {
-    await render();
+  function answerConfirmation(confirmed: boolean) {
+    return vi.spyOn(TestBed.inject(ConfirmDialogService), 'open').mockResolvedValue(confirmed);
+  }
 
-    fixture.componentInstance['save']({ code: '46', name: 'València', communityCode: '10' });
+  async function changeField(index: number, value: string): Promise<void> {
+    const field = host.querySelectorAll<HTMLInputElement>('mp-province-form input')[index];
+    field.value = value;
+    field.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+  }
+
+  it('asks to confirm the changes, saves them and stays on the screen', async () => {
+    await render();
+    const confirm = answerConfirmation(true);
+    await changeField(1, 'València');
+
+    find('save-button')!.click();
+    await fixture.whenStable();
+
+    expect(confirm).toHaveBeenCalledExactlyOnceWith({
+      title: '¿Guardar los cambios?',
+      message: 'Se actualizarán los datos de la provincia.',
+    });
     const request = httpTesting.expectOne({ method: 'PUT', url: '/api/provinces/46' });
     expect(request.request.body).toEqual({ code: '46', name: 'València', communityCode: '10' });
     request.flush({ code: '46', name: 'València', communityCode: '10' });
     await fixture.whenStable();
 
     expect(host.querySelector('h1')?.textContent).toBe('València');
+  });
+
+  it('does not save and keeps the changes if the confirmation is cancelled', async () => {
+    await render();
+    answerConfirmation(false);
+    await changeField(1, 'València');
+
+    find('save-button')!.click();
+    await fixture.whenStable();
+
+    httpTesting.expectNone({ method: 'PUT', url: '/api/provinces/46' });
+    expect(host.querySelectorAll<HTMLInputElement>('mp-province-form input')[1].value).toBe(
+      'València',
+    );
+  });
+
+  it('goes to the new address after changing the code, without asking about unsaved changes', async () => {
+    await render();
+    const confirm = answerConfirmation(true);
+    // Lo que respondería el guard en el momento de navegar.
+    let canLeave: boolean | Promise<boolean> | undefined;
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockImplementation(() => {
+      canLeave = fixture.componentInstance.canLeave();
+      return Promise.resolve(true);
+    });
+    await changeField(0, '47');
+
+    find('save-button')!.click();
+    await fixture.whenStable();
+    httpTesting
+      .expectOne({ method: 'PUT', url: '/api/provinces/46' })
+      .flush({ code: '47', name: 'Valencia', communityCode: '10' });
+    await fixture.whenStable();
+
+    expect(navigate).toHaveBeenCalledWith(['/provincias', '47'], { replaceUrl: true });
+    expect(canLeave).toBe(true);
+    expect(confirm).toHaveBeenCalledTimes(1);
   });
 
   function openDeleteDialog(deleted: boolean) {
@@ -151,17 +208,10 @@ describe('ProvinceDetail', () => {
     return { open, navigate };
   }
 
-  async function changeName(): Promise<void> {
-    const field = host.querySelectorAll<HTMLInputElement>('mp-province-form input')[1];
-    field.value = 'Otra';
-    field.dispatchEvent(new Event('input'));
-    await fixture.whenStable();
-  }
-
   it('asks in a dialog and keeps the unsaved changes on cancel', async () => {
     await render();
     const { open, navigate } = openDeleteDialog(false);
-    await changeName();
+    await changeField(1, 'Otra');
 
     find('delete-province-button')!.click();
     await fixture.whenStable();
@@ -178,7 +228,7 @@ describe('ProvinceDetail', () => {
     await render();
     const { navigate } = openDeleteDialog(true);
     const snackBar = vi.spyOn(TestBed.inject(MatSnackBar), 'open');
-    await changeName();
+    await changeField(1, 'Otra');
 
     find('delete-province-button')!.click();
     await fixture.whenStable();

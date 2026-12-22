@@ -251,7 +251,7 @@ flowchart LR
 
 | Diálogo | Servicio que lo abre | Quién llama al servicio | Qué devuelve | Llama a |
 |---|---|---|---|---|
-| `ConfirmDialog` (genérico, `shared/ui/dialogs/`) | `ConfirmDialogService.open({ title, message })` | `ProvinceCreate` y `ProvinceDetail` (al salir con cambios sin guardar) y `ProvinceMunicipalityDialog` (antes de borrar un municipio) | `Promise<boolean>`: `true` solo si se pulsa «Aceptar» | Nada: solo pregunta |
+| `ConfirmDialog` (genérico, `shared/ui/dialogs/`) | `ConfirmDialogService.open({ title, message })` | `ProvinceCreate` y `ProvinceDetail` (al salir con cambios sin guardar), `ProvinceDetail` (antes de guardar) y `ProvinceMunicipalityDialog` (antes de borrar un municipio) | `Promise<boolean>`: `true` solo si se pulsa «Aceptar» | Nada: solo pregunta |
 | `CommunityDialog` | `CommunityDialogService.open({ mode, community? })` | `CommunityList` (botón «Nueva comunidad» y clic en una fila) | `'created'` / `'updated'` / `'deleted'` / `undefined` | `AutonomousCommunitiesApi` |
 | `ProvinceMunicipalityDialog` | `ProvinceMunicipalityDialogService.open({ province, municipality? })` | `ProvinceDetail` (botón «Nuevo municipio» y clic en un municipio) | `'created'` / `'saved'` / `'deleted'` / `undefined` | `MunicipalitiesApi` y `ConfirmDialogService` |
 | `ProvinceDeleteDialog` | `ProvinceDeleteDialogService.open({ province, communityName })` | `ProvinceDetail` (botón «Borrar la provincia») | `Promise<boolean>`: `true` solo si la provincia se ha borrado | `ProvincesApi` |
@@ -354,7 +354,7 @@ flowchart TD
 |---|---|---|---|---|
 | `ProvinceList` | `ProvincesApi.getProvinces()`, `AutonomousCommunitiesApi.getAutonomousCommunities()` | `PageHeader`, `Panel`, `SearchField`, `Resource`, `Table` (con `groups`), `StateMessage` | — | — |
 | `ProvinceCreate` | `getAutonomousCommunities()` (para el desplegable) | `PageHeader`, `Resource`, `ProvinceForm` | `ProvincesApi.createProvince` | `ConfirmDialog` al salir con cambios |
-| `ProvinceDetail` | `getProvince(code)`, `getAutonomousCommunities()`, `MunicipalitiesApi.getMunicipalities(code)` | `PageHeader`, `Resource`, `ProvinceForm`, `Panel`, `SearchField`, `Table` | `updateProvince` | `ConfirmDialog` al salir con cambios; `ProvinceMunicipalityDialog`; `ProvinceDeleteDialog` (llama a `deleteProvince`) |
+| `ProvinceDetail` | `getProvince(code)`, `getAutonomousCommunities()`, `MunicipalitiesApi.getMunicipalities(code)` | `PageHeader`, `Resource`, `ProvinceForm`, `Panel`, `SearchField`, `Table` | `updateProvince` | `ConfirmDialog` al guardar y al salir con cambios; `ProvinceMunicipalityDialog`; `ProvinceDeleteDialog` (llama a `deleteProvince`) |
 
 **Cómo agrupa `ProvinceList`.** Con dos `computed`: `communityGroups` junta cada comunidad con sus provincias (ordenadas) y `groups` aplica el texto del buscador. La tabla recibe `[groups]` y pinta una fila de cabecera por comunidad.
 
@@ -368,7 +368,9 @@ flowchart TD
 
 `ProvinceForm` expone `dirty()` (¿ha cambiado algo respecto a `initial`?). Las páginas lo leen con `viewChild(ProvinceForm)` para saber si hay cambios sin guardar.
 
-**Cambiar el código de una provincia.** Si al guardar el código cambia, `ProvinceDetail` navega a la URL nueva con `replaceUrl: true`, para que «Atrás» no lleve a una provincia que ya no existe.
+**Guardar una provincia.** «Guardar» abre la confirmación «¿Guardar los cambios?»; solo «Aceptar» llama a `updateProvince`. Con «Cancelar», ✕ o Escape se sigue editando, sin perder los cambios.
+
+**Cambiar el código de una provincia.** Si al guardar el código cambia, `ProvinceDetail` navega a la URL nueva con `replaceUrl: true`, para que «Atrás» no lleve a una provincia que ya no existe. Navega con `afterNextRender`, cuando el formulario ya ha recibido lo guardado: si no, `dirty()` seguiría a `true` y saltaría «¿Salir sin guardar?».
 
 **404 y 400.** Si `getProvince` falla con 404 o 400, `notFound()` es `true` y se ve «No existe esa provincia» con un botón para volver.
 

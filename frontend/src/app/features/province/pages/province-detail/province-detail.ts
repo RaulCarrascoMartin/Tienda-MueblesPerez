@@ -1,5 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, linkedSignal, signal, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  inject,
+  Injector,
+  linkedSignal,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -54,6 +63,7 @@ const MUNICIPALITY_MESSAGES: Record<ProvinceMunicipalityDialogResult, string> = 
 export class ProvinceDetail implements CanLeave {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
   private readonly snackBar = inject(MatSnackBar);
   private readonly confirmDialog = inject(ConfirmDialogService);
   private readonly provincesApi = inject(ProvincesApi);
@@ -133,7 +143,14 @@ export class ProvinceDetail implements CanLeave {
     }
   }
 
-  protected save({ code, name, communityCode }: Province): void {
+  protected async save({ code, name, communityCode }: Province): Promise<void> {
+    const confirmed = await this.confirmDialog.open({
+      title: '¿Guardar los cambios?',
+      message: 'Se actualizarán los datos de la provincia.',
+    });
+    if (!confirmed) {
+      return;
+    }
     this.saving.set(true);
     this.errors.set([]);
     const previousCode = this.code();
@@ -143,8 +160,13 @@ export class ProvinceDetail implements CanLeave {
         this.current.set(province);
         this.snackBar.open('Cambios guardados', undefined, { duration: 4000 });
         // Con código nuevo, la dirección antigua ya no existe: se sustituye en el historial.
+        // Se espera a que el formulario reciba lo guardado: si no, aún tendría cambios y
+        // el guard preguntaría «¿Salir sin guardar?».
         if (province.code !== previousCode) {
-          this.router.navigate(['/provincias', province.code], { replaceUrl: true });
+          afterNextRender(
+            () => this.router.navigate(['/provincias', province.code], { replaceUrl: true }),
+            { injector: this.injector },
+          );
         }
       },
       error: (error: unknown) => {

@@ -1,5 +1,7 @@
 # Pantalla: Detalle de provincia
 
+> **Cambio (2026-12-22, #43):** «Guardar» pide confirmación en un diálogo antes de guardar los cambios de una provincia.
+>
 > **Cambio (2026-12-21, #42):** el borrado se confirma en un diálogo sobre el detalle, sin ruta propia. Este documento ya lo recoge; el HTML y las fotos enseñan la versión anterior.
 >
 > **Cambio (2026-12-18, #31):** el alta de provincia es una pantalla con ruta propia, como la edición. Los municipios se crean y editan en diálogos: para eso manda [dialogos-ine.md](../dialogos-ine/dialogos-ine.md).
@@ -48,7 +50,7 @@
 - **Cargando, sin municipios y búsqueda sin resultados:** como en el listado de provincias, con `mp-resource` y `mp-state-message` (no dibujados).
 
 ## Comportamiento
-- «Guardar» valida y lleva el foco al primer campo que falla.
+- «Guardar» valida y lleva el foco al primer campo que falla. Si todo es válido, abre la confirmación genérica «¿Guardar los cambios?»: «Aceptar» guarda y se queda en la pantalla; «Cancelar», ✕ y Escape vuelven a la edición sin perder los cambios.
 - Pulsar un municipio abre su detalle; «Nuevo municipio», su alta. Si esas pantallas no existen todavía, van deshabilitados con `title`.
 - Tras dar de alta o borrar, vuelve al listado de provincias con un mensaje. «Cancelar» vuelve sin guardar; En el borrado, el foco va a «Cancelar»; «Cancelar», ✕ y Escape vuelven a la edición sin perder los cambios sin guardar, y no funcionan mientras se está borrando.
 - El selector «Vista previa (solo maqueta)» no se programa.
