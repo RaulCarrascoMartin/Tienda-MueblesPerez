@@ -70,7 +70,7 @@ public class ProvinceServiceImpl implements ProvinceService {
 		provinceRepository.deleteProvince(code);
 	}
 
-	/** Las dos primeras cifras de un municipio son su provincia, así que sus códigos cambian con ella. */
+	
 	private void changeCode(ProvinceCode currentCode, ProvinceCode newCode) {
 		List<Municipality> municipalities = municipalityRepository.findMunicipalitiesByProvinceCode(currentCode);
 		provinceRepository.changeProvinceCode(currentCode, newCode);

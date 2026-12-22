@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 
-/** Errores de formato de todas las operaciones: 400 con el esquema Problem y una lista errors. */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

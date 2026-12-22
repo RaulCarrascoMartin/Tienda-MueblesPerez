@@ -4,7 +4,6 @@ import { Button } from '../button/button';
 import { StateMessage } from '../state-message/state-message';
 import { ERROR_MESSAGES } from './error-messages';
 
-// Lo que mp-resource necesita de un recurso; un httpResource ya lo cumple.
 export interface LoadableResource {
   isLoading(): boolean;
   error(): unknown;
@@ -12,8 +11,6 @@ export interface LoadableResource {
   reload(): boolean;
 }
 
-// Enseña cargando, error o el contenido de uno o varios recursos. El contenido va en un
-// <ng-template>: no se crea hasta que todos tienen valor, y nadie lee uno con error.
 @Component({
   selector: 'mp-resource',
   imports: [NgTemplateOutlet, Button, StateMessage],

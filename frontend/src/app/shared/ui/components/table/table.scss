@@ -1,5 +1,4 @@
 .c-table {
-  // Tokens de diseño
   --table-header-background-color: var(--mp-sys-color-alternative-9);
   --table-row-border-color: var(--mp-sys-color-gray-8);
   --table-section-border-color: var(--mp-sys-color-gray-7);
@@ -35,7 +34,6 @@
     background-color: var(--table-header-background-color);
   }
 
-  // Oculto a la vista, pero lo leen los lectores de pantalla.
   &__caption,
   &__hidden {
     position: absolute;
@@ -57,7 +55,6 @@
 
     cursor: var(--table-row-privateState-cursor, auto);
 
-    // La última fila de un grupo, justo antes del siguiente.
     &:has(+ .c-table__group) {
       --table-row-privateState-border-color: var(--table-section-border-color);
     }
@@ -88,7 +85,6 @@
     font-weight: var(--table-cell-privateState-font-weight);
     color: var(--table-cell-privateState-color);
 
-    // El ancho mínimo posible: la columna se queda en lo que ocupa su cabecera.
     &--variant-code {
       --table-cell-privateState-color: var(--table-cell-color-code);
       --table-cell-privateState-width: var(--table-cell-width-code);

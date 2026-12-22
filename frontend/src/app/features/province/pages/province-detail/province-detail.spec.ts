@@ -61,7 +61,6 @@ describe('ProvinceDetail', () => {
     expect(host.querySelector('h1')?.textContent).toBe('Valencia');
     expect(find('municipality-count')?.textContent).toBe('2 municipios');
     expect(find<HTMLButtonElement>('new-municipality-button')!.disabled).toBe(false);
-    // El gatillo del borrado va en secundaria/peligrosa (botones-todos.html).
     expect(find('delete-province-button')?.classList).toContain('c-button--importance-secondary');
     expect(find('delete-province-button')?.classList).toContain('c-button--variant-danger');
   });
@@ -120,7 +119,6 @@ describe('ProvinceDetail', () => {
     await fixture.whenStable();
 
     expect(find('state-no-results')?.textContent).toContain('xyz');
-    // Igual que el «Borrar búsqueda» del listado: primaria/alternativa.
     expect(find('clear-search-button')?.classList).toContain('c-button--importance-primary');
     expect(find('clear-search-button')?.classList).toContain('c-button--variant-alternative');
 
@@ -180,7 +178,6 @@ describe('ProvinceDetail', () => {
   it('goes to the new address after changing the code, without asking about unsaved changes', async () => {
     await render();
     const confirm = answerConfirmation(true);
-    // Lo que respondería el guard en el momento de navegar.
     let canLeave: boolean | Promise<boolean> | undefined;
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockImplementation(() => {
       canLeave = fixture.componentInstance.canLeave();

@@ -5,17 +5,12 @@ import { Column } from './column';
 
 export interface TableGroup<T> {
   name: string;
-  // Texto ya montado, con su singular o plural: «8 provincias».
   count: string;
   rows: T[];
 }
 
-// mat-table pinta una sola lista: la fila de cada grupo va delante de las suyas.
 type TableEntry<T> = { group: TableGroup<T> } | { row: T };
 
-// mp-table: mat-table con las columnas declaradas como <mp-column>
-// en el contenido proyectado en vez de escribirlas en cada página.
-// Recibe `data` (lista normal) o `groups` (filas agrupadas), uno de los dos.
 @Component({
   selector: 'mp-table',
   imports: [MatTableModule, MatIconModule],
@@ -25,10 +20,8 @@ type TableEntry<T> = { group: TableGroup<T> } | { row: T };
 export class Table<T> {
   readonly data = input<T[]>([]);
   readonly groups = input<TableGroup<T>[]>();
-  // Título de la tabla para lectores de pantalla.
   readonly caption = input<string>();
 
-  // Con filas pulsables salen la flecha y el hover, y cada fila emite `rowClick`.
   readonly clickable = input(false);
   readonly rowClick = output<T>();
 

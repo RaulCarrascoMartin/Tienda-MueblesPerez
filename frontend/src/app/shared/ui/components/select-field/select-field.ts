@@ -20,7 +20,6 @@ export class SelectField {
   readonly options = input.required<SelectFieldOption[]>();
   readonly value = model('');
   readonly placeholder = input('');
-  // Mensaje de error del campo; vacío, el campo es válido. Lo decide quien usa el campo.
   readonly error = input('');
 
   private readonly select = viewChild.required(MatSelect);

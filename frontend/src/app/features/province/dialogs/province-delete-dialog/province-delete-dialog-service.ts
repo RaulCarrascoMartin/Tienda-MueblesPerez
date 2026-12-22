@@ -16,7 +16,6 @@ export interface ProvinceDeleteDialogOptions extends ProvinceDeleteDialogData {
 export class ProvinceDeleteDialogService {
   private readonly dialog = inject(MatDialog);
 
-  // `true` solo si la provincia se ha borrado; cerrar de cualquier otra forma es «no».
   async open(options: ProvinceDeleteDialogOptions): Promise<boolean> {
     const { width, maxWidth, ...data } = options;
     const reference = this.dialog.open<ProvinceDeleteDialog, ProvinceDeleteDialogData, boolean>(

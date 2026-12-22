@@ -129,8 +129,6 @@ describe('CommunityList', () => {
     expect(document.querySelector('simple-snack-bar')?.textContent).toContain('Comunidad borrada');
   });
 
-  // La recarga sale cuando el diálogo cierra, unos ciclos después del clic.
-  // `match` consume la petición: se usa la que devuelve, no otra.
   async function reloadRequest(): Promise<TestRequest> {
     for (let attempt = 0; attempt < 20; attempt++) {
       await new Promise((resolve) => setTimeout(resolve, 10));

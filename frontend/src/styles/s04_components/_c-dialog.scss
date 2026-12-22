@@ -1,10 +1,3 @@
-// Panel de un diálogo con una confirmación encima: no se ve (botones-todos.html).
-// Es un bloque propio, como `c-menu`: se cuelga con `addPanelClass` en el
-// `MatDialogRef` del diálogo de abajo y lo quita `ConfirmDialogService` al cerrar
-// la confirmación. El panel está fuera del componente `mp-dialog`, por eso no va
-// en su SASS. Se compone con la clase del panel de CDK porque esta fija
-// `display: flex` en `.cdk-overlay-pane` y sus estilos entran después: sin ella,
-// el empate de cascada se lo lleva CDK y el diálogo de abajo seguiría viéndose.
 
 .cdk-overlay-pane.c-dialog-under-confirmation {
   display: none;

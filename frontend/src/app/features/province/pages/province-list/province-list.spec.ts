@@ -62,7 +62,6 @@ describe('ProvinceList', () => {
     await fixture.whenStable();
   }
 
-  // Cada fila, con el texto de sus celdas: [comunidad, recuento] o [código, provincia].
   function rows(): string[][] {
     return [...host.querySelectorAll('tbody tr')].map((row) =>
       [...row.querySelectorAll('span, td:not(.c-table__cell--variant-chevron)')].map((cell) =>

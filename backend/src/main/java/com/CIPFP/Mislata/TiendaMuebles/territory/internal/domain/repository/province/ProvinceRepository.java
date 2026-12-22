@@ -22,6 +22,6 @@ public interface ProvinceRepository {
 
 	void deleteProvince(ProvinceCode code);
 
-	/** Cambia la clave: los municipios de la provincia siguen en ella (su código no cambia aquí). */
+	
 	void changeProvinceCode(ProvinceCode currentCode, ProvinceCode newCode);
 }

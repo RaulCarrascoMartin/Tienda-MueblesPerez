@@ -12,7 +12,6 @@ import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.provinc
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** El dominio no usa Spring, así que sus servicios se declaran como beans aquí. */
 @Configuration
 class TerritoryConfig {
 

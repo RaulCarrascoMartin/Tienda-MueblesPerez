@@ -1,5 +1,4 @@
 .c-state-message {
-  // Tokens de diseño
   --state-message-icon-color: var(--mp-sys-color-gray-6);
   --state-message-icon-color-error: var(--mp-sys-color-danger-4);
   --state-message-icon-size: var(--mp-sys-width-11);
@@ -11,7 +10,6 @@
   --state-message-message-font-size-error: var(--mp-sys-font-size-2);
   --state-message-border-color-error: var(--mp-sys-color-gray-8);
 
-  // Estado privado
   --state-message-privateState-icon-color: var(--state-message-icon-color);
   --state-message-privateState-heading-color: var(--state-message-heading-color);
   --state-message-privateState-message-font-size: var(--state-message-message-font-size);
@@ -40,8 +38,6 @@
     color: var(--state-message-privateState-icon-color);
   }
 
-  // Con !important porque Material escribe el tamaño en el propio elemento y solo admite
-  // números sueltos (diameter). El trazo es el 10 % del tamaño y se ajusta solo.
   &__spinner {
     width: var(--state-message-spinner-size) !important;
     height: var(--state-message-spinner-size) !important;
@@ -59,7 +55,6 @@
     font-size: var(--state-message-privateState-message-font-size);
     color: var(--state-message-message-color);
 
-    // El hueco del mensaje con formato, cuando no se usa.
     &:empty {
       display: none;
     }

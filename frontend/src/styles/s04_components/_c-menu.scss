@@ -1,8 +1,5 @@
-// Borde del menú desplegable (mat-menu): mat.menu-overrides no tiene token de
-// borde. Se pone con panelClass="c-menu" en el mat-menu (ver tema.md).
 
 .c-menu {
-  // Tokens de diseño
   --menu-border-color: var(--mp-sys-color-gray-7);
 
   border: var(--mp-sys-border-width-1) solid var(--menu-border-color);

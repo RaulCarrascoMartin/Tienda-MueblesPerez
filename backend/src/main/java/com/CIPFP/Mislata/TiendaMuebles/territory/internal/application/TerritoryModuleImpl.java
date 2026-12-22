@@ -15,7 +15,7 @@ class TerritoryModuleImpl implements TerritoryModule {
 		this.service = service;
 	}
 
-	/** Un código con formato inválido no es de ningún municipio: la excepción de dominio no sale del módulo. */
+	
 	@Override
 	public boolean municipalityExists(String municipalityCode) {
 		try {

@@ -2,9 +2,6 @@ import { Component, computed, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-// Estado de una pantalla o de un listado: cargando, error o vacío.
-// El mensaje va en `messages` (uno debajo de otro) o, si lleva formato, como contenido;
-// un <button> en el contenido se coloca debajo.
 @Component({
   selector: 'mp-state-message',
   imports: [MatIconModule, MatProgressSpinnerModule],

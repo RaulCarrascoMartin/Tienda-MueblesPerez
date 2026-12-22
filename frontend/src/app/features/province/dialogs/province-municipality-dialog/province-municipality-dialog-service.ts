@@ -17,7 +17,6 @@ export interface ProvinceMunicipalityDialogOptions extends ProvinceMunicipalityD
 export class ProvinceMunicipalityDialogService {
   private readonly dialog = inject(MatDialog);
 
-  // Lo que se hizo, o `undefined` si se cerró sin guardar.
   async open(
     options: ProvinceMunicipalityDialogOptions,
   ): Promise<ProvinceMunicipalityDialogResult | undefined> {
@@ -31,7 +30,6 @@ export class ProvinceMunicipalityDialogService {
       width: width ?? 'var(--mp-sys-layout-width-5)',
       maxWidth: maxWidth ?? '92vw',
       ariaLabel: municipalityDialogHeading(data),
-      // Al abrir, el foco va al primer campo, no al botón ×.
       autoFocus: 'input',
     });
     return firstValueFrom(reference.afterClosed());

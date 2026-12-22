@@ -13,7 +13,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-/** Traduce las excepciones del dominio de territorio al estado que declara el contrato (400, 404, 409 y 422). */
 @RestControllerAdvice(basePackageClasses = TerritoryExceptionHandler.class)
 public class TerritoryExceptionHandler {
 

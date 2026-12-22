@@ -11,7 +11,6 @@ import { ProvinceMunicipalityForm } from '../../components/province-municipality
 
 export interface ProvinceMunicipalityDialogData {
   province: Province;
-  // Sin municipio, el diálogo da de alta uno nuevo.
   municipality?: Municipality;
 }
 
@@ -59,8 +58,6 @@ export class ProvinceMunicipalityDialog {
     }
   }
 
-  // La confirmación es el diálogo genérico (`Promise<boolean>`): solo «Borrar» borra.
-  // Si el borrado falla, el error sale aquí, en el diálogo del municipio.
   protected async remove(): Promise<void> {
     const municipality = this.data.municipality!;
     const { code, name } = this.data.province;

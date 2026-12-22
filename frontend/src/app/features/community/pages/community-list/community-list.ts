@@ -38,8 +38,6 @@ export class CommunityList {
 
   protected readonly communities = this.communitiesApi.getAutonomousCommunities();
 
-  // El contrato las da por código; se ordena aquí para no depender del orden remoto.
-  // Con el recurso en error, `value()` lanza: solo se lee cuando hay valor.
   protected readonly sorted = computed<AutonomousCommunity[]>(() =>
     this.communities.hasValue()
       ? [...this.communities.value()].sort((a, b) => a.code.localeCompare(b.code, 'es'))
@@ -59,7 +57,6 @@ export class CommunityList {
     await this.openDialog({ mode: 'edit', community });
   }
 
-  // Al guardar o borrar, el diálogo se cierra, la lista se actualiza y sale un mensaje.
   private async openDialog(options: CommunityDialogOptions): Promise<void> {
     const result = await this.communityDialogs.open(options);
     if (result) {

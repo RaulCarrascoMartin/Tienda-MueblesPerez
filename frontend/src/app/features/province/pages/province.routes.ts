@@ -12,7 +12,6 @@ export const PROVINCE_ROUTES: Routes = [
     loadComponent: () =>
       import('./province-list/province-list').then((module) => module.ProvinceList),
   },
-  // Antes de ':code', que si no se quedaría con «nueva».
   {
     path: 'nueva',
     loadComponent: () =>

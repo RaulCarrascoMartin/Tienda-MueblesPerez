@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 
-// Metadato de columna para mp-table; no pinta nada por sí mismo.
 @Component({
   selector: 'mp-column',
   template: '',

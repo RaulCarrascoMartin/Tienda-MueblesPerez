@@ -79,14 +79,12 @@ export class ProvinceDetail implements CanLeave {
   protected readonly communities = inject(AutonomousCommunitiesApi).getAutonomousCommunities();
   protected readonly municipalities = inject(MunicipalitiesApi).getMunicipalities(this.code);
 
-  // Lo último guardado: el formulario parte de aquí y compara con esto.
   protected readonly current = linkedSignal<Province | undefined>(() =>
     this.province.hasValue() ? this.province.value() : undefined,
   );
 
   protected readonly notFound = computed(() => {
     const error = this.province.error();
-    // Un código que no son 2 cifras da 400: para quien mira, tampoco existe.
     return error instanceof HttpErrorResponse && (error.status === 404 || error.status === 400);
   });
 
@@ -119,7 +117,6 @@ export class ProvinceDetail implements CanLeave {
     return count === 1 ? '1 municipio' : `${count} municipios`;
   });
 
-  // Ya borrada, no hay cambios que guardar: se sale sin preguntar.
   private readonly deleted = signal(false);
 
   private readonly form = viewChild(ProvinceForm);
@@ -159,9 +156,6 @@ export class ProvinceDetail implements CanLeave {
         this.saving.set(false);
         this.current.set(province);
         this.snackBar.open('Cambios guardados', undefined, { duration: 4000 });
-        // Con código nuevo, la dirección antigua ya no existe: se sustituye en el historial.
-        // Se espera a que el formulario reciba lo guardado: si no, aún tendría cambios y
-        // el guard preguntaría «¿Salir sin guardar?».
         if (province.code !== previousCode) {
           afterNextRender(
             () => this.router.navigate(['/provincias', province.code], { replaceUrl: true }),

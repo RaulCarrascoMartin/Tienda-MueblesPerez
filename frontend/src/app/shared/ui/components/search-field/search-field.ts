@@ -10,7 +10,6 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './search-field.scss',
 })
 export class SearchField {
-  // Obligatorio: el campo no tiene etiqueta visible.
   readonly ariaLabel = input.required<string>();
   readonly placeholder = input('');
   readonly value = model('');

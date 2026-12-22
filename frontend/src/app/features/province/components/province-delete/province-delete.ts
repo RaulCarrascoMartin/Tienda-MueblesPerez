@@ -3,7 +3,6 @@ import { Province } from '../../../../api/generated/model/models';
 import { Button } from '../../../../shared/ui/components/button/button';
 import { StateMessage } from '../../../../shared/ui/components/state-message/state-message';
 
-// Datos de la provincia, aviso y botones para confirmar su borrado, dentro del diálogo.
 @Component({
   selector: 'mp-province-delete',
   imports: [Button, StateMessage],
@@ -23,7 +22,6 @@ export class ProvinceDelete {
     read: ElementRef<HTMLButtonElement>,
   });
 
-  // El foco va a «Cancelar», la opción que no borra nada.
   focus(): void {
     this.cancelButton().nativeElement.focus();
   }

@@ -16,9 +16,6 @@ export function provinceDeleteDialogHeading({ province }: ProvinceDeleteDialogDa
   return `¿Borrar ${province.name}?`;
 }
 
-// Confirma y borra. No usa el diálogo genérico porque, si el borrado falla, el
-// motivo tiene que verse aquí, sin cerrar. Mientras borra no se puede cerrar: la página
-// no se enteraría de que la provincia ya no existe.
 @Component({
   imports: [Dialog, ProvinceDelete],
   templateUrl: './province-delete-dialog.html',

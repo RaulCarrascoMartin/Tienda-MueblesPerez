@@ -8,7 +8,6 @@ import { StateMessage } from '../../../../shared/ui/components/state-message/sta
 
 const NO_ERRORS = { code: '', name: '' };
 
-// Formulario de un municipio de una provincia: alta (`create`) o edición (`edit`).
 @Component({
   selector: 'mp-province-municipality-form',
   imports: [FormsModule, MatIconModule, Button, EditField, StateMessage],
@@ -18,7 +17,6 @@ const NO_ERRORS = { code: '', name: '' };
 export class ProvinceMunicipalityForm {
   readonly mode = input.required<'create' | 'edit'>();
   readonly province = input.required<Province>();
-  // Solo en la edición: el municipio tal como está guardado.
   readonly municipality = input<Municipality>();
   readonly saving = input(false);
   readonly errorHeading = input('');
@@ -45,7 +43,6 @@ export class ProvinceMunicipalityForm {
       name: this.name().trim(),
     };
     const errors = {
-      // En la edición, otras dos primeras cifras mueven el municipio a esa provincia.
       code: codeError(municipality.code, this.mode() === 'create' ? this.province().code : ''),
       name: municipality.name ? '' : 'Escribe el nombre.',
     };
@@ -61,8 +58,6 @@ export class ProvinceMunicipalityForm {
   }
 }
 
-// El código del INE son 5 cifras y las 2 primeras son las de su provincia. Con
-// `provinceCode` vacío vale cualquier provincia.
 function codeError(code: string, provinceCode: string): string {
   if (!code) {
     return 'Escribe el código.';

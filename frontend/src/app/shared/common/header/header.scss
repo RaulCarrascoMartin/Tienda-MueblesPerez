@@ -2,7 +2,6 @@
 @use "../../../../styles/s01_utilities" as utilities;
 
 .c-header {
-  // Tokens de diseño
   --header-padding-inline: var(--mp-sys-padding-7);
   --header-border-color: var(--mp-sys-color-gray-7);
   --header-shadow: var(--mp-sys-shadow-2);
@@ -24,9 +23,6 @@
   --header-avatar-color: var(--mp-sys-color-gray-2);
   --header-username-font-size: var(--mp-sys-font-size-2);
 
-  // Fija, por encima del contenido que se desplaza por debajo (diseno.md);
-  // el fondo translúcido al 80% (ver vendor/material/_toolbar.scss) necesita
-  // el desenfoque para distinguirse de lo que queda detrás (tema.md).
   position: sticky;
   top: var(--mp-sys-width-0);
   z-index: 1;
@@ -48,7 +44,6 @@
     letter-spacing: var(--header-logo-letter-spacing);
     text-transform: uppercase;
 
-    // En móvil el logo usa la posición 1; a partir de tablet, la 2 (tema.md).
     @media (min-width: map.get(utilities.$breakpoints, "tablet")) {
       --header-logo-letter-spacing: var(--mp-sys-letter-spacing-2);
     }

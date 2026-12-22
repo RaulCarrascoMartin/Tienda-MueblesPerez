@@ -1,4 +1,3 @@
-// mat-table: usado por el componente mp-table.
 
 @use "@angular/material" as mat;
 
@@ -13,8 +12,6 @@
   )
 );
 
-// Solo el componente mp-table (c-table). Sin altura fija: la da el relleno de
-// las celdas, con los tokens de diseño de table.scss.
 .c-table {
   @include mat.table-overrides(
     (

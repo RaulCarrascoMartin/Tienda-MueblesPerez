@@ -6,7 +6,6 @@ import { Button } from '../../ui/components/button/button';
 import { Card } from '../../ui/components/card/card';
 import { EditField } from '../../ui/components/edit-field/edit-field';
 
-// Login simulado (ver AGENTS.md del issue): cualquier dato entra, sin llamadas HTTP ni guards.
 @Component({
   selector: 'mp-login',
   imports: [Button, Card, EditField, FormsModule],

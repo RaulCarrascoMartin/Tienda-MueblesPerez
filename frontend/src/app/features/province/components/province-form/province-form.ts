@@ -9,7 +9,6 @@ import { StateMessage } from '../../../../shared/ui/components/state-message/sta
 
 const NO_ERRORS = { code: '', name: '', communityCode: '' };
 
-// Formulario de una provincia: alta (`create`) o edición (`edit`).
 @Component({
   selector: 'mp-province-form',
   imports: [FormsModule, Button, EditField, Panel, SelectField, StateMessage],

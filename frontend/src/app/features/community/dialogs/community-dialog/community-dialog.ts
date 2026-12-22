@@ -25,16 +25,10 @@ export interface CommunityDialogData {
   community?: AutonomousCommunity;
 }
 
-// Qué ha pasado dentro del diálogo: solo se cierra con resultado cuando se ha
-// guardado o borrado; ✕, «Cancelar» y Escape cierran sin resultado.
 export type CommunityDialogResult = 'created' | 'updated' | 'deleted';
 
 const NO_ERRORS = { code: '', name: '' };
 
-// Alta, edición y borrado de una comunidad sobre su listado. El borrado no abre
-// otro diálogo: sustituye el contenido de este (dialogos-ine.md), porque el error
-// se enseña dentro y «Cancelar» vuelve a la edición. La confirmación vive en el
-// propio diálogo y devuelve Promise<boolean>, como pide diseno.md.
 @Component({
   imports: [FormsModule, MatIconModule, Button, Dialog, EditField, StateMessage],
   templateUrl: './community-dialog.html',
@@ -69,17 +63,11 @@ export class CommunityDialog {
   private readonly nameField = viewChild<EditField>('nameField');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  // Resolución de la confirmación de borrado: «Aceptar» da true; «Cancelar», ✕,
-  // Escape o cerrar el diálogo dan false.
   private confirmResolve: ((value: boolean) => void) | undefined;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.confirmResolve?.(false));
 
-    // El foco va al primer campo al abrir; en el borrado, a «Cancelar» (dialogos-ine.md).
-    // El botón de «Cancelar» se busca en el DOM: su rama se crea al cambiar de estado y
-    // el viewChild se queda con un ElementRef sin nodo. Tras abrir, el autoFocus «dialog»
-    // del servicio deja el foco en el marco: se vuelve a poner en el primer campo.
     afterRenderEffect({
       write: () => {
         if (this.confirming()) {
@@ -142,9 +130,6 @@ export class CommunityDialog {
     }
   }
 
-  // La confirmación vive en este mismo diálogo (dialogos-ine.md: el borrado
-  // sustituye el contenido y «Cancelar» vuelve a la edición) y devuelve
-  // Promise<boolean>, como pide diseno.md: solo «Aceptar» borra.
   private confirmDelete(): Promise<boolean> {
     this.confirming.set(true);
     return new Promise<boolean>((resolve) => {
@@ -162,7 +147,6 @@ export class CommunityDialog {
     this.confirmResolve?.(true);
   }
 
-  // «Cancelar» del alta: cierra sin guardar, sin resultado.
   protected close(): void {
     this.reference.close();
   }

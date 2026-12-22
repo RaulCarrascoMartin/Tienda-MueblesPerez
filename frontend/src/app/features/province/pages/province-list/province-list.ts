@@ -40,7 +40,6 @@ export class ProvinceList {
   protected readonly search = signal('');
   private readonly searchField = viewChild.required(SearchField);
 
-  // Todas las provincias, agrupadas y ordenadas. Vacío mientras falte alguna respuesta.
   private readonly communityGroups = computed(() => {
     if (!this.provinces.hasValue() || !this.communities.hasValue()) {
       return [];

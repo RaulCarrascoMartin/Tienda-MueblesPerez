@@ -1,26 +1,18 @@
 @use "sass:map";
 @use "../s01_utilities" as utilities;
 
-// Bloque c-community-dialog: el contenido del diálogo de comunidades (alta,
-// edición y borrado). Va en s04 porque los diálogos de features/ no llevan
-// .scss propio (features.md); el componente lleva la clase en su host.
 .c-community-dialog {
-  // Tokens de diseño
   --community-dialog-note-color: var(--mp-sys-color-gray-4);
   --community-dialog-readonly-label-color: var(--mp-sys-color-gray-4);
 
-  // Los campos de los diálogos miden 48px de alto (dialogos-ine.md): posición 12 de
-  // $widths. Se fija solo dentro del diálogo; el resto de la app no cambia.
   --mat-form-field-container-height: var(--mp-sys-width-12);
 
-  // En las altas, código (128px) y nombre en una fila.
   &__fields {
     display: grid;
     grid-template-columns: var(--mp-sys-layout-width-4) minmax(0, 1fr);
     gap: var(--mp-sys-padding-4);
   }
 
-  // Datos de solo lectura: etiqueta y valor en los extremos.
   &__readonly {
     margin: var(--mp-sys-margin-0);
     display: grid;
@@ -47,10 +39,7 @@
     color: var(--community-dialog-note-color);
   }
 
-  // El principal primero, abajo a la izquierda; en móvil, uno debajo de otro a
-  // todo el ancho. En el borrado, a la derecha.
   &__actions {
-    // Estado privado
     --community-dialog-privateState-actions-justify-content: flex-start;
 
     display: flex;

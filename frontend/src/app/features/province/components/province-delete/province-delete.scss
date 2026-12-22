@@ -2,7 +2,6 @@
 @use '../../../../../styles/s01_utilities' as utilities;
 
 .c-province-delete {
-  // Tokens de diseño
   --province-delete-margin: var(--mp-sys-margin-0);
   --province-delete-gap: var(--mp-sys-padding-4);
   --province-delete-actions-gap: var(--mp-sys-padding-3);
@@ -33,7 +32,6 @@
     font-weight: var(--province-delete-value-font-weight);
   }
 
-  // En móvil, uno debajo de otro a todo el ancho.
   &__actions {
     display: flex;
     flex-direction: column;

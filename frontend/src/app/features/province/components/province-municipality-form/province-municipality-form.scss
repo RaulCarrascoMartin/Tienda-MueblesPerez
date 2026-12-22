@@ -2,7 +2,6 @@
 @use "../../../../../styles/s01_utilities" as utilities;
 
 .c-province-municipality-form {
-  // Tokens de diseño
   --province-municipality-form-code-width: var(--mp-sys-layout-width-4);
   --province-municipality-form-label-color: var(--mp-sys-color-gray-4);
   --province-municipality-form-font-size: var(--mp-sys-font-size-3);

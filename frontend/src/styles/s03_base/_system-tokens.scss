@@ -1,6 +1,3 @@
-// Tokens de sistema --mp-sys-*, generados con bucles desde las escalas de
-// s01_utilities/_variables.scss. Nadie más declara listas de colores o medidas:
-// para cambiar el sistema se cambia _variables.scss y esto se regenera solo.
 
 @use "sass:list";
 @use "sass:map";
@@ -14,7 +11,6 @@
     }
   }
 
-  // Cada tono de un color semántico apunta al mismo tono de su gama.
   @each $name, $scale in utilities.$semantic-colors {
     @for $i from 1 through list.length(map.get(utilities.$colors, $scale)) {
       --mp-sys-color-#{$name}-#{$i}: var(--mp-sys-color-#{$scale}-#{$i});
@@ -30,7 +26,6 @@
     --mp-sys-font-size-#{$i}: #{list.nth(utilities.$font-sizes, $i)};
   }
 
-  // Los paddings, los márgenes y los anchos empiezan en 0.
   @for $i from 0 through list.length(utilities.$paddings) - 1 {
     --mp-sys-padding-#{$i}: #{list.nth(utilities.$paddings, $i + 1)};
   }

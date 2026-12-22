@@ -16,7 +16,6 @@ export class EditField {
   readonly label = input.required<string>();
   readonly type = input<'text' | 'email' | 'password'>('text');
   readonly value = model('');
-  // Mensaje de error del campo; vacío, el campo es válido. Lo decide quien usa el campo.
   readonly error = input('');
   readonly maxlength = input<number>();
   readonly inputmode = input<'text' | 'numeric'>('text');

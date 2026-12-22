@@ -1,4 +1,3 @@
-# Base de datos de desarrollo. Cada worktree usa su propio puerto (DB_PORT en .env) y sus datos en tmp/db.
 services:
   db:
     image: mariadb:12.3.4

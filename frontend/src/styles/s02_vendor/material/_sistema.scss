@@ -1,6 +1,3 @@
-// Cambia los System Tokens --mat-sys-* de Angular Material por los nuestros
-// (--mp-sys-*), con mat.theme-overrides($sistema-material) en styles.scss.
-// La paleta que recibe mat.theme no se ve en ningún sitio: la pisa este mapa.
 
 $sistema-material: (
   primary: var(--mp-sys-color-primary-3),

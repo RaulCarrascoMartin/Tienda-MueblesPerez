@@ -6,7 +6,7 @@
       }}
     </caption>
   }
-  <!-- El th de cada grupo (scope="colgroup") necesita un grupo de columnas al que referirse. -->
+  
   <colgroup [attr.span]="displayedColumns().length"></colgroup>
 
   @for (column of columns(); track column.field()) {

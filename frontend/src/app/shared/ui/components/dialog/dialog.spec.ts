@@ -33,7 +33,6 @@ describe('Dialog', () => {
     const host = fixture.nativeElement as HTMLElement;
     expect(host.querySelector('h2')?.textContent).toBe('Título');
     expect(host.querySelector('button')?.getAttribute('aria-label')).toBe('Cerrar');
-    // Sin rol ni nombre propios: los pone el contenedor de MatDialog.
     expect(host.querySelector('.c-dialog')?.getAttribute('role')).toBeNull();
     expect(host.querySelector('.c-dialog')?.getAttribute('aria-label')).toBeNull();
   });

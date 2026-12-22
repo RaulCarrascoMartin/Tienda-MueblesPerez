@@ -1,5 +1,4 @@
 .c-side-menu {
-  // Tokens de diseño
   --side-menu-padding-block: var(--mp-sys-padding-7);
   --side-menu-padding-inline-start: var(--mp-sys-padding-3);
   --side-menu-padding-inline-end: var(--mp-sys-padding-4);
@@ -20,8 +19,6 @@
     }
   }
 
-  // Alinea el título con el texto de los enlaces: mat-list-item lleva 16px de
-  // relleno interno a la izquierda, que el título no tiene por su cuenta.
   &__title {
     padding-left: var(--side-menu-title-padding-inline-start);
   }
@@ -29,7 +26,6 @@
   &__list {
     width: 100%;
 
-    // "none" no es un valor de la escala: significa "sin línea".
     --side-menu-list-privateState-margin-top: var(--side-menu-title-gap);
     --side-menu-list-privateState-padding-top: var(--mp-sys-padding-0);
     --side-menu-list-privateState-border-top: none;
@@ -38,9 +34,6 @@
     padding-top: var(--side-menu-list-privateState-padding-top);
     border-top: var(--side-menu-list-privateState-border-top);
 
-    // Grupo final de acciones de usuario (Mis datos, Salir), separado del
-    // resto por una línea fina, como en la maqueta del panel
-    // (docs/panel-provincias.html): solo cambia el estado privado.
     &--end {
       --side-menu-list-privateState-margin-top: var(--side-menu-end-gap);
       --side-menu-list-privateState-padding-top: var(--side-menu-end-padding-top);
@@ -49,12 +42,7 @@
     }
   }
 
-  // El enlace ([activated] enganchado al routerLinkActive de la plantilla):
-  // mat.list-overrides limitado a su clase (en s02_vendor/material/_list.scss),
-  // sin tocar .mdc-*/.mat-mdc-*. Lee el estado privado de aquí; el modificador
-  // --active solo cambia ese estado.
   &__item {
-    // Tokens de diseño
     --side-menu-item-text-color: var(--mp-sys-color-gray-3);
     --side-menu-item-hover-color: var(--mp-sys-color-gray-1);
     --side-menu-item-weight: 600;
@@ -75,11 +63,6 @@
     --side-menu-item-privateState-background: transparent;
     --side-menu-item-privateState-border-radius: var(--side-menu-item-hover-radius);
 
-    // Fondo del propio enlace, no la capa de hover de Material (ver
-    // _list.scss): así el texto queda delante. El indicador activo de
-    // Material pinta por encima, así que el elemento activo sigue en
-    // sage-8 al pasar el ratón por encima. El estado privado manda, para que
-    // el modificador --disabled pueda quitar el fondo de hover.
     background: var(--side-menu-item-privateState-background);
     border-radius: var(--side-menu-item-privateState-border-radius);
 
@@ -87,12 +70,7 @@
       --side-menu-item-privateState-background: var(--side-menu-item-privateState-hover-background);
     }
 
-    // La opción sin pantalla: texto gris (el mismo tono que el texto de los
-    // botones deshabilitados, tema.md) y sin ningún cambio al pasar el
-    // ratón. El aviso lo da el title="Próximamente" de la plantilla; el
-    // aria-disabled lo pone el input disabled de mat-list-item.
     &--disabled {
-      // "transparent" no es un color de la paleta: significa "sin fondo".
       --side-menu-item-privateState-text-color: var(--side-menu-item-disabled-text-color);
       --side-menu-item-privateState-hover-color: var(--side-menu-item-disabled-text-color);
       --side-menu-item-privateState-hover-background: transparent;
@@ -103,9 +81,6 @@
       --side-menu-item-privateState-hover-color: var(--side-menu-item-active-color);
       --side-menu-item-privateState-weight: var(--side-menu-item-active-weight);
 
-      // Un tono más oscuro de primary al pasar el ratón, como el resto de
-      // hovers (tema.md): solo cambia el estado privado del indicador
-      // activo, que ya lee el mat.list-overrides de _list.scss.
       &:hover {
         --side-menu-item-privateState-active-indicator-color: var(
           --side-menu-item-active-hover-indicator-color

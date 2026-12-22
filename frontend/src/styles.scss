@@ -1,5 +1,3 @@
-// Tema de Angular Material y carga de styles/, siguiendo el patrón 7-1 de
-// agents_wiki/frontend/arquitectura/estructura/styles.md.
 @use "@angular/material" as mat;
 @use "styles/s01_utilities";
 @use "styles/s02_vendor" as vendor;
@@ -11,8 +9,6 @@
 html {
   color-scheme: light;
 
-  // La paleta de mat.theme no se ve en ningún sitio: mat.theme-overrides la
-  // reescribe justo después con nuestros tokens --mp-sys-* (salvia y crema).
   @include mat.theme(
     (
       color: (

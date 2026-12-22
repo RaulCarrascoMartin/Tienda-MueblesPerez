@@ -14,7 +14,6 @@ import { ERROR_MESSAGES } from './shared/ui/components/resource/error-messages';
 
 registerLocaleData(localeEs);
 
-// Sin withInterceptors([authInterceptor]) todavía: no hay sesión real (ver core/auth/session.ts).
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),

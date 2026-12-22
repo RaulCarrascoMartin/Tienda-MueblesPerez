@@ -2,7 +2,6 @@
 @use "../../../../../styles/s01_utilities" as utilities;
 
 .c-province-form {
-  // Tokens de diseño
   --province-form-padding: var(--mp-sys-padding-4);
   --province-form-padding-tablet: var(--mp-sys-padding-6);
   --province-form-code-width-create: var(--mp-sys-layout-width-4);
@@ -12,7 +11,6 @@
   --province-form-row-gap: var(--mp-sys-padding-2);
   --province-form-actions-gap: var(--mp-sys-padding-3);
 
-  // Estado privado
   --province-form-privateState-padding: var(--province-form-padding);
   --province-form-privateState-columns: minmax(0, 1fr);
   --province-form-privateState-wide-column: auto;

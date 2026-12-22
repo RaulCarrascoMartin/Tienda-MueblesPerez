@@ -46,7 +46,6 @@ describe('ConfirmDialog', () => {
       destructive: true,
     });
 
-    // Sin ✕: una confirmación destructiva se responde con sus botones.
     expect(host.querySelector('[aria-label="Cerrar"]')).toBeNull();
     expect(buttons(host).map((button) => button.textContent!.trim())).toEqual([
       'Cancelar',

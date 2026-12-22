@@ -1,11 +1,7 @@
-// Modificadores globales de caja: ancho y overflow. Van con !important
-// y se usan desde el HTML. Primero las clases base y después las responsivas
-// (@tablet, @desktop, @fulldesktop), generadas con $breakpoints.
 
 @use "sass:list";
 @use "../s01_utilities" as utilities;
 
-// $suffix es "" en las base y "\@<breakpoint>" en las responsivas.
 @mixin box($suffix) {
   @for $i from 1 through list.length(utilities.$widths) - 1 {
     .g--width-#{$i}#{$suffix} {

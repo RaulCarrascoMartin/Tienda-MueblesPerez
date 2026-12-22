@@ -6,9 +6,7 @@ import { Session } from '../../../core/auth/session';
 interface SideMenuOption {
   label: string;
   testId: string;
-  // Only options with an existing screen have a path; the rest render disabled.
   path?: string;
-  // Options that run an action instead of navigating (only log out for now).
   action?: 'logOut';
 }
 
@@ -61,8 +59,6 @@ const SIDE_MENU_SECTIONS: SideMenuSection[] = [
   },
 ];
 
-// User actions at the end of the menu, after a separator, like the panel
-// mockup (docs/panel-provincias.html): they are not part of the four sections.
 const SIDE_MENU_END_OPTIONS: SideMenuOption[] = [
   { label: 'Mis datos', testId: 'side-menu-item-mis-datos' },
   { label: 'Salir', testId: 'side-menu-item-salir', action: 'logOut' },
