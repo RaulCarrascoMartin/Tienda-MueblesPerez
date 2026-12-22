@@ -5,7 +5,7 @@ Una carpeta por funcionalidad (una opción del menú), en singular. Dentro van h
 | Carpeta | Qué va | Selector |
 |---|---|---|
 | `pages/` | Páginas que crea el router, más `<feature>.routes.ts`. Sin `.scss` | No |
-| `dialogs/` | Diálogos abiertos con su `-service.ts` (que es el único que usa `MatDialog`) | No |
+| `dialogs/` | Diálogos abiertos con su `<nombre>-dialog.service.ts` (que es el único que usa `MatDialog`) | No |
 | `components/` | Componentes de negocio reutilizables, los únicos con `.scss` propio | `mp-*` |
 
 ```

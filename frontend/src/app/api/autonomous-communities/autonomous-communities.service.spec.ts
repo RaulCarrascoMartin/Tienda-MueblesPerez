@@ -3,9 +3,9 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AutonomousCommunity } from '../generated/model/models';
-import { AutonomousCommunitiesApi } from './autonomous-communities-api';
+import { AutonomousCommunitiesService } from './autonomous-communities.service';
 
-describe('AutonomousCommunitiesApi', () => {
+describe('AutonomousCommunitiesService', () => {
   let httpTesting: HttpTestingController;
 
   beforeEach(() => {
@@ -18,8 +18,8 @@ describe('AutonomousCommunitiesApi', () => {
   afterEach(() => httpTesting.verify());
 
   function requestAutonomousCommunities() {
-    const api = TestBed.inject(AutonomousCommunitiesApi);
-    const communities = TestBed.runInInjectionContext(() => api.getAutonomousCommunities());
+    const service = TestBed.inject(AutonomousCommunitiesService);
+    const communities = TestBed.runInInjectionContext(() => service.getAutonomousCommunities());
     TestBed.tick();
     const request = httpTesting.expectOne({ method: 'GET', url: '/api/autonomous-communities' });
     return { communities, request };
@@ -48,26 +48,26 @@ describe('AutonomousCommunitiesApi', () => {
   });
 
   it('gets one autonomous community by its code', () => {
-    const api = TestBed.inject(AutonomousCommunitiesApi);
-    TestBed.runInInjectionContext(() => api.getAutonomousCommunity(signal('10')));
+    const service = TestBed.inject(AutonomousCommunitiesService);
+    TestBed.runInInjectionContext(() => service.getAutonomousCommunity(signal('10')));
     TestBed.tick();
 
     httpTesting.expectOne({ method: 'GET', url: '/api/autonomous-communities/10' });
   });
 
   it('creates, updates and deletes an autonomous community', () => {
-    const api = TestBed.inject(AutonomousCommunitiesApi);
+    const service = TestBed.inject(AutonomousCommunitiesService);
     const community: AutonomousCommunity = { code: '99', name: 'Prueba' };
 
-    api.createAutonomousCommunity(community).subscribe();
+    service.createAutonomousCommunity(community).subscribe();
     const create = httpTesting.expectOne({ method: 'POST', url: '/api/autonomous-communities' });
     expect(create.request.body).toEqual(community);
 
-    api.updateAutonomousCommunity('99', { name: 'Otra' }).subscribe();
+    service.updateAutonomousCommunity('99', { name: 'Otra' }).subscribe();
     const update = httpTesting.expectOne({ method: 'PUT', url: '/api/autonomous-communities/99' });
     expect(update.request.body).toEqual({ name: 'Otra' });
 
-    api.deleteAutonomousCommunity('99').subscribe();
+    service.deleteAutonomousCommunity('99').subscribe();
     httpTesting.expectOne({ method: 'DELETE', url: '/api/autonomous-communities/99' });
   });
 });

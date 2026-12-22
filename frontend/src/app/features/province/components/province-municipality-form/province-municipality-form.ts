@@ -26,7 +26,9 @@ export class ProvinceMunicipalityForm {
   readonly cancel = output<void>();
   readonly remove = output<void>();
 
-  protected readonly code = linkedSignal(() => this.municipality()?.code ?? '');
+  protected readonly code = linkedSignal(
+    () => this.municipality()?.code ?? (this.mode() === 'create' ? this.province().code : ''),
+  );
   protected readonly name = linkedSignal(() => this.municipality()?.name ?? '');
   protected readonly errors = signal(NO_ERRORS);
 
@@ -36,6 +38,10 @@ export class ProvinceMunicipalityForm {
 
   private readonly codeField = viewChild.required<EditField>('codeField');
   private readonly nameField = viewChild.required<EditField>('nameField');
+
+  focusFirstField(): void {
+    this.codeField().focus();
+  }
 
   protected submit(): void {
     const municipality: MunicipalityCreate = {

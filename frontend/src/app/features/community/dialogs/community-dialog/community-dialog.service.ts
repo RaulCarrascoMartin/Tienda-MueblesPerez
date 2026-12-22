@@ -8,6 +8,8 @@ export type { CommunityDialogResult };
 export interface CommunityDialogOptions {
   mode: CommunityDialogData['mode'];
   community?: CommunityDialogData['community'];
+  width?: string;
+  maxWidth?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -17,8 +19,8 @@ export class CommunityDialogService {
   async open(options: CommunityDialogOptions): Promise<CommunityDialogResult | undefined> {
     const reference = this.dialog.open(CommunityDialog, {
       data: { mode: options.mode, community: options.community },
-      width: 'var(--mp-sys-layout-width-5)',
-      maxWidth: '92vw',
+      width: options.width ?? 'var(--mp-sys-layout-width-5)',
+      maxWidth: options.maxWidth ?? '92vw',
       ariaLabel: options.mode === 'edit' ? 'Editar comunidad' : 'Nueva comunidad',
       autoFocus: 'dialog',
       closeOnNavigation: false,

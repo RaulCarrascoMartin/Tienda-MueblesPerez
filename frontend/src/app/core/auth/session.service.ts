@@ -2,7 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
-export class Session {
+export class SessionService {
   private readonly router = inject(Router);
 
   readonly username = signal<string | null>(null);

@@ -52,8 +52,15 @@ describe('ProvinceMunicipalityForm', () => {
     expect(find('save-municipality-button').textContent?.trim()).toBe('Dar de alta el municipio');
   });
 
+  it('starts the code with the province when creating', async () => {
+    await render('create');
+
+    expect(host.querySelector<HTMLInputElement>('input')?.value).toBe('46');
+  });
+
   it('requires the code and the name', async () => {
     await render('create');
+    await type(0, '');
     await submit();
 
     expect(host.textContent).toContain('Escribe el código.');

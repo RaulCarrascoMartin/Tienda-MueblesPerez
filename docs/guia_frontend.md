@@ -17,8 +17,8 @@ Hay cinco tipos de pieza, y cada una tiene un trabajo:
 | **Página** (`pages/`) | Una pantalla con URL. Pide los datos y decide qué hacer al pulsar. | `ProvinceList` en `/provincias` |
 | **Componente** (`components/`) | Un trozo de pantalla. Recibe datos (`input`) y avisa de lo que pasa (`output`). No llama al backend. | `ProvinceForm`, `Table`, `Button` |
 | **Diálogo** (`dialogs/`) | Una ventana encima de la pantalla. Son **dos ficheros**: el componente que se ve y un servicio que lo abre. | `CommunityDialog` + `CommunityDialogService` |
-| **Servicio de API** (`api/`) | La única pieza que habla con el backend. | `ProvincesApi` |
-| **Servicio de estado** (`core/`) | Guarda algo que comparte toda la web. | `Session` (el usuario conectado) |
+| **Servicio de API** (`api/`) | La única pieza que habla con el backend. | `ProvincesService` |
+| **Servicio de estado** (`core/`) | Guarda algo que comparte toda la web. | `SessionService` (el usuario conectado) |
 
 El camino típico es siempre el mismo:
 
@@ -98,7 +98,7 @@ src/app/
 │   ├── generated/  ← modelos generados desde openapi.yaml (NO se editan)
 │   ├── api.ts      ← apiUrl() y errorMessages()
 │   ├── provinces/  municipalities/  autonomous-communities/
-├── core/auth/      ← Session (usuario conectado, simulado)
+├── core/auth/      ← SessionService (usuario conectado, simulado)
 ├── shared/
 │   ├── common/     ← piezas del marco: MainLayout, Header, SideMenu, Login
 │   └── ui/
@@ -118,16 +118,15 @@ Las dependencias van en una sola dirección:
 flowchart TD
     F["features/"] --> S["shared/"]
     F --> API["api/"]
-    F --> CORE["core/"]
-    SC["shared/common"] --> CORE
+    SC["shared/common"] --> CORE["core/"]
     SC --> SUI["shared/ui"]
     API --> GEN["api/generated"]
     SUI -. "no importa api/: recibe ERROR_MESSAGES<br/>inyectado desde app.config.ts" .-> API
 ```
 
-- `features/` puede usar todo lo demás.
+- `features/` puede usar `shared/`, `api/` y los `components/` y `dialogs/` de otra funcionalidad, nunca sus `pages/`.
 - `shared/ui` **no** sabe nada del backend: por eso `Resource` recibe la función de los mensajes de error por inyección (§5.3) en vez de importarla de `api/`.
-- Una funcionalidad no importa de otra (`province` no importa de `community`).
+- Hoy ninguna funcionalidad importa de otra (`province` no importa de `community`).
 
 ---
 
@@ -143,9 +142,9 @@ Hay un servicio por recurso del backend. Todos tienen la misma forma:
 
 | Servicio | Lecturas (`httpResource`) | Escrituras (`HttpClient`, devuelven `Observable`) |
 |---|---|---|
-| `ProvincesApi` | `getProvinces()`, `getProvince(code)` | `createProvince`, `updateProvince`, `deleteProvince` |
-| `MunicipalitiesApi` | `getMunicipalities(provinceCode)` | `createMunicipality`, `updateMunicipality`, `deleteMunicipality` |
-| `AutonomousCommunitiesApi` | `getAutonomousCommunities()`, `getAutonomousCommunity(code)` | `createAutonomousCommunity`, `updateAutonomousCommunity`, `deleteAutonomousCommunity` |
+| `ProvincesService` | `getProvinces()`, `getProvince(code)` | `createProvince`, `updateProvince`, `deleteProvince` |
+| `MunicipalitiesService` | `getMunicipalities(provinceCode)` | `createMunicipality`, `updateMunicipality`, `deleteMunicipality` |
+| `AutonomousCommunitiesService` | `getAutonomousCommunities()`, `getAutonomousCommunity(code)` | `createAutonomousCommunity`, `updateAutonomousCommunity`, `deleteAutonomousCommunity` |
 
 **Lecturas con `httpResource`.** No devuelven los datos, sino un **recurso**: un objeto que hace la petición solo y que se puede consultar en cualquier momento:
 
@@ -170,9 +169,9 @@ Si recibe una señal como parámetro (`getProvince(code)`), **repite la petició
 
 ---
 
-## 6. `core/auth/Session`: la sesión (simulada)
+## 6. `core/auth/SessionService`: la sesión (simulada)
 
-`Session` es un servicio único para toda la web (`providedIn: 'root'`) que guarda el nombre del usuario en una señal.
+`SessionService` es un servicio único para toda la web (`providedIn: 'root'`) que guarda el nombre del usuario en una señal.
 
 | Método | Qué hace | Quién lo llama |
 |---|---|---|
@@ -189,9 +188,9 @@ Todavía no hay seguridad: no hay guards que impidan entrar sin sesión ni token
 | Componente | Qué enseña | Depende de |
 |---|---|---|
 | `MainLayout` | La cabecera arriba, el menú lateral y el `<router-outlet />` en el centro. Usa `BreakpointObserver`: en móvil el menú se superpone (`over`) y está cerrado; en escritorio está fijo (`side`) y abierto. | `Header`, `SideMenu`, `mat-sidenav` |
-| `Header` | La barra superior con el avatar (iniciales del usuario) y un menú para salir. | `Session` |
-| `SideMenu` | Las secciones Ventas, Catálogo, Operaciones y Administración. Solo «Provincias» tiene `path`; las opciones sin `path` salen deshabilitadas (aún no existen). «Salir» llama a `session.logOut()`. | `Session`, `RouterLink` |
-| `Login` | Un formulario de correo y contraseña dentro de un `Card`. Cualquier dato entra: llama a `session.logIn()` y navega a `/`. | `Session`, `Card`, `EditField` |
+| `Header` | La barra superior con el avatar (iniciales del usuario) y un menú para salir. | `SessionService` |
+| `SideMenu` | Las secciones Ventas, Catálogo, Operaciones y Administración. Solo «Provincias» tiene `path`; las opciones sin `path` salen deshabilitadas (aún no existen). «Salir» llama a `sessionService.logOut()`. | `SessionService`, `RouterLink` |
+| `Login` | Un formulario de correo y contraseña dentro de un `Card`. Cualquier dato entra: llama a `sessionService.logIn()` y navega a `/`. | `SessionService`, `Card`, `EditField` |
 
 ---
 
@@ -239,7 +238,7 @@ flowchart LR
 
 | Pieza | Trabajo | Lo que **no** hace |
 |---|---|---|
-| **Servicio** (`*-dialog-service.ts`) | Abre el diálogo con `MatDialog`: le pasa los datos (`data`), el ancho, la etiqueta accesible y el foco inicial. Espera a que se cierre (`afterClosed()`) y lo convierte en una `Promise` con el resultado. | No enseña nada ni llama al backend. |
+| **Servicio** (`*-dialog.service.ts`) | Abre el diálogo con `MatDialog`: le pasa los datos (`data`), el ancho, la etiqueta accesible y el foco inicial. Espera a que se cierre (`afterClosed()`) y lo convierte en una `Promise` con el resultado. | No enseña nada ni llama al backend. |
 | **Componente** (`*-dialog.ts` + `.html`) | Lo que se ve dentro: el formulario, los botones, las llamadas a la API y los errores. Recibe los datos con `inject(MAT_DIALOG_DATA)` y se cierra con `dialogRef.close(resultado)`. | No sabe quién lo abrió ni qué pasa después. |
 | **Marco `mp-dialog`** (`shared/ui/components/dialog`) | El título, el botón ✕ y el comportamiento común: clic fuera no cierra y Escape sí. | No sabe qué hay dentro. |
 
@@ -251,10 +250,10 @@ flowchart LR
 
 | Diálogo | Servicio que lo abre | Quién llama al servicio | Qué devuelve | Llama a |
 |---|---|---|---|---|
-| `ConfirmDialog` (genérico, `shared/ui/dialogs/`) | `ConfirmDialogService.open({ title, message })` | `ProvinceCreate` y `ProvinceDetail` (al salir con cambios sin guardar), `ProvinceDetail` (antes de guardar) y `ProvinceMunicipalityDialog` (antes de borrar un municipio) | `Promise<boolean>`: `true` solo si se pulsa «Aceptar» | Nada: solo pregunta |
-| `CommunityDialog` | `CommunityDialogService.open({ mode, community? })` | `CommunityList` (botón «Nueva comunidad» y clic en una fila) | `'created'` / `'updated'` / `'deleted'` / `undefined` | `AutonomousCommunitiesApi` |
-| `ProvinceMunicipalityDialog` | `ProvinceMunicipalityDialogService.open({ province, municipality? })` | `ProvinceDetail` (botón «Nuevo municipio» y clic en un municipio) | `'created'` / `'saved'` / `'deleted'` / `undefined` | `MunicipalitiesApi` y `ConfirmDialogService` |
-| `ProvinceDeleteDialog` | `ProvinceDeleteDialogService.open({ province, communityName })` | `ProvinceDetail` (botón «Borrar la provincia») | `Promise<boolean>`: `true` solo si la provincia se ha borrado | `ProvincesApi` |
+| `ConfirmDialog` (genérico, `shared/ui/dialogs/`) | `ConfirmDialogService.open({ title, message })` | `ProvinceCreate` y `ProvinceDetail` (al salir con cambios sin guardar), `ProvinceDetail` (antes de guardar) y `ProvinceMunicipalityDialog` (antes de borrar un municipio) | `Promise<boolean>`: `true` solo si se pulsa el botón que ejecuta la acción («Aceptar» o, si es destructiva, su texto: «Borrar», «Salir sin guardar») | Nada: solo pregunta |
+| `CommunityDialog` | `CommunityDialogService.open({ mode, community? })` | `CommunityList` (botón «Nueva comunidad» y clic en una fila) | `'created'` / `'updated'` / `'deleted'` / `undefined` | `AutonomousCommunitiesService` |
+| `ProvinceMunicipalityDialog` | `ProvinceMunicipalityDialogService.open({ province, municipality? })` | `ProvinceDetail` (botón «Nuevo municipio» y clic en un municipio) | `'created'` / `'saved'` / `'deleted'` / `undefined` | `MunicipalitiesService` y `ConfirmDialogService` |
+| `ProvinceDeleteDialog` | `ProvinceDeleteDialogService.open({ province, communityName })` | `ProvinceDetail` (botón «Borrar la provincia») | `Promise<boolean>`: `true` solo si la provincia se ha borrado | `ProvincesService` |
 
 ### 9.3 `ConfirmDialog`: el más sencillo
 
@@ -262,11 +261,11 @@ flowchart LR
 <mp-dialog [heading]="data.title">
   <p>{{ data.message }}</p>
   <button ... [mat-dialog-close]="false">Cancelar</button>
-  <button ... [mat-dialog-close]="true">Aceptar</button>
+  <button ... [mat-dialog-close]="true">{{ confirmText() }}</button>
 </mp-dialog>
 ```
 
-No tiene lógica. `mat-dialog-close` cierra el diálogo con ese valor. El servicio comprueba `=== true`, así que cerrar de cualquier otra forma cuenta como «no».
+Su única lógica es el texto del segundo botón (`confirmText()`): «Aceptar» o, si la acción es destructiva, lo que hace («Borrar» por defecto, u otro texto con `action`). `mat-dialog-close` cierra el diálogo con ese valor. El servicio comprueba `=== true`, así que cerrar de cualquier otra forma cuenta como «no».
 
 ### 9.4 `ProvinceMunicipalityDialog`: un diálogo que abre otro diálogo
 
@@ -280,7 +279,7 @@ sequenceDiagram
     participant MD as ProvinceMunicipalityDialog
     participant F as ProvinceMunicipalityForm
     participant CDS as ConfirmDialogService
-    participant API as MunicipalitiesApi
+    participant API as MunicipalitiesService
 
     U->>PD: clic en la fila de un municipio
     PD->>MDS: await open({ province, municipality })
@@ -289,7 +288,7 @@ sequenceDiagram
     U->>F: pulsa «Borrar»
     F-->>MD: (remove)
     MD->>CDS: await open({ title: "¿Borrar …?" })
-    CDS-->>MD: true (Aceptar)
+    CDS-->>MD: true (Borrar)
     MD->>API: deleteMunicipality(code).subscribe
     alt el backend dice que sí
         API-->>MD: next
@@ -314,7 +313,7 @@ Fíjate en el reparto:
 `CommunityDialog` no abre un `ConfirmDialog` para borrar: **cambia su propio contenido**. Tiene una señal `confirming`:
 
 - `false` → enseña el formulario (código y nombre).
-- `true` → enseña los datos de solo lectura, «Cancelar» y «Aceptar».
+- `true` → enseña los datos de solo lectura, «Cancelar» y «Borrar».
 
 `askDelete()` pone `confirming` a `true` y espera una `Promise<boolean>` que resuelven `acceptDelete()` (`true`) o `cancelDelete()` (`false`, y vuelve al formulario). Se hace así para que el error del borrado («tiene provincias») se vea en el mismo sitio y «Cancelar» vuelva a la edición.
 
@@ -322,7 +321,7 @@ Además, el formulario está escrito dentro del diálogo (no hay un `CommunityFo
 
 ### 9.6 `ProvinceDeleteDialog`: confirmar y borrar
 
-Enseña los datos de la provincia con `ProvinceDelete`, «Cancelar» y «Aceptar». No usa el `ConfirmDialog` genérico porque ese se cierra al pulsar «Aceptar»: aquí el diálogo hace el borrado y, si falla («Tiene municipios. Borra antes sus municipios.»), sigue abierto con el motivo. Mientras borra, no se puede cerrar (`[busy]="deleting()"`).
+Enseña los datos de la provincia con `ProvinceDelete`, «Cancelar» y «Borrar». No usa el `ConfirmDialog` genérico porque ese se cierra al confirmar: aquí el diálogo hace el borrado y, si falla («Tiene municipios. Borra antes sus municipios.»), sigue abierto con el motivo. Mientras borra, no se puede cerrar (`[busy]="deleting()"`).
 
 Como se abre encima de `ProvinceDetail`, al cancelar el formulario sigue como estaba, con los cambios sin guardar. Si se borra, la página vuelve al listado sin preguntar por esos cambios.
 
@@ -352,9 +351,9 @@ flowchart TD
 
 | Página | Pide (lecturas) | Usa estos componentes | Escribe con | Diálogos |
 |---|---|---|---|---|
-| `ProvinceList` | `ProvincesApi.getProvinces()`, `AutonomousCommunitiesApi.getAutonomousCommunities()` | `PageHeader`, `Panel`, `SearchField`, `Resource`, `Table` (con `groups`), `StateMessage` | — | — |
-| `ProvinceCreate` | `getAutonomousCommunities()` (para el desplegable) | `PageHeader`, `Resource`, `ProvinceForm` | `ProvincesApi.createProvince` | `ConfirmDialog` al salir con cambios |
-| `ProvinceDetail` | `getProvince(code)`, `getAutonomousCommunities()`, `MunicipalitiesApi.getMunicipalities(code)` | `PageHeader`, `Resource`, `ProvinceForm`, `Panel`, `SearchField`, `Table` | `updateProvince` | `ConfirmDialog` al guardar y al salir con cambios; `ProvinceMunicipalityDialog`; `ProvinceDeleteDialog` (llama a `deleteProvince`) |
+| `ProvinceList` | `ProvincesService.getProvinces()`, `AutonomousCommunitiesService.getAutonomousCommunities()` | `PageHeader`, `Panel`, `SearchField`, `Resource`, `Table` (con `groups`), `StateMessage` | — | — |
+| `ProvinceCreate` | `getAutonomousCommunities()` (para el desplegable) | `PageHeader`, `Resource`, `ProvinceForm` | `ProvincesService.createProvince` | `ConfirmDialog` al salir con cambios |
+| `ProvinceDetail` | `getProvince(code)`, `getAutonomousCommunities()`, `MunicipalitiesService.getMunicipalities(code)` | `PageHeader`, `Resource`, `ProvinceForm`, `Panel`, `SearchField`, `Table` | `updateProvince` | `ConfirmDialog` al guardar y al salir con cambios; `ProvinceMunicipalityDialog`; `ProvinceDeleteDialog` (llama a `deleteProvince`) |
 
 **Cómo agrupa `ProvinceList`.** Con dos `computed`: `communityGroups` junta cada comunidad con sus provincias (ordenadas) y `groups` aplica el texto del buscador. La tabla recibe `[groups]` y pinta una fila de cabecera por comunidad.
 
@@ -400,7 +399,7 @@ flowchart TD
     A[Intentas salir] --> B{"form.dirty()?"}
     B -- No --> OK[Sales]
     B -- Sí --> C["ConfirmDialogService.open<br/>«¿Salir sin guardar?»"]
-    C -- Aceptar --> OK
+    C -- Salir sin guardar --> OK
     C -- Cancelar / Escape --> NO[Te quedas]
 ```
 
@@ -454,10 +453,10 @@ Las reglas para nombrar y elegir estilos están en `agents_wiki/frontend/arquite
 Ejemplo: un listado de «Categorías» con un diálogo de alta y edición.
 
 1. **Contrato**: añade los endpoints a `openapi.yaml` (con `/do-contrato-api`) y ejecuta `npm run generate:api` para tener el modelo `Category`.
-2. **API**: crea `api/categories/categories-api.ts` copiando la forma de `ProvincesApi` (lecturas con `httpResource`, escrituras con `HttpClient`).
+2. **API**: crea `api/categories/categories.service.ts` copiando la forma de `ProvincesService` (lecturas con `httpResource`, escrituras con `HttpClient`).
 3. **Diálogo**: en `features/category/dialogs/category-dialog/` crea:
-   - `category-dialog.ts` + `.html`: envuelto en `<mp-dialog>`, con `inject(MAT_DIALOG_DATA)`, llamadas a `CategoriesApi` y `dialogRef.close('created' | 'updated' | 'deleted')`.
-   - `category-dialog-service.ts`: `MatDialog.open(...)` y `firstValueFrom(afterClosed())`.
+   - `category-dialog.ts` + `.html`: envuelto en `<mp-dialog>`, con `inject(MAT_DIALOG_DATA)`, llamadas a `CategoriesService` y `dialogRef.close('created' | 'updated' | 'deleted')`.
+   - `category-dialog.service.ts`: `MatDialog.open(...)` y `firstValueFrom(afterClosed())`.
 4. **Página**: `features/category/pages/category-list/` con `mp-page-header`, `mp-panel`, `mp-resource` y `mp-table`. Al pulsar, `await` del servicio del diálogo; si hay resultado, `reload()` y aviso.
 5. **Rutas**: `features/category/pages/category.routes.ts` y una entrada `loadChildren` en `app.routes.ts`, dentro de los `children` de `MainLayout`.
 6. **Menú**: añade `path: '/categorias'` a la opción «Categorías» en `side-menu.ts`.

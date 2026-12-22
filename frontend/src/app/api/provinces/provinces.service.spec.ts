@@ -3,9 +3,9 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Province } from '../generated/model/models';
-import { ProvincesApi } from './provinces-api';
+import { ProvincesService } from './provinces.service';
 
-describe('ProvincesApi', () => {
+describe('ProvincesService', () => {
   let httpTesting: HttpTestingController;
 
   beforeEach(() => {
@@ -18,8 +18,8 @@ describe('ProvincesApi', () => {
   afterEach(() => httpTesting.verify());
 
   function requestProvinces() {
-    const api = TestBed.inject(ProvincesApi);
-    const provinces = TestBed.runInInjectionContext(() => api.getProvinces());
+    const service = TestBed.inject(ProvincesService);
+    const provinces = TestBed.runInInjectionContext(() => service.getProvinces());
     TestBed.tick();
     const request = httpTesting.expectOne({ method: 'GET', url: '/api/provinces' });
     return { provinces, request };
@@ -48,26 +48,26 @@ describe('ProvincesApi', () => {
   });
 
   it('gets one province by its code', () => {
-    const api = TestBed.inject(ProvincesApi);
-    TestBed.runInInjectionContext(() => api.getProvince(signal('46')));
+    const service = TestBed.inject(ProvincesService);
+    TestBed.runInInjectionContext(() => service.getProvince(signal('46')));
     TestBed.tick();
 
     httpTesting.expectOne({ method: 'GET', url: '/api/provinces/46' });
   });
 
   it('creates, updates and deletes a province', () => {
-    const api = TestBed.inject(ProvincesApi);
+    const service = TestBed.inject(ProvincesService);
     const province: Province = { code: '99', name: 'Prueba', communityCode: '10' };
 
-    api.createProvince(province).subscribe();
+    service.createProvince(province).subscribe();
     const create = httpTesting.expectOne({ method: 'POST', url: '/api/provinces' });
     expect(create.request.body).toEqual(province);
 
-    api.updateProvince('99', { name: 'Otra', communityCode: '10' }).subscribe();
+    service.updateProvince('99', { name: 'Otra', communityCode: '10' }).subscribe();
     const update = httpTesting.expectOne({ method: 'PUT', url: '/api/provinces/99' });
     expect(update.request.body).toEqual({ name: 'Otra', communityCode: '10' });
 
-    api.deleteProvince('99').subscribe();
+    service.deleteProvince('99').subscribe();
     httpTesting.expectOne({ method: 'DELETE', url: '/api/provinces/99' });
   });
 });

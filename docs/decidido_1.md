@@ -152,7 +152,7 @@ Sale de los apuntes 7, 8 y 9:
 
 - **API first con OpenAPI.** Se escribe primero `openapi.yaml` en el repo.
   - De él se generan las interfaces y DTOs del backend (con `openapi-generator`, como plugin de Maven) y los modelos TypeScript de Angular.
-  - Swagger UI se sirve desde ese mismo archivo y queda activo solo en desarrollo y en la demo, no en un entorno público.
+  - Swagger UI lo genera springdoc a partir de los controladores, no de ese archivo (ver `agents_wiki/general/despliegue/desarrollo.md`), y queda activo solo en desarrollo y en la demo, no en un entorno público.
 - Esto sustituye a Q19 y Q28, que generaban el contrato desde el código con springdoc.
 - **Según DWS:** el archivo vive en `src/main/resources/openapi.yaml`, el código generado no se edita y se regenera con `mvn compile`. Los errores usan el esquema `Problem` (RFC 9457) con `type`, `title`, `status` y `detail`. La versión del contrato (`info.version`) sube cuando cambia la API.
 

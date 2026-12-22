@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { SideMenu } from './side-menu';
-import { Session } from '../../../core/auth/session';
+import { SessionService } from '../../../core/auth/session.service';
 
 @Component({ template: '' })
 class LoginStub {}
@@ -134,8 +134,8 @@ describe('SideMenu', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const session = TestBed.inject(Session);
-    session.logIn('Ana García');
+    const sessionService = TestBed.inject(SessionService);
+    sessionService.logIn('Ana García');
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
@@ -150,7 +150,7 @@ describe('SideMenu', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(session.username()).toBeNull();
+    expect(sessionService.username()).toBeNull();
     expect(TestBed.inject(Router).url).toBe('/login');
   });
 

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { of } from 'rxjs';
-import { ProvinceDeleteDialogService } from './province-delete-dialog-service';
+import { ProvinceDeleteDialogService } from './province-delete-dialog.service';
 
 describe('ProvinceDeleteDialogService', () => {
   const data = {

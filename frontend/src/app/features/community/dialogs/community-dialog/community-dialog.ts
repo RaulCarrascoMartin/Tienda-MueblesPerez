@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { errorMessages } from '../../../../api/api';
-import { AutonomousCommunitiesApi } from '../../../../api/autonomous-communities/autonomous-communities-api';
+import { AutonomousCommunitiesService } from '../../../../api/autonomous-communities/autonomous-communities.service';
 import { AutonomousCommunity } from '../../../../api/generated/model/models';
 import { Button } from '../../../../shared/ui/components/button/button';
 import { Dialog } from '../../../../shared/ui/components/dialog/dialog';
@@ -35,7 +35,7 @@ const NO_ERRORS = { code: '', name: '' };
   host: { class: 'c-community-dialog' },
 })
 export class CommunityDialog {
-  private readonly communitiesApi = inject(AutonomousCommunitiesApi);
+  private readonly communitiesService = inject(AutonomousCommunitiesService);
   private readonly reference = inject<MatDialogRef<CommunityDialog, CommunityDialogResult>>(
     MatDialogRef,
   );
@@ -113,8 +113,8 @@ export class CommunityDialog {
     this.saving.set(true);
     this.saveErrors.set([]);
     const request = this.editing
-      ? this.communitiesApi.updateAutonomousCommunity(this.community.code, community)
-      : this.communitiesApi.createAutonomousCommunity(community);
+      ? this.communitiesService.updateAutonomousCommunity(this.community.code, community)
+      : this.communitiesService.createAutonomousCommunity(community);
     request.subscribe({
       next: () => this.reference.close(this.editing ? 'updated' : 'created'),
       error: (error: unknown) => {
@@ -154,7 +154,7 @@ export class CommunityDialog {
   protected delete(): void {
     this.saving.set(true);
     this.deleteErrors.set([]);
-    this.communitiesApi.deleteAutonomousCommunity(this.community.code).subscribe({
+    this.communitiesService.deleteAutonomousCommunity(this.community.code).subscribe({
       next: () => this.reference.close('deleted'),
       error: (error: unknown) => {
         this.saving.set(false);

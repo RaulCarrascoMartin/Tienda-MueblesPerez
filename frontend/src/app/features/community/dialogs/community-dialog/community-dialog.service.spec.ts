@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { of } from 'rxjs';
-import { CommunityDialogService, CommunityDialogOptions } from './community-dialog-service';
+import { CommunityDialogService, CommunityDialogOptions } from './community-dialog.service';
 
 describe('CommunityDialogService', () => {
   let openedWith:
@@ -38,5 +38,12 @@ describe('CommunityDialogService', () => {
     expect(openedWith?.width).toBe('var(--mp-sys-layout-width-5)');
     expect(openedWith?.maxWidth).toBe('92vw');
     expect(openedWith?.autoFocus).toBe('dialog');
+  });
+
+  it('uses the given width when there is one', async () => {
+    await open({ mode: 'create', width: '320px', maxWidth: '80vw' }, undefined);
+
+    expect(openedWith?.width).toBe('320px');
+    expect(openedWith?.maxWidth).toBe('80vw');
   });
 });

@@ -3,7 +3,7 @@ import { Component, inject, signal, viewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { errorMessages } from '../../../../api/api';
 import { Province } from '../../../../api/generated/model/models';
-import { ProvincesApi } from '../../../../api/provinces/provinces-api';
+import { ProvincesService } from '../../../../api/provinces/provinces.service';
 import { Dialog } from '../../../../shared/ui/components/dialog/dialog';
 import { ProvinceDelete } from '../../components/province-delete/province-delete';
 
@@ -22,7 +22,7 @@ export function provinceDeleteDialogHeading({ province }: ProvinceDeleteDialogDa
 })
 export class ProvinceDeleteDialog {
   private readonly dialogRef = inject<MatDialogRef<ProvinceDeleteDialog, boolean>>(MatDialogRef);
-  private readonly provincesApi = inject(ProvincesApi);
+  private readonly provincesService = inject(ProvincesService);
 
   protected readonly data = inject<ProvinceDeleteDialogData>(MAT_DIALOG_DATA);
   protected readonly heading = provinceDeleteDialogHeading(this.data);
@@ -39,7 +39,7 @@ export class ProvinceDeleteDialog {
   protected delete(): void {
     this.deleting.set(true);
     this.errors.set([]);
-    this.provincesApi.deleteProvince(this.data.province.code).subscribe({
+    this.provincesService.deleteProvince(this.data.province.code).subscribe({
       next: () => this.dialogRef.close(true),
       error: (error: unknown) => {
         this.deleting.set(false);

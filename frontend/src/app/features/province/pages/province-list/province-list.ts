@@ -1,9 +1,9 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
-import { AutonomousCommunitiesApi } from '../../../../api/autonomous-communities/autonomous-communities-api';
+import { AutonomousCommunitiesService } from '../../../../api/autonomous-communities/autonomous-communities.service';
 import { Province } from '../../../../api/generated/model/models';
-import { ProvincesApi } from '../../../../api/provinces/provinces-api';
+import { ProvincesService } from '../../../../api/provinces/provinces.service';
 import { Button } from '../../../../shared/ui/components/button/button';
 import { PageHeader } from '../../../../shared/ui/components/page-header/page-header';
 import { Panel } from '../../../../shared/ui/components/panel/panel';
@@ -32,8 +32,8 @@ import { Table, TableGroup } from '../../../../shared/ui/components/table/table'
   templateUrl: './province-list.html',
 })
 export class ProvinceList {
-  protected readonly provinces = inject(ProvincesApi).getProvinces();
-  protected readonly communities = inject(AutonomousCommunitiesApi).getAutonomousCommunities();
+  protected readonly provinces = inject(ProvincesService).getProvinces();
+  protected readonly communities = inject(AutonomousCommunitiesService).getAutonomousCommunities();
 
   private readonly router = inject(Router);
 

@@ -1,12 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, viewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import { errorMessages } from '../../../../api/api';
 import { Municipality, MunicipalityCreate, Province } from '../../../../api/generated/model/models';
-import { MunicipalitiesApi } from '../../../../api/municipalities/municipalities-api';
+import { MunicipalitiesService } from '../../../../api/municipalities/municipalities.service';
 import { Dialog } from '../../../../shared/ui/components/dialog/dialog';
-import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog-service';
+import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog.service';
 import { ProvinceMunicipalityForm } from '../../components/province-municipality-form/province-municipality-form';
 
 export interface ProvinceMunicipalityDialogData {
@@ -29,7 +29,7 @@ export class ProvinceMunicipalityDialog {
     inject<MatDialogRef<ProvinceMunicipalityDialog, ProvinceMunicipalityDialogResult>>(
       MatDialogRef,
     );
-  private readonly municipalitiesApi = inject(MunicipalitiesApi);
+  private readonly municipalitiesService = inject(MunicipalitiesService);
   private readonly confirmDialog = inject(ConfirmDialogService);
 
   protected readonly data = inject<ProvinceMunicipalityDialogData>(MAT_DIALOG_DATA);
@@ -40,17 +40,23 @@ export class ProvinceMunicipalityDialog {
   protected readonly errorHeading = signal('');
   protected readonly errors = signal<string[]>([]);
 
+  private readonly form = viewChild(ProvinceMunicipalityForm);
+
+  constructor() {
+    this.dialogRef.afterOpened().subscribe(() => this.form()?.focusFirstField());
+  }
+
   protected save(municipality: MunicipalityCreate): void {
     if (this.mode === 'create') {
       this.run(
-        this.municipalitiesApi.createMunicipality(municipality),
+        this.municipalitiesService.createMunicipality(municipality),
         'created',
         'No se ha podido dar de alta el municipio',
         (status) => (status === 409 ? ['Ya existe un municipio con ese código.'] : undefined),
       );
     } else {
       this.run(
-        this.municipalitiesApi.updateMunicipality(this.data.municipality!.code, municipality),
+        this.municipalitiesService.updateMunicipality(this.data.municipality!.code, municipality),
         'saved',
         'No se han podido guardar los cambios',
         (status) => (status === 409 ? ['Ya existe un municipio con ese código.'] : undefined),
@@ -72,7 +78,7 @@ export class ProvinceMunicipalityDialog {
       return;
     }
     this.run(
-      this.municipalitiesApi.deleteMunicipality(municipality.code),
+      this.municipalitiesService.deleteMunicipality(municipality.code),
       'deleted',
       'No se puede borrar el municipio',
       (status) => (status === 409 ? ['Hay direcciones que lo usan.'] : undefined),

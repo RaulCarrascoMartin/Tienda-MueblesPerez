@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { of } from 'rxjs';
-import { ProvinceMunicipalityDialogService } from './province-municipality-dialog-service';
+import { ProvinceMunicipalityDialogService } from './province-municipality-dialog.service';
 
 describe('ProvinceMunicipalityDialogService', () => {
   const province = { code: '46', name: 'Valencia/València', communityCode: '10' };
@@ -24,7 +24,7 @@ describe('ProvinceMunicipalityDialogService', () => {
     expect(await service.open({ province })).toBeUndefined();
   });
 
-  it('opens with the province and focuses the first field', async () => {
+  it('opens with the province and the focus starting in the dialog frame', async () => {
     const { open, service } = setUp(undefined);
     await service.open({ province });
 
@@ -33,7 +33,7 @@ describe('ProvinceMunicipalityDialogService', () => {
       expect.objectContaining({
         data: { province },
         ariaLabel: 'Nuevo municipio',
-        autoFocus: 'input',
+        autoFocus: 'dialog',
         maxWidth: '92vw',
       }),
     );

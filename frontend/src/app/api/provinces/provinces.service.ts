@@ -5,7 +5,7 @@ import { apiUrl } from '../api';
 import { Province, ProvinceUpdate } from '../generated/model/models';
 
 @Injectable({ providedIn: 'root' })
-export class ProvincesApi {
+export class ProvincesService {
   private readonly http = inject(HttpClient);
 
   getProvinces(): HttpResourceRef<Province[] | undefined> {

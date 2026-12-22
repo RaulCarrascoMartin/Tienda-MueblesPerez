@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { Session } from '../../../core/auth/session';
+import { SessionService } from '../../../core/auth/session.service';
 
 interface SideMenuOption {
   label: string;
@@ -71,7 +71,7 @@ const SIDE_MENU_END_OPTIONS: SideMenuOption[] = [
   styleUrl: './side-menu.scss',
 })
 export class SideMenu {
-  protected readonly session = inject(Session);
+  protected readonly sessionService = inject(SessionService);
 
   readonly sections: readonly SideMenuSection[] = SIDE_MENU_SECTIONS;
   readonly endOptions: readonly SideMenuOption[] = SIDE_MENU_END_OPTIONS;

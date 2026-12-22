@@ -23,7 +23,7 @@
               mat-list-item
               class="c-side-menu__item c-side-menu__item--disabled"
               [attr.data-testid]="option.testId"
-              disabled
+              [disabled]="true"
               title="Próximamente"
             >
               <span matListItemTitle>{{ option.label }}</span>
@@ -41,7 +41,7 @@
           mat-list-item
           class="c-side-menu__item"
           [attr.data-testid]="option.testId"
-          (click)="session.logOut()"
+          (click)="sessionService.logOut()"
         >
           <span matListItemTitle>{{ option.label }}</span>
         </button>
@@ -51,7 +51,7 @@
           mat-list-item
           class="c-side-menu__item c-side-menu__item--disabled"
           [attr.data-testid]="option.testId"
-          disabled
+          [disabled]="true"
           title="Próximamente"
         >
           <span matListItemTitle>{{ option.label }}</span>

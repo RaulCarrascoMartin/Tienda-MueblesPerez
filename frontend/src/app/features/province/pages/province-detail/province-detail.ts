@@ -15,10 +15,10 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { errorMessages } from '../../../../api/api';
-import { AutonomousCommunitiesApi } from '../../../../api/autonomous-communities/autonomous-communities-api';
+import { AutonomousCommunitiesService } from '../../../../api/autonomous-communities/autonomous-communities.service';
 import { Municipality, Province } from '../../../../api/generated/model/models';
-import { MunicipalitiesApi } from '../../../../api/municipalities/municipalities-api';
-import { ProvincesApi } from '../../../../api/provinces/provinces-api';
+import { MunicipalitiesService } from '../../../../api/municipalities/municipalities.service';
+import { ProvincesService } from '../../../../api/provinces/provinces.service';
 import { Button } from '../../../../shared/ui/components/button/button';
 import { PageHeader } from '../../../../shared/ui/components/page-header/page-header';
 import { Panel } from '../../../../shared/ui/components/panel/panel';
@@ -29,11 +29,11 @@ import { SearchField } from '../../../../shared/ui/components/search-field/searc
 import { StateMessage } from '../../../../shared/ui/components/state-message/state-message';
 import { Column } from '../../../../shared/ui/components/table/column';
 import { Table } from '../../../../shared/ui/components/table/table';
-import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog-service';
+import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog.service';
 import { ProvinceForm } from '../../components/province-form/province-form';
-import { ProvinceDeleteDialogService } from '../../dialogs/province-delete-dialog/province-delete-dialog-service';
+import { ProvinceDeleteDialogService } from '../../dialogs/province-delete-dialog/province-delete-dialog.service';
 import { ProvinceMunicipalityDialogResult } from '../../dialogs/province-municipality-dialog/province-municipality-dialog';
-import { ProvinceMunicipalityDialogService } from '../../dialogs/province-municipality-dialog/province-municipality-dialog-service';
+import { ProvinceMunicipalityDialogService } from '../../dialogs/province-municipality-dialog/province-municipality-dialog.service';
 import type { CanLeave } from '../province.routes';
 
 const MUNICIPALITY_MESSAGES: Record<ProvinceMunicipalityDialogResult, string> = {
@@ -66,7 +66,7 @@ export class ProvinceDetail implements CanLeave {
   private readonly injector = inject(Injector);
   private readonly snackBar = inject(MatSnackBar);
   private readonly confirmDialog = inject(ConfirmDialogService);
-  private readonly provincesApi = inject(ProvincesApi);
+  private readonly provincesService = inject(ProvincesService);
   private readonly deleteDialog = inject(ProvinceDeleteDialogService);
   private readonly municipalityDialog = inject(ProvinceMunicipalityDialogService);
 
@@ -75,9 +75,9 @@ export class ProvinceDetail implements CanLeave {
     { initialValue: '' },
   );
 
-  protected readonly province = this.provincesApi.getProvince(this.code);
-  protected readonly communities = inject(AutonomousCommunitiesApi).getAutonomousCommunities();
-  protected readonly municipalities = inject(MunicipalitiesApi).getMunicipalities(this.code);
+  protected readonly province = this.provincesService.getProvince(this.code);
+  protected readonly communities = inject(AutonomousCommunitiesService).getAutonomousCommunities();
+  protected readonly municipalities = inject(MunicipalitiesService).getMunicipalities(this.code);
 
   protected readonly current = linkedSignal<Province | undefined>(() =>
     this.province.hasValue() ? this.province.value() : undefined,
@@ -151,7 +151,7 @@ export class ProvinceDetail implements CanLeave {
     this.saving.set(true);
     this.errors.set([]);
     const previousCode = this.code();
-    this.provincesApi.updateProvince(previousCode, { code, name, communityCode }).subscribe({
+    this.provincesService.updateProvince(previousCode, { code, name, communityCode }).subscribe({
       next: (province) => {
         this.saving.set(false);
         this.current.set(province);

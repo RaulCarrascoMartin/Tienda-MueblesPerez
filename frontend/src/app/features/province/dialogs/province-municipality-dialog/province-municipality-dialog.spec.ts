@@ -2,8 +2,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { NEVER } from 'rxjs';
-import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog-service';
+import { NEVER, Subject } from 'rxjs';
+import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog.service';
 import {
   ProvinceMunicipalityDialog,
   ProvinceMunicipalityDialogData,
@@ -16,10 +16,12 @@ describe('ProvinceMunicipalityDialog', () => {
   let fixture: ComponentFixture<ProvinceMunicipalityDialog>;
   let host: HTMLElement;
   let httpTesting: HttpTestingController;
+  let opened: Subject<void>;
   let close: ReturnType<typeof vi.fn>;
   let confirm: ReturnType<typeof vi.fn>;
 
   async function render(data: ProvinceMunicipalityDialogData, confirmed = true): Promise<void> {
+    opened = new Subject<void>();
     close = vi.fn();
     confirm = vi.fn().mockResolvedValue(confirmed);
     TestBed.configureTestingModule({
@@ -27,7 +29,10 @@ describe('ProvinceMunicipalityDialog', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: MAT_DIALOG_DATA, useValue: data },
-        { provide: MatDialogRef, useValue: { close, keydownEvents: () => NEVER } },
+        {
+          provide: MatDialogRef,
+          useValue: { close, keydownEvents: () => NEVER, afterOpened: () => opened },
+        },
         { provide: ConfirmDialogService, useValue: { open: confirm } },
       ],
     });
@@ -49,6 +54,15 @@ describe('ProvinceMunicipalityDialog', () => {
     field.dispatchEvent(new Event('input'));
     await fixture.whenStable();
   }
+
+  it('focuses the first field once opened', async () => {
+    await render({ province });
+    document.body.appendChild(fixture.nativeElement);
+
+    opened.next();
+
+    expect(document.activeElement).toBe(host.querySelector('input'));
+  });
 
   it('creates a municipality and closes', async () => {
     await render({ province });

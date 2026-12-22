@@ -14,7 +14,7 @@
 ## Funcionalidad
 - **Edición:** código, nombre y comunidad autónoma, con «Guardar»; «Borrar la provincia»; lista de municipios (código y nombre) con buscador y «Nuevo municipio».
 - **Creación:** código, nombre y comunidad autónoma («Elige una»), con «Dar de alta la provincia» y «Cancelar».
-- **Borrado:** código, provincia y comunidad autónoma, la nota «Solo se puede borrar si no tiene municipios.», «Cancelar» y «Aceptar».
+- **Borrado:** código, provincia y comunidad autónoma, la nota «Solo se puede borrar si no tiene municipios.», «Cancelar» y «Borrar».
 - Los tres campos son obligatorios. Los municipios tienen buscador y no tienen paginación.
 
 ## Distribución
@@ -29,12 +29,13 @@
 | Parte | Con qué se hace | Colores | Texto y medidas |
 |---|---|---|---|
 | Título | `mp-page-header`, `h1` | texto `gray-1` | `font-serif`, `font-size-8`, peso 500 |
-| Paneles | `mp-panel` | fondo `white-8`, borde `gray-7` | radio `border-radius-4`, relleno `padding-6`, sin sombra |
+| Paneles | `mp-panel` | los de `tema.md` | radio `border-radius-4`, sombra en la posición 2, contenido sin relleno |
 | Campos | `mp-edit-field`; la comunidad, desplegable de Material | borde `gray-5`; con error `danger-3` | `font-size-3` |
 | Código en edición | etiqueta y texto | etiqueta `gray-4` | valor `font-size-5`, peso 700 |
 | «Guardar», «Dar de alta…», «Nuevo municipio» (icono `add`) | botón principal | fondo `primary-3`, hover `primary-2`, texto `white-9` | `font-size-3`, peso 600 |
-| «Borrar la provincia» (cabecera, icono `delete`), «Cancelar» del alta | botón secundario | fondo `alternative-8`, hover `alternative-7`, texto `gray-1` | igual |
-| «Cancelar» y «Aceptar» del borrado | botón terciario y botón principal peligroso | los de `tema.md` | igual |
+| «Borrar la provincia» (cabecera, icono `delete`) | botón secundario peligroso | los de `tema.md` | igual |
+| «Cancelar» del alta | botón secundario normal | los de `tema.md` | igual |
+| «Cancelar» y «Borrar» del borrado | botón secundario y botón principal peligroso | los de `tema.md` | igual |
 | Buscador de municipios | `mp-search-field` | como en el listado de provincias | como en el listado de provincias |
 | Municipios | `h2` y tabla | cabecera `alternative-9`; hover de fila `alternative-9`; código `gray-4` | `h2` en `font-serif`, `font-size-6`; filas `padding-2` por `padding-6` |
 | Error al borrar | icono y texto dentro del diálogo, encima de los botones | fondo neutro, línea `gray-8`, icono `danger-4`, título `danger-2`, mensaje `gray-4` | mensaje `font-size-2` |

@@ -10,7 +10,7 @@ import { ERROR_MESSAGES } from '../../../../shared/ui/components/resource/error-
 import {
   CommunityDialogService,
   CommunityDialogOptions,
-} from '../../dialogs/community-dialog/community-dialog-service';
+} from '../../dialogs/community-dialog/community-dialog.service';
 import { CommunityList } from './community-list';
 
 const COMMUNITIES: AutonomousCommunity[] = [

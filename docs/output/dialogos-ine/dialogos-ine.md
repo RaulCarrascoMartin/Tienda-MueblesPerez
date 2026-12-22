@@ -13,7 +13,7 @@
 | Editar comunidad | una fila de su listado | código, nombre | «Guardar», «Borrar la comunidad», ✕ |
 | Nuevo municipio | «Nuevo municipio», en el detalle de provincia | provincia (solo lectura), código, nombre | «Dar de alta el municipio», «Cancelar» |
 | Editar municipio | una fila de municipios | provincia (solo lectura), código, nombre | «Guardar», «Borrar el municipio», ✕ |
-| Borrar comunidad o municipio | «Borrar…» en la edición | código, provincia (municipio), nombre y nota | «Cancelar», «Aceptar» |
+| Borrar comunidad o municipio | «Borrar…» en la edición | código, provincia (municipio), nombre y nota | «Cancelar», «Borrar» |
 
 - Todos los campos son obligatorios.
 - El alta y la edición de provincia son pantallas, no diálogos; su borrado es un diálogo (#42): ver `detalle-provincia.md`.
@@ -32,8 +32,10 @@
 | Título | `h2` | texto `gray-1` | `font-serif`, `font-size-6` |
 | Datos de solo lectura | etiqueta y valor en los extremos | etiqueta `gray-4` | `font-size-3` |
 | Campos | `mp-edit-field`; la comunidad, desplegable de Material | borde `gray-5`; con error `danger-3` | `font-size-3`, 48 px de alto |
-| «Guardar», «Dar de alta…», «Aceptar» | botón principal | fondo `primary-3`, hover `primary-2`, texto `white-9` | `font-size-3`, peso 600 |
-| «Cancelar», «Borrar…» (icono `delete`) | botón secundario | fondo `alternative-8`, hover `alternative-7`, texto `gray-1` | igual |
+| «Guardar», «Dar de alta…» | botón principal | fondo `primary-3`, hover `primary-2`, texto `white-9` | `font-size-3`, peso 600 |
+| «Borrar» de la confirmación | botón principal peligroso | los de `tema.md` | igual |
+| «Cancelar» | botón secundario normal | los de `tema.md` | igual |
+| «Borrar…» (icono `delete`) | botón secundario peligroso | los de `tema.md` | igual |
 | ✕ (icono `close`) | botón de icono con nombre «Cerrar» | texto `gray-3`, hover `alternative-9` | `width-11` |
 | Error al borrar | icono y texto | línea `gray-8`, icono `danger-4`, título `danger-2`, mensaje `gray-4` | mensaje `font-size-2` |
 
@@ -64,7 +66,7 @@
 | Diálogo modal | Las pantallas propias quedaban casi vacías | Pantalla aparte |
 | Versión compacta | La eligió el usuario; mantiene la tarjeta ya aprobada | Cabecera y pie separados; dos columnas |
 | Alta y edición de provincia sin diálogo | Con sus municipios la pantalla no queda vacía | Pasarlos también a diálogo |
-| «Cancelar» y «Aceptar» al borrar | Lo pide `diseno.md` | «Borrar…» y «Volver» |
+| «Cancelar» y «Borrar» al borrar | Lo pide `diseno.md` | «Aceptar»; «Borrar…» y «Volver» |
 | Municipio: la confirmación es el diálogo genérico y el error al borrar sale en el diálogo de edición (#34) | La confirmación devuelve `Promise<boolean>`, como pide `diseno.md`, y se reutiliza `mp-confirm-dialog` | Cambiar el contenido del mismo diálogo |
 
 ## Pendiente

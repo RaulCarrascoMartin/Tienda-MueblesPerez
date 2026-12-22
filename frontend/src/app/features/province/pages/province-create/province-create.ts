@@ -2,12 +2,12 @@ import { Component, inject, signal, viewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { errorMessages } from '../../../../api/api';
-import { AutonomousCommunitiesApi } from '../../../../api/autonomous-communities/autonomous-communities-api';
+import { AutonomousCommunitiesService } from '../../../../api/autonomous-communities/autonomous-communities.service';
 import { Province } from '../../../../api/generated/model/models';
-import { ProvincesApi } from '../../../../api/provinces/provinces-api';
+import { ProvincesService } from '../../../../api/provinces/provinces.service';
 import { PageHeader } from '../../../../shared/ui/components/page-header/page-header';
 import { Resource } from '../../../../shared/ui/components/resource/resource';
-import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog-service';
+import { ConfirmDialogService } from '../../../../shared/ui/dialogs/confirm-dialog/confirm-dialog.service';
 import { ProvinceForm } from '../../components/province-form/province-form';
 import type { CanLeave } from '../province.routes';
 
@@ -17,12 +17,12 @@ import type { CanLeave } from '../province.routes';
   host: { '(window:beforeunload)': 'warnOnUnload($event)' },
 })
 export class ProvinceCreate implements CanLeave {
-  private readonly provincesApi = inject(ProvincesApi);
+  private readonly provincesService = inject(ProvincesService);
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
   private readonly confirmDialog = inject(ConfirmDialogService);
 
-  protected readonly communities = inject(AutonomousCommunitiesApi).getAutonomousCommunities();
+  protected readonly communities = inject(AutonomousCommunitiesService).getAutonomousCommunities();
   protected readonly empty: Province = { code: '', name: '', communityCode: '' };
   protected readonly saving = signal(false);
   protected readonly errors = signal<string[]>([]);
@@ -51,7 +51,7 @@ export class ProvinceCreate implements CanLeave {
   protected create(province: Province): void {
     this.saving.set(true);
     this.errors.set([]);
-    this.provincesApi.createProvince(province).subscribe({
+    this.provincesService.createProvince(province).subscribe({
       next: () => {
         this.created = true;
         this.snackBar.open('Provincia dada de alta', undefined, { duration: 4000 });

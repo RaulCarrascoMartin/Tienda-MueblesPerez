@@ -7,6 +7,10 @@
   --province-delete-actions-gap: var(--mp-sys-padding-3);
   --province-delete-label-color: var(--mp-sys-color-gray-4);
   --province-delete-value-font-weight: 600;
+  --province-delete-row-padding: var(--mp-sys-padding-2);
+  --province-delete-row-border: var(--mp-sys-border-width-1) solid var(--mp-sys-color-gray-8);
+  --province-delete-font-size: var(--mp-sys-font-size-3);
+  --province-delete-note-font-size: var(--mp-sys-font-size-2);
 
   display: flex;
   flex-direction: column;
@@ -22,6 +26,14 @@
     display: flex;
     justify-content: space-between;
     gap: var(--province-delete-gap);
+    font-size: var(--province-delete-font-size);
+    padding-block: var(--province-delete-row-padding);
+    border-bottom: var(--province-delete-row-border);
+  }
+
+  &__note {
+    font-size: var(--province-delete-note-font-size);
+    color: var(--province-delete-label-color);
   }
 
   &__label {
@@ -30,6 +42,7 @@
 
   &__value {
     font-weight: var(--province-delete-value-font-weight);
+    text-align: end;
   }
 
   &__actions {

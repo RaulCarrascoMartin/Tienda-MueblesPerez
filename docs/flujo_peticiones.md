@@ -9,7 +9,7 @@ Cómo viaja cada petición desde la web hasta la base de datos y cómo vuelve. D
 | Backend de territorio (comunidades, provincias y municipios) | Hecho: 15 peticiones. Los tres códigos se pueden cambiar al editar |
 | Web (Angular) | Hecha para territorio: usa 13 de las 15 peticiones (ver el índice). Las pantallas son `/provincias`, `/provincias/nueva`, `/provincias/:code` y `/provincias/comunidades` |
 | `GET /api/hola` | Está en el contrato, pero no tiene controlador: responde **404** |
-| Inicio de sesión | Simulado: `Session` guarda el nombre sin llamar al backend |
+| Inicio de sesión | Simulado: `SessionService` guarda el nombre sin llamar al backend |
 | Seguridad (permisos) | No hay. Cualquiera puede crear, cambiar y borrar, aunque el contrato diga «solo trabajadores» |
 
 ## Lo que hace hoy la web
@@ -27,9 +27,9 @@ flowchart LR
         CD["CommunityDialog"]
     end
     subgraph API["frontend/src/app/api/"]
-        A1["AutonomousCommunitiesApi"]
-        A2["ProvincesApi"]
-        A3["MunicipalitiesApi"]
+        A1["AutonomousCommunitiesService"]
+        A2["ProvincesService"]
+        A3["MunicipalitiesService"]
     end
     PL --> A2
     PL --> A1
@@ -42,7 +42,7 @@ flowchart LR
     CL --> A1
     CD --> A1
     A1 & A2 & A3 --> B["/api/... → backend"]
-    U[Persona] --> G["Login /login"] --> S["Session<br/>(sin backend)"]
+    U[Persona] --> G["Login /login"] --> S["SessionService<br/>(sin backend)"]
 ```
 
 ## Camino común de todas las peticiones
@@ -119,14 +119,14 @@ En la web, `errorMessages()` (`frontend/src/app/api/api.ts`) saca el texto: prim
 | 2 | `GET /api/autonomous-communities/{code}` | Ver una comunidad | 200, 400, 404 | Nadie (el servicio tiene el método, pero ninguna pantalla lo usa) |
 | 3 | `POST /api/autonomous-communities` | Crear comunidad | 201, 400, 409 | `CommunityDialog`, «Dar de alta la comunidad» |
 | 4 | `PUT /api/autonomous-communities/{code}` | Cambiar comunidad (también el código) | 200, 400, 404, 409 | `CommunityDialog`, «Guardar» |
-| 5 | `DELETE /api/autonomous-communities/{code}` | Borrar comunidad | 204, 400, 404, 409 | `CommunityDialog`, «Aceptar» en la confirmación |
+| 5 | `DELETE /api/autonomous-communities/{code}` | Borrar comunidad | 204, 400, 404, 409 | `CommunityDialog`, «Borrar» en la confirmación |
 | 6 | `GET /api/provinces` | Listar provincias | 200, 400 | `ProvinceList` (sin filtro) |
 | 7 | `GET /api/provinces/{code}` | Ver una provincia | 200, 400, 404 | `ProvinceDetail` |
 | 8 | `POST /api/provinces` | Crear provincia | 201, 400, 409, 422 | `ProvinceCreate`, «Dar de alta» |
 | 9 | `PUT /api/provinces/{code}` | Cambiar provincia (también el código) | 200, 400, 404, 409, 422 | `ProvinceDetail`, «Aceptar» en la confirmación de «Guardar» |
-| 10 | `DELETE /api/provinces/{code}` | Borrar provincia | 204, 400, 404, 409 | `ProvinceDeleteDialog`, «Aceptar» |
+| 10 | `DELETE /api/provinces/{code}` | Borrar provincia | 204, 400, 404, 409 | `ProvinceDeleteDialog`, «Borrar» |
 | 11 | `GET /api/municipalities?provinceCode=` | Listar municipios | 200, 400 | `ProvinceDetail` |
-| 12 | `GET /api/municipalities/{code}` | Ver un municipio | 200, 400, 404 | Nadie (no hay método en `MunicipalitiesApi`) |
+| 12 | `GET /api/municipalities/{code}` | Ver un municipio | 200, 400, 404 | Nadie (no hay método en `MunicipalitiesService`) |
 | 13 | `POST /api/municipalities` | Crear municipio | 201, 400, 409, 422 | `ProvinceMunicipalityDialog` (alta) |
 | 14 | `PUT /api/municipalities/{code}` | Cambiar municipio (también el código) | 200, 400, 404, 409, 422 | `ProvinceMunicipalityDialog` (edición) |
 | 15 | `DELETE /api/municipalities/{code}` | Borrar municipio | 204, 400, 404 (el contrato añade 409) | `ProvinceMunicipalityDialog`, tras el `ConfirmDialog` |

@@ -27,12 +27,12 @@ frontend/
 - Idioma, con el criterio de `AGENTS.md`:
   - En español va todo lo que ve cualquier usuario de la web, sea cliente o trabajador, incluidas las URL del navegador: `/tienda/productos`, `/panel/pedidos/:id`.
   - En inglés va lo que solo ve quien lee el código: carpetas, ficheros, clases, clases CSS y los endpoints de la API (`/api/...`).
-- Las carpetas van en singular y en kebab-case, salvo las que agrupan elementos del mismo tipo (`components/`, `dialogs/`, `layouts/`, `pages/`); las URL, en kebab-case. La carpeta no tiene por qué llamarse como la URL: `features/product/` puede servir la ruta `productos`.
+- Las carpetas van en singular y en kebab-case, salvo las que agrupan elementos del mismo tipo (`components/`, `dialogs/`, `layouts/`, `pages/`) y las de `api/`, que se llaman como su controller (`ProvincesController` → `provinces/`); las URL, en kebab-case. La carpeta no tiene por qué llamarse como la URL: `features/product/` puede servir la ruta `productos`.
 - Los componentes se nombran por lo que hacen, de forma descriptiva. Si se reutilizan para varias cosas, el nombre es general: `icon-button` y no `close-button` si también sirve para abrir.
 
 ## `app.config.ts`
 - `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)` y `provideHttpClient()`.
-  - De momento sin `withInterceptors([authInterceptor])`: la sesión de `core/auth/session.ts` es simulada y no hace llamadas HTTP; el interceptor llega con el issue de login real.
+  - De momento sin `withInterceptors([authInterceptor])`: la sesión de `core/auth/session.service.ts` es simulada y no hace llamadas HTTP; el interceptor llega con el issue de login real.
 - `LOCALE_ID` = `es-ES` y `DEFAULT_CURRENCY_CODE` = `EUR`, con `registerLocaleData(localeEs)`.
 - `ERROR_MESSAGES` = `errorMessages` de `api/api.ts`, para que `mp-resource` enseñe los mensajes de error (ver `shared.md`).
 

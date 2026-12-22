@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Header } from './header';
-import { Session } from '../../../core/auth/session';
+import { SessionService } from '../../../core/auth/session.service';
 
 @Component({ template: '' })
 class LoginStub {}
@@ -31,7 +31,7 @@ describe('Header', () => {
     const host = fixture.nativeElement as HTMLElement;
     expect(host.querySelector('.c-header__user')).toBeNull();
 
-    TestBed.inject(Session).logIn('Ana García');
+    TestBed.inject(SessionService).logIn('Ana García');
     fixture.detectChanges();
 
     expect(host.querySelector('.c-header__user')).not.toBeNull();
@@ -41,7 +41,7 @@ describe('Header', () => {
     const fixture = TestBed.createComponent(Header);
     fixture.detectChanges();
 
-    TestBed.inject(Session).logIn('Ana García');
+    TestBed.inject(SessionService).logIn('Ana García');
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
@@ -53,7 +53,7 @@ describe('Header', () => {
     const fixture = TestBed.createComponent(Header);
     fixture.detectChanges();
 
-    TestBed.inject(Session).logIn('ana');
+    TestBed.inject(SessionService).logIn('ana');
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
@@ -64,8 +64,8 @@ describe('Header', () => {
     const fixture = TestBed.createComponent(Header);
     fixture.detectChanges();
 
-    const session = TestBed.inject(Session);
-    session.logIn('Ana García');
+    const sessionService = TestBed.inject(SessionService);
+    sessionService.logIn('Ana García');
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
@@ -81,13 +81,13 @@ describe('Header', () => {
 
     items[0].click();
     fixture.detectChanges();
-    expect(session.username()).toBe('Ana García');
+    expect(sessionService.username()).toBe('Ana García');
 
     items[1].click();
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(session.username()).toBeNull();
+    expect(sessionService.username()).toBeNull();
     expect(TestBed.inject(Router).url).toBe('/login');
   });
 });

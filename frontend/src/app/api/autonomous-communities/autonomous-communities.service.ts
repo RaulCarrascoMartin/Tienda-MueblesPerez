@@ -5,7 +5,7 @@ import { apiUrl } from '../api';
 import { AutonomousCommunity, AutonomousCommunityUpdate } from '../generated/model/models';
 
 @Injectable({ providedIn: 'root' })
-export class AutonomousCommunitiesApi {
+export class AutonomousCommunitiesService {
   private readonly http = inject(HttpClient);
 
   getAutonomousCommunities(): HttpResourceRef<AutonomousCommunity[] | undefined> {

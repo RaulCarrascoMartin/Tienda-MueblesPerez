@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Login } from './login';
-import { Session } from '../../../core/auth/session';
+import { SessionService } from '../../../core/auth/session.service';
 
 @Component({ template: '' })
 class ProvinceListStub {}
@@ -32,7 +32,7 @@ describe('Login', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(TestBed.inject(Session).username()).toBe('ana@example.com');
+    expect(TestBed.inject(SessionService).username()).toBe('ana@example.com');
     expect(TestBed.inject(Router).url).toBe('/provincias');
   });
 });

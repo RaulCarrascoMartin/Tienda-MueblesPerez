@@ -30,7 +30,7 @@ export class ProvinceMunicipalityDialogService {
       width: width ?? 'var(--mp-sys-layout-width-5)',
       maxWidth: maxWidth ?? '92vw',
       ariaLabel: municipalityDialogHeading(data),
-      autoFocus: 'input',
+      autoFocus: 'dialog',
     });
     return firstValueFrom(reference.afterClosed());
   }

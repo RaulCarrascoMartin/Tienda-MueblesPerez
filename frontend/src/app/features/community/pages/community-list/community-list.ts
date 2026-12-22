@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AutonomousCommunity } from '../../../../api/generated/model/models';
-import { AutonomousCommunitiesApi } from '../../../../api/autonomous-communities/autonomous-communities-api';
+import { AutonomousCommunitiesService } from '../../../../api/autonomous-communities/autonomous-communities.service';
 import { Button } from '../../../../shared/ui/components/button/button';
 import { PageHeader } from '../../../../shared/ui/components/page-header/page-header';
 import { Panel } from '../../../../shared/ui/components/panel/panel';
@@ -15,7 +15,7 @@ import {
   CommunityDialogOptions,
   CommunityDialogResult,
   CommunityDialogService,
-} from '../../dialogs/community-dialog/community-dialog-service';
+} from '../../dialogs/community-dialog/community-dialog.service';
 
 @Component({
   imports: [
@@ -32,11 +32,11 @@ import {
   templateUrl: './community-list.html',
 })
 export class CommunityList {
-  private readonly communitiesApi = inject(AutonomousCommunitiesApi);
+  private readonly communitiesService = inject(AutonomousCommunitiesService);
   private readonly communityDialogs = inject(CommunityDialogService);
   private readonly snackBar = inject(MatSnackBar);
 
-  protected readonly communities = this.communitiesApi.getAutonomousCommunities();
+  protected readonly communities = this.communitiesService.getAutonomousCommunities();
 
   protected readonly sorted = computed<AutonomousCommunity[]>(() =>
     this.communities.hasValue()

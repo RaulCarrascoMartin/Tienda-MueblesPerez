@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { of } from 'rxjs';
-import { ConfirmDialogService } from './confirm-dialog-service';
+import { ConfirmDialogService } from './confirm-dialog.service';
 
 describe('ConfirmDialogService', () => {
   function open(result: unknown, openDialogs: unknown[] = []): Promise<boolean> {
