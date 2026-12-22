@@ -1,6 +1,6 @@
 # Capa controller
 
-Capa de entrada HTTP del módulo: `catalog.internal.controller`. Ver el mapa de paquetes y las reglas entre módulos en `arquitectura.md`.
+Capa de entrada HTTP del módulo: `catalog.internal.controller`, con cada controlador en la subcarpeta de su modelo. Ver el mapa de paquetes y las reglas entre módulos en `arquitectura.md`.
 
 ## DTOs
 - Los controladores y las APIs públicas de los módulos (`<Nombre>Module`) reciben y devuelven DTOs, nunca modelos de dominio ni entidades JPA.

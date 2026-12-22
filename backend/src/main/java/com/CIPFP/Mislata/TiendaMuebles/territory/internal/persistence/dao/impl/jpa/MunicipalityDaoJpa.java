@@ -18,7 +18,7 @@ public class MunicipalityDaoJpa implements MunicipalityDao {
 	@Override
 	public Optional<MunicipalityEntity> findById(String code) {
 		return entityManager
-				.createQuery("select m from MunicipalityEntity m join fetch m.province where m.code = :code",
+				.createQuery("select m from MunicipalityEntity m join fetch m.province p join fetch p.autonomousCommunity where m.code = :code",
 						MunicipalityEntity.class)
 				.setParameter("code", code)
 				.getResultStream()
@@ -29,7 +29,7 @@ public class MunicipalityDaoJpa implements MunicipalityDao {
 	public List<MunicipalityEntity> findByProvinceCodeOrderedByName(String provinceCode) {
 		return entityManager
 				.createQuery("select m from MunicipalityEntity m join fetch m.province p "
-						+ "where p.code = :provinceCode order by m.name", MunicipalityEntity.class)
+						+ "join fetch p.autonomousCommunity where p.code = :provinceCode order by m.name", MunicipalityEntity.class)
 				.setParameter("provinceCode", provinceCode)
 				.getResultList();
 	}

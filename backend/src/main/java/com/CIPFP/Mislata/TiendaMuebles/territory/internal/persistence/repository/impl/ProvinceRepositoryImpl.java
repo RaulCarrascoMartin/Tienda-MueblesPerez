@@ -49,7 +49,7 @@ public class ProvinceRepositoryImpl implements ProvinceRepository {
 
 	@Override
 	public Province createProvince(Province province) {
-		ProvinceEntity entity = mapper.toNewEntity(province, loadCommunity(province.autonomousCommunityCode()));
+		ProvinceEntity entity = mapper.toNewEntity(province, loadCommunity(province.autonomousCommunity().code()));
 		provinceDao.insert(entity);
 		provinceDao.flush();
 		return mapper.toModel(entity);
@@ -58,7 +58,7 @@ public class ProvinceRepositoryImpl implements ProvinceRepository {
 	@Override
 	public Province updateProvince(Province province) {
 		ProvinceEntity entity = loadProvince(province.code());
-		mapper.updateManagedEntity(entity, province, loadCommunity(province.autonomousCommunityCode()));
+		mapper.updateManagedEntity(entity, province, loadCommunity(province.autonomousCommunity().code()));
 		provinceDao.flush();
 		return mapper.toModel(entity);
 	}

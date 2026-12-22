@@ -16,10 +16,10 @@ public class TerritoryDtoMapper {
 	}
 
 	public ProvinceDto toDto(Province model) {
-		return new ProvinceDto(model.code().value(), model.name(), model.autonomousCommunityCode().value());
+		return new ProvinceDto(model.code().value(), model.name(), model.autonomousCommunity().code().value());
 	}
 
 	public MunicipalityDto toDto(Municipality model) {
-		return new MunicipalityDto(model.code().value(), model.name(), model.provinceCode().value());
+		return new MunicipalityDto(model.code().value(), model.name(), model.province().code().value());
 	}
 }

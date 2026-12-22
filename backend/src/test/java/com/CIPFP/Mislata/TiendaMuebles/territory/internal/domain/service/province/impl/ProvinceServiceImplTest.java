@@ -1,4 +1,4 @@
-package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.province;
+package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.province.impl;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -36,7 +36,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class ProvinceServiceImplTest {
 
 	private static final AutonomousCommunity VALENCIA_COMMUNITY = new AutonomousCommunity(new AutonomousCommunityCode("10"), "Comunitat Valenciana");
-	private static final Province VALENCIA_PROVINCE = new Province(new ProvinceCode("46"), "Valencia/València", new AutonomousCommunityCode("10"));
+	private static final AutonomousCommunity ANDALUSIA = new AutonomousCommunity(new AutonomousCommunityCode("01"), "Andalucía");
+	private static final Province VALENCIA_PROVINCE = new Province(new ProvinceCode("46"), "Valencia/València", VALENCIA_COMMUNITY);
 
 	@Mock
 	private AutonomousCommunityRepository autonomousCommunityRepository;
@@ -53,7 +54,7 @@ class ProvinceServiceImplTest {
 	@Test
 	@DisplayName("findProvinces sin comunidad devuelve todas las provincias")
 	void findProvincesWithoutCommunityReturnsAll() {
-		List<Province> provinces = List.of(new Province(new ProvinceCode("46"), "Valencia/València", new AutonomousCommunityCode("10")));
+		List<Province> provinces = List.of(new Province(new ProvinceCode("46"), "Valencia/València", VALENCIA_COMMUNITY));
 		when(provinceRepository.findAllProvinces()).thenReturn(provinces);
 
 		assertThat(service.findProvinces(null)).isEqualTo(provinces);
@@ -64,7 +65,7 @@ class ProvinceServiceImplTest {
 	@Test
 	@DisplayName("findProvinces con comunidad filtra por ella")
 	void findProvincesWithCommunityFilters() {
-		List<Province> provinces = List.of(new Province(new ProvinceCode("46"), "Valencia/València", new AutonomousCommunityCode("10")));
+		List<Province> provinces = List.of(new Province(new ProvinceCode("46"), "Valencia/València", VALENCIA_COMMUNITY));
 		when(provinceRepository.findProvincesByAutonomousCommunityCode(new AutonomousCommunityCode("10"))).thenReturn(provinces);
 
 		assertThat(service.findProvinces(new AutonomousCommunityCode("10"))).isEqualTo(provinces);
@@ -81,7 +82,7 @@ class ProvinceServiceImplTest {
 	@Test
 	@DisplayName("getProvince devuelve la provincia si existe")
 	void getProvinceReturnsExistingProvince() {
-		Province province = new Province(new ProvinceCode("46"), "Valencia/València", new AutonomousCommunityCode("10"));
+		Province province = new Province(new ProvinceCode("46"), "Valencia/València", VALENCIA_COMMUNITY);
 		when(provinceRepository.findProvinceByCode(new ProvinceCode("46"))).thenReturn(Optional.of(province));
 
 		assertThat(service.getProvince(new ProvinceCode("46"))).isEqualTo(province);
@@ -128,10 +129,10 @@ class ProvinceServiceImplTest {
 	@Test
 	@DisplayName("updateProvince permite cambiar de comunidad si la nueva existe")
 	void updateProvinceCanMoveToAnotherCommunity() {
-		Province moved = new Province(new ProvinceCode("46"), "Valencia/València", new AutonomousCommunityCode("01"));
+		Province moved = new Province(new ProvinceCode("46"), "Valencia/València", ANDALUSIA);
 		when(provinceRepository.findProvinceByCode(new ProvinceCode("46"))).thenReturn(Optional.of(VALENCIA_PROVINCE));
 		when(autonomousCommunityRepository.findAutonomousCommunityByCode(new AutonomousCommunityCode("01")))
-				.thenReturn(Optional.of(new AutonomousCommunity(new AutonomousCommunityCode("01"), "Andalucía")));
+				.thenReturn(Optional.of(ANDALUSIA));
 		when(provinceRepository.updateProvince(moved)).thenReturn(moved);
 
 		assertThat(service.updateProvince(new ProvinceCode("46"), new ProvinceCode("46"), "Valencia/València", new AutonomousCommunityCode("01"))).isEqualTo(moved);
@@ -189,13 +190,13 @@ class ProvinceServiceImplTest {
 	@DisplayName("updateProvince con un código nuevo cambia la clave y renumera los municipios")
 	void updateProvinceChangesCodeAndRenumbersMunicipalities() {
 		ProvinceCode newCode = new ProvinceCode("99");
-		Province changed = new Province(newCode, "Valencia", new AutonomousCommunityCode("10"));
+		Province changed = new Province(newCode, "Valencia", VALENCIA_COMMUNITY);
 		when(provinceRepository.findProvinceByCode(new ProvinceCode("46"))).thenReturn(Optional.of(VALENCIA_PROVINCE));
 		when(provinceRepository.findProvinceByCode(newCode)).thenReturn(Optional.empty());
 		when(autonomousCommunityRepository.findAutonomousCommunityByCode(new AutonomousCommunityCode("10"))).thenReturn(Optional.of(VALENCIA_COMMUNITY));
 		when(municipalityRepository.findMunicipalitiesByProvinceCode(new ProvinceCode("46"))).thenReturn(List.of(
-				new Municipality(new MunicipalityCode("46017"), "Alzira", new ProvinceCode("46")),
-				new Municipality(new MunicipalityCode("46250"), "València", new ProvinceCode("46"))));
+				new Municipality(new MunicipalityCode("46017"), "Alzira", VALENCIA_PROVINCE),
+				new Municipality(new MunicipalityCode("46250"), "València", VALENCIA_PROVINCE)));
 		when(provinceRepository.updateProvince(changed)).thenReturn(changed);
 
 		assertThat(service.updateProvince(new ProvinceCode("46"), newCode, "Valencia", new AutonomousCommunityCode("10"))).isEqualTo(changed);
@@ -212,7 +213,7 @@ class ProvinceServiceImplTest {
 		ProvinceCode newCode = new ProvinceCode("03");
 		when(provinceRepository.findProvinceByCode(new ProvinceCode("46"))).thenReturn(Optional.of(VALENCIA_PROVINCE));
 		when(provinceRepository.findProvinceByCode(newCode))
-				.thenReturn(Optional.of(new Province(newCode, "Alicante/Alacant", new AutonomousCommunityCode("10"))));
+				.thenReturn(Optional.of(new Province(newCode, "Alicante/Alacant", VALENCIA_COMMUNITY)));
 
 		assertThatThrownBy(() -> service.updateProvince(new ProvinceCode("46"), newCode, "X", new AutonomousCommunityCode("10")))
 				.isInstanceOf(TerritoryCodeAlreadyExistsException.class);

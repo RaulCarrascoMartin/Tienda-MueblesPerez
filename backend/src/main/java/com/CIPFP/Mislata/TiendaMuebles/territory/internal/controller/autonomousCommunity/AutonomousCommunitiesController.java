@@ -1,4 +1,4 @@
-package com.CIPFP.Mislata.TiendaMuebles.territory.internal.controller;
+package com.CIPFP.Mislata.TiendaMuebles.territory.internal.controller.autonomousCommunity;
 
 import com.CIPFP.Mislata.TiendaMuebles.generated.api.AutonomousCommunitiesApi;
 import com.CIPFP.Mislata.TiendaMuebles.generated.dto.AutonomousCommunityDto;

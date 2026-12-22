@@ -204,3 +204,15 @@
 **Decisión:** los servicios van en `<nombre>.service.ts` con clase `<Nombre>Service` (`provinces.service.ts`, `session.service.ts`, `confirm-dialog.service.ts`), y los modelos generados, en `<nombre>.model.ts` (`province.model.ts`), con la opción `modelFileSuffix=.model` del generador. En los modelos solo cambia el fichero: el tipo conserva el nombre del contrato (`Province`).
 **Alternativas descartadas:** los nombres del curso (`provinces-api.ts`, `confirm-dialog-service.ts`); añadir el sufijo `Model` a los tipos, porque dejarían de llamarse como en `openapi.yaml`.
 **Consecuencias:** los nombres de los servicios difieren del curso a propósito (los modelos en `.model.ts` coinciden con él); `ProvincesApi`, `MunicipalitiesApi`, `AutonomousCommunitiesApi` y `Session` pasan a `ProvincesService`, `MunicipalitiesService`, `AutonomousCommunitiesService` y `SessionService`. Los modelos se siguen importando desde `generated/model/models`.
+
+## [2026-12-22] La implementación de cada servicio va en `impl`
+**Contexto:** la carpeta de cada modelo en `service` juntaba la interfaz del servicio y su implementación.
+**Decisión:** en todos los módulos, la interfaz `<Modelo>Service` está en `domain.service.<modelo>` y `<Modelo>ServiceImpl`, en `domain.service.<modelo>.impl`. Sus tests `unit` siguen el mismo paquete. Precisa las entradas «Un servicio por modelo» y «Un repositorio por modelo y carpetas por modelo en el dominio».
+**Alternativas descartadas:** dejar la interfaz y la implementación en la misma carpeta.
+**Consecuencias:** una carpeta más por modelo y un import más donde se construye el servicio.
+
+## [2026-12-22] Los controladores van en una subcarpeta por modelo
+**Contexto:** los controladores de todos los modelos de un módulo estaban juntos en `internal.controller`, mientras el dominio ya se organiza en carpetas por modelo.
+**Decisión:** en todos los módulos, cada controlador va en `internal.controller.<modelo>`; el `<Nombre>ExceptionHandler`, común al módulo, sigue en `internal.controller`.
+**Alternativas descartadas:** dejar todos los controladores en `internal.controller`.
+**Consecuencias:** una carpeta más por modelo; el `<Nombre>ExceptionHandler` sigue cubriendo las subcarpetas con `basePackageClasses` y las reglas de ArchUnit (`..controller..`) no cambian.

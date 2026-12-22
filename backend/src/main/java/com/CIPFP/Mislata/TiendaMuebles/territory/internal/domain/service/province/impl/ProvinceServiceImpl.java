@@ -1,9 +1,11 @@
-package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.province;
+package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.province.impl;
 
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.province.ProvinceService;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.InvalidTerritoryReferenceException;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.province.ProvinceNotFoundException;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.TerritoryCodeAlreadyExistsException;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.TerritoryInUseException;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.autonomousCommunity.AutonomousCommunity;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.autonomousCommunity.AutonomousCommunityCode;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.municipality.Municipality;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.province.Province;
@@ -41,28 +43,28 @@ public class ProvinceServiceImpl implements ProvinceService {
 	@Override
 	public Province createProvince(ProvinceCode code, String name, AutonomousCommunityCode autonomousCommunityCode) {
 		requireFreeCode(code);
-		requireAutonomousCommunity(autonomousCommunityCode);
-		return provinceRepository.createProvince(new Province(code, name, autonomousCommunityCode));
+		AutonomousCommunity autonomousCommunity = requireAutonomousCommunity(autonomousCommunityCode);
+		return provinceRepository.createProvince(new Province(code, name, autonomousCommunity));
 	}
 
 	@Override
 	public Province updateProvince(ProvinceCode currentCode, ProvinceCode newCode, String name,
 			AutonomousCommunityCode autonomousCommunityCode) {
-		getProvince(currentCode);
+		requireExistingProvince(currentCode);
 		boolean codeChanges = !newCode.equals(currentCode);
 		if (codeChanges) {
 			requireFreeCode(newCode);
 		}
-		requireAutonomousCommunity(autonomousCommunityCode);
+		AutonomousCommunity autonomousCommunity = requireAutonomousCommunity(autonomousCommunityCode);
 		if (codeChanges) {
 			changeCode(currentCode, newCode);
 		}
-		return provinceRepository.updateProvince(new Province(newCode, name, autonomousCommunityCode));
+		return provinceRepository.updateProvince(new Province(newCode, name, autonomousCommunity));
 	}
 
 	@Override
 	public void deleteProvince(ProvinceCode code) {
-		getProvince(code);
+		requireExistingProvince(code);
 		if (municipalityRepository.provinceHasMunicipalities(code)) {
 			throw new TerritoryInUseException(
 					"No se puede borrar la provincia " + code.value() + " porque tiene municipios");
@@ -80,16 +82,19 @@ public class ProvinceServiceImpl implements ProvinceService {
 		}
 	}
 
+	private void requireExistingProvince(ProvinceCode code) {
+		getProvince(code);
+	}
+
 	private void requireFreeCode(ProvinceCode code) {
 		if (provinceRepository.findProvinceByCode(code).isPresent()) {
 			throw new TerritoryCodeAlreadyExistsException("Ya existe la provincia con código " + code.value());
 		}
 	}
 
-	private void requireAutonomousCommunity(AutonomousCommunityCode code) {
-		if (autonomousCommunityRepository.findAutonomousCommunityByCode(code).isEmpty()) {
-			throw new InvalidTerritoryReferenceException(
-					"No existe la comunidad autónoma con código " + code.value());
-		}
+	private AutonomousCommunity requireAutonomousCommunity(AutonomousCommunityCode code) {
+		return autonomousCommunityRepository.findAutonomousCommunityByCode(code)
+				.orElseThrow(() -> new InvalidTerritoryReferenceException(
+						"No existe la comunidad autónoma con código " + code.value()));
 	}
 }

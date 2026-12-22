@@ -1,4 +1,4 @@
-package com.CIPFP.Mislata.TiendaMuebles.territory.internal.controller;
+package com.CIPFP.Mislata.TiendaMuebles.territory.internal.controller.province;
 
 import com.CIPFP.Mislata.TiendaMuebles.generated.api.ProvincesApi;
 import com.CIPFP.Mislata.TiendaMuebles.generated.dto.ProvinceDto;

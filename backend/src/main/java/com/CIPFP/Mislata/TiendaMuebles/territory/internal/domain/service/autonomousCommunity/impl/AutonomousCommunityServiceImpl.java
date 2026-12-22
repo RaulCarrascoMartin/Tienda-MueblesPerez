@@ -1,5 +1,6 @@
-package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autonomousCommunity;
+package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autonomousCommunity.impl;
 
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autonomousCommunity.AutonomousCommunityService;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.autonomousCommunity.AutonomousCommunityNotFoundException;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.TerritoryCodeAlreadyExistsException;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.TerritoryInUseException;
@@ -39,7 +40,7 @@ public class AutonomousCommunityServiceImpl implements AutonomousCommunityServic
 	@Override
 	public AutonomousCommunity updateAutonomousCommunity(AutonomousCommunityCode currentCode,
 			AutonomousCommunityCode newCode, String name) {
-		getAutonomousCommunity(currentCode);
+		requireExistingAutonomousCommunity(currentCode);
 		if (!newCode.equals(currentCode)) {
 			requireFreeCode(newCode);
 			autonomousCommunityRepository.changeAutonomousCommunityCode(currentCode, newCode);
@@ -49,12 +50,16 @@ public class AutonomousCommunityServiceImpl implements AutonomousCommunityServic
 
 	@Override
 	public void deleteAutonomousCommunity(AutonomousCommunityCode code) {
-		getAutonomousCommunity(code);
+		requireExistingAutonomousCommunity(code);
 		if (provinceRepository.autonomousCommunityHasProvinces(code)) {
 			throw new TerritoryInUseException(
 					"No se puede borrar la comunidad autónoma " + code.value() + " porque tiene provincias");
 		}
 		autonomousCommunityRepository.deleteAutonomousCommunity(code);
+	}
+
+	private void requireExistingAutonomousCommunity(AutonomousCommunityCode code) {
+		getAutonomousCommunity(code);
 	}
 
 	private void requireFreeCode(AutonomousCommunityCode code) {

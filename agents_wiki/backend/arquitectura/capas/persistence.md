@@ -12,7 +12,7 @@ Capas y responsabilidades (ejemplo con `Order`):
 - La dependencia va de `persistence` hacia `domain`. Un módulo no depende de las entidades de otro: guarda su identificador y consulta por la API pública del otro.
 
 DAO:
-- `findById` devuelve `Optional.ofNullable(entityManager.find(...))`.
+- `findById` devuelve `Optional.ofNullable(entityManager.find(...))`; si la entidad tiene relaciones que cargar, usa una consulta JPQL con `join fetch` y devuelve `getResultStream().findFirst()`.
 - `save`: si el id es nulo, `persist`; si `entityManager.contains(entity)`, devuelve la misma entidad; si no, `merge` y se usa el valor devuelto. El DAO no construye grafos separados para actualizar.
 - Las escrituras necesitan transacción.
 

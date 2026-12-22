@@ -1,4 +1,4 @@
-package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autonomousCommunity;
+package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autonomousCommunity.impl;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

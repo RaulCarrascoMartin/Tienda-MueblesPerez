@@ -43,7 +43,7 @@ public class MunicipalityRepositoryImpl implements MunicipalityRepository {
 
 	@Override
 	public Municipality createMunicipality(Municipality municipality) {
-		MunicipalityEntity entity = mapper.toNewEntity(municipality, loadProvince(municipality.provinceCode()));
+		MunicipalityEntity entity = mapper.toNewEntity(municipality, loadProvince(municipality.province().code()));
 		municipalityDao.insert(entity);
 		municipalityDao.flush();
 		return mapper.toModel(entity);

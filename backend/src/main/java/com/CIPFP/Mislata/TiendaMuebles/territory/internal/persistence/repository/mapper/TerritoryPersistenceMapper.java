@@ -20,12 +20,12 @@ public class TerritoryPersistenceMapper {
 
 	public Province toModel(ProvinceEntity entity) {
 		return new Province(new ProvinceCode(entity.getCode()), entity.getName(),
-				new AutonomousCommunityCode(entity.getAutonomousCommunity().getCode()));
+				toModel(entity.getAutonomousCommunity()));
 	}
 
 	public Municipality toModel(MunicipalityEntity entity) {
 		return new Municipality(new MunicipalityCode(entity.getCode()), entity.getName(),
-				new ProvinceCode(entity.getProvince().getCode()));
+				toModel(entity.getProvince()));
 	}
 
 	public AutonomousCommunityEntity toNewEntity(AutonomousCommunity model) {

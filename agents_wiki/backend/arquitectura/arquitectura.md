@@ -7,8 +7,8 @@ Un módulo por funcionalidad (`catalog`, `order`, `payment`...). Ejemplo para `c
 
 - `catalog` (raíz): la API pública `CatalogModule`; los DTOs públicos en `catalog.dto`.
 - `catalog.internal.application`: `CatalogModuleImpl`, que implementa la API pública y llama directamente a los servicios del dominio que necesite (`ProductService`...); en la raíz van también las demás clases de `application`. Los casos de uso de los flujos de usuario, cada uno en su propia clase (`CreateProductUseCase`, `GetProductUseCase`...), van en `catalog.internal.application.usecase`, en una carpeta por modelo (`productUseCase`).
-- `catalog.internal.controller`: `CatalogController`, que llama a los casos de uso.
-- `catalog.internal.domain`, con una subcarpeta por tipo: `model` (una carpeta por modelo en `lowerCamelCase`, por ejemplo `product`, con el modelo y sus objetos de valor), `service` (un servicio por modelo, cada uno con su interfaz y su implementación en una carpeta por modelo: `service.product` con `ProductService` y `ProductServiceImpl`), `repository` (un repositorio por modelo, cada interfaz en una carpeta por modelo: `repository.product` con `ProductRepository`) y `exception` (las excepciones «no encontrado» en una carpeta por modelo, y las que sirven a varios modelos en la raíz de `exception`).
+- `catalog.internal.controller`: los controladores, que llaman a los casos de uso, cada uno en la subcarpeta de su modelo en `lowerCamelCase` (`controller.product` con `ProductController`); el `<Nombre>ExceptionHandler`, común al módulo, va en la raíz de `controller`.
+- `catalog.internal.domain`, con una subcarpeta por tipo: `model` (una carpeta por modelo en `lowerCamelCase`, por ejemplo `product`, con el modelo y sus objetos de valor), `service` (un servicio por modelo, cada uno en una carpeta por modelo, con la interfaz en ella y la implementación en su subcarpeta `impl`: `service.product` con `ProductService` y `service.product.impl` con `ProductServiceImpl`), `repository` (un repositorio por modelo, cada interfaz en una carpeta por modelo: `repository.product` con `ProductRepository`) y `exception` (las excepciones de un solo modelo, como las «no encontrado», en una carpeta por modelo, y las que sirven a varios modelos en la raíz de `exception`).
 - `catalog.internal.persistence`, con estos subpaquetes (ver `capas/persistence.md`):
   - `dao`: la interfaz `ProductDao`.
   - `dao.entity`: las entidades JPA (`ProductEntity`).
@@ -43,6 +43,13 @@ El dominio es el centro de cada módulo y las dependencias del código apuntan h
 - El dominio no depende de JPA, MapStruct, Spring ni `jakarta.validation`.
 - Las excepciones del dominio interno de un módulo no cruzan su API pública; lo que cruza el límite forma parte del contrato público.
 - Se verifica en cada build con Spring Modulith (`ApplicationModules.of(Application.class).verify()`) y ArchUnit, que además exige `Controller → UseCase → Service` dentro del módulo, que los casos de uso no se invoquen entre sí y que `<Nombre>Module` no dependa de ellos.
+
+## Nombres de los métodos
+- Servicio: `find<Modelos>` devuelve una lista (`findProvinces`); `get<Modelo>`, uno, y lanza la excepción «no encontrado» si no existe (`getProvince`); `create<Modelo>`, `update<Modelo>` y `delete<Modelo>` escriben; `<modelo>Exists` responde sí o no (`municipalityExists`).
+- Comprobaciones privadas del servicio que lanzan una excepción si no se cumplen: empiezan por `require` (`requireExistingProvince`, `requireFreeCode`). No se llama a un `get<Modelo>` ignorando lo que devuelve: se le da nombre con un `requireExisting<Modelo>`.
+- Repositorio: `find<Modelo>By<Campo>` devuelve un `Optional` (`findProvinceByCode`); `findAll<Modelos>` y `find<Modelos>By<Campo>`, una lista.
+- DAO: sin el nombre del modelo, que ya está en la interfaz (`findById`, `findByProvinceCodeOrderedByName`, `existsByProvinceCode`, `delete`).
+- Escritura en repositorio y DAO: si la base de datos genera el id, `save` en ambos (ver `capas/persistence.md`); si la clave viene de fuera, como los códigos del INE, `create<Modelo>` y `update<Modelo>` en el repositorio e `insert` en el DAO.
 
 ## Comunicación entre módulos
 - Las llamadas entre módulos son síncronas, por `<Nombre>Module`.

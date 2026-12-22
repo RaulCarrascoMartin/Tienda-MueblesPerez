@@ -1,10 +1,12 @@
-package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.municipality;
+package com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.municipality.impl;
 
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.municipality.MunicipalityService;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.InvalidTerritoryReferenceException;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.municipality.MunicipalityNotFoundException;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.exception.TerritoryCodeAlreadyExistsException;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.municipality.Municipality;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.municipality.MunicipalityCode;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.province.Province;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.model.province.ProvinceCode;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.repository.province.ProvinceRepository;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.repository.municipality.MunicipalityRepository;
@@ -34,27 +36,25 @@ public class MunicipalityServiceImpl implements MunicipalityService {
 	@Override
 	public Municipality createMunicipality(MunicipalityCode code, String name) {
 		requireFreeCode(code);
-		ProvinceCode provinceCode = code.provinceCode();
-		requireProvince(provinceCode);
-		return municipalityRepository.createMunicipality(new Municipality(code, name, provinceCode));
+		Province province = requireProvince(code.provinceCode());
+		return municipalityRepository.createMunicipality(new Municipality(code, name, province));
 	}
 
 	@Override
 	public Municipality updateMunicipality(MunicipalityCode currentCode, MunicipalityCode newCode, String name) {
 		Municipality current = getMunicipality(currentCode);
-		ProvinceCode provinceCode = current.provinceCode();
+		Province province = current.province();
 		if (!newCode.equals(currentCode)) {
 			requireFreeCode(newCode);
-			provinceCode = newCode.provinceCode();
-			requireProvince(provinceCode);
+			province = requireProvince(newCode.provinceCode());
 			municipalityRepository.changeMunicipalityCode(currentCode, newCode);
 		}
-		return municipalityRepository.updateMunicipality(new Municipality(newCode, name, provinceCode));
+		return municipalityRepository.updateMunicipality(new Municipality(newCode, name, province));
 	}
 
 	@Override
 	public void deleteMunicipality(MunicipalityCode code) {
-		getMunicipality(code);
+		requireExistingMunicipality(code);
 		municipalityRepository.deleteMunicipality(code);
 	}
 
@@ -63,15 +63,18 @@ public class MunicipalityServiceImpl implements MunicipalityService {
 		return municipalityRepository.findMunicipalityByCode(code).isPresent();
 	}
 
+	private void requireExistingMunicipality(MunicipalityCode code) {
+		getMunicipality(code);
+	}
+
 	private void requireFreeCode(MunicipalityCode code) {
 		if (municipalityRepository.findMunicipalityByCode(code).isPresent()) {
 			throw new TerritoryCodeAlreadyExistsException("Ya existe el municipio con código " + code.value());
 		}
 	}
 
-	private void requireProvince(ProvinceCode code) {
-		if (provinceRepository.findProvinceByCode(code).isEmpty()) {
-			throw new InvalidTerritoryReferenceException("No existe la provincia con código " + code.value());
-		}
+	private Province requireProvince(ProvinceCode code) {
+		return provinceRepository.findProvinceByCode(code).orElseThrow(
+				() -> new InvalidTerritoryReferenceException("No existe la provincia con código " + code.value()));
 	}
 }

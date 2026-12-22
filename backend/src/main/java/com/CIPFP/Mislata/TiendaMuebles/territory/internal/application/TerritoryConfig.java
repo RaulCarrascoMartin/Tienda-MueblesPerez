@@ -4,11 +4,11 @@ import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.repository.auto
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.repository.province.ProvinceRepository;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.repository.municipality.MunicipalityRepository;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autonomousCommunity.AutonomousCommunityService;
-import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autonomousCommunity.AutonomousCommunityServiceImpl;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.autonomousCommunity.impl.AutonomousCommunityServiceImpl;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.municipality.MunicipalityService;
-import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.municipality.MunicipalityServiceImpl;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.municipality.impl.MunicipalityServiceImpl;
 import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.province.ProvinceService;
-import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.province.ProvinceServiceImpl;
+import com.CIPFP.Mislata.TiendaMuebles.territory.internal.domain.service.province.impl.ProvinceServiceImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
